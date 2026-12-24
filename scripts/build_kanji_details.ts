@@ -5,6 +5,7 @@
 
 import * as fs from "fs";
 import * as path from "path";
+import { getOfficialGrade } from "./lib/officialGrade";
 
 interface SourceKanji {
   strokes: number;
@@ -80,7 +81,7 @@ async function main() {
       meaning: data.meanings || [],
       jlpt: jlptToString(data.jlpt_new),
       strokes: data.strokes,
-      grade: data.grade,
+      grade: getOfficialGrade(kanji),
       ucsHex: getUcsHex(kanji),
       freq: data.freq,
       radicals: data.wk_radicals || [],

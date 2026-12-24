@@ -35,10 +35,10 @@ const GRADE_INFO: Record<number, { label: string; description: string }> = {
   1: { label: "小学1年生", description: "小学校1年生で習う漢字（80字）" },
   2: { label: "小学2年生", description: "小学校2年生で習う漢字（160字）" },
   3: { label: "小学3年生", description: "小学校3年生で習う漢字（200字）" },
-  4: { label: "小学4年生", description: "小学校4年生で習う漢字（200字）" },
-  5: { label: "小学5年生", description: "小学校5年生で習う漢字（185字）" },
-  6: { label: "小学6年生", description: "小学校6年生で習う漢字（181字）" },
-  8: { label: "中学校", description: "中学校で習う漢字（1130字）" },
+  4: { label: "小学4年生", description: "小学校4年生で習う漢字（202字）" },
+  5: { label: "小学5年生", description: "小学校5年生で習う漢字（193字）" },
+  6: { label: "小学6年生", description: "小学校6年生で習う漢字（191字）" },
+  8: { label: "中学校", description: "中学校で習う漢字（1110字）" },
 };
 
 // 存在する学年のみ生成

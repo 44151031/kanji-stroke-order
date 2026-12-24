@@ -4,6 +4,7 @@
 
 import * as fs from "fs";
 import * as path from "path";
+import { assertOfficialGrades, getOfficialGrade } from "./lib/officialGrade";
 
 interface SourceKanji {
   strokes: number;
@@ -29,19 +30,21 @@ async function main() {
     fs.readFileSync(sourcePath, "utf-8")
   );
   
-  // 常用漢字（grade 1-8）をフィルタリング
+  // 常用漢字（原本で grade 1-8 の字）を選ぶ。学年は原本ではなく配当表から取る
   const joyoList: JoyoEntry[] = [];
   
   for (const [kanji, data] of Object.entries(sourceData)) {
     if (data.grade >= 1 && data.grade <= 8) {
       joyoList.push({
         kanji,
-        grade: data.grade,
+        grade: getOfficialGrade(kanji),
         strokes: data.strokes,
       });
     }
   }
   
+  assertOfficialGrades(joyoList);
+
   // 学年順・画数順・漢字コード順にソート
   joyoList.sort((a, b) => {
     if (a.grade !== b.grade) return a.grade - b.grade;
@@ -56,10 +59,13 @@ async function main() {
  * 常用漢字リスト生成スクリプト
  * 文部科学省「常用漢字表」(平成22年内閣告示第2号)に基づく2136字
  * データソース: https://github.com/davidluzgouveia/kanji-data
+ * 学年: 学年別漢字配当表（平成29年告示）
+ * convert_joyo_source.ts が書き出すファイルのため、直接編集しない
  */
 
 import * as fs from "fs";
 import * as path from "path";
+import { assertOfficialGrades } from "./lib/officialGrade";
 
 // 常用漢字の完全データ（学年・画数付き）- 2136字
 const JOYO_DATA: Array<{ kanji: string; grade: number; strokes: number }> = [
@@ -95,6 +101,7 @@ function getUcsHex(kanji: string): string {
 }
 
 async function main() {
+  assertOfficialGrades(JOYO_DATA);
   const outputPath = path.join(process.cwd(), "data", "kanji-joyo.json");
   
   const kanjiList = JOYO_DATA.map((item) => ({
@@ -108,7 +115,10 @@ async function main() {
   console.log(\`✅ Generated \${kanjiList.length} kanji entries to \${outputPath}\`);
 }
 
-main().catch(console.error);
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
 `;
 
   fs.writeFileSync(outputPath, tsCode, "utf-8");
@@ -127,7 +137,10 @@ main().catch(console.error);
   }
 }
 
-main().catch(console.error);
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
 
 
 
