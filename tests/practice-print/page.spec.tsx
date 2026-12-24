@@ -1,3 +1,4 @@
+import fs from "fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import PracticePrintPage, { metadata } from "@/app/practice-print/page";
@@ -21,6 +22,12 @@ describe("/practice-print", () => {
   test("フォームの宛先を固定し、引き継いだ漢字を含む URL が自動計測で送られないようにする", () => {
     const forms = renderToStaticMarkup(PracticePrintPage()).match(/<form[^>]*>/g)!;
     forms.forEach((form) => expect(form).toContain('action="/practice-print"'));
+  });
+
+  test("#k=… 付きのリンクで移動したとき、ヘッダーの分だけ下にずれない", () => {
+    expect(renderToStaticMarkup(PracticePrintPage())).toMatch(/^<div data-practice-print="true" class="[^"]*page[^"]*"/);
+    const css = fs.readFileSync("src/components/practice-print/practice-print.module.css", "utf-8");
+    expect(css).toMatch(/\.page \{\s*scroll-margin-top: 12rem;/);
   });
 
   test("選ぶ前の見本は見本と明示し、枚数にも印刷にも含めない", () => {

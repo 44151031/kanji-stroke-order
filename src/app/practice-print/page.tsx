@@ -41,7 +41,7 @@ function loadSample() {
 
 export default function PracticePrintPage() {
   return (
-    <div data-practice-print>
+    <div data-practice-print className={styles.page}>
       <div data-screen-only>
         <Breadcrumb items={[{ label: "トップ", href: "/" }, { label: "漢字練習プリント作成" }]} />
         <header className={styles.intro}>
