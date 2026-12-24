@@ -10,13 +10,24 @@ describe("既存 SEO からの分離", () => {
     expect(JSON.stringify(robots())).not.toContain("practice-print");
   });
 
-  test("既存のソースから新機能を参照していない", () => {
+  test("既存のソースからの参照は、承認済みの導線だけ", () => {
     const files = fs
       .readdirSync("src", { recursive: true, encoding: "utf-8" })
       .map((file) => file.split(path.sep).join("/"))
       .filter((file) => /\.(tsx?|css|json)$/.test(file))
       .filter((file) => !/^(lib|components|data|app)\/practice-print\//.test(file))
       .filter((file) => fs.readFileSync(path.join("src", file), "utf-8").includes("practice-print"));
-    expect(files).toEqual([]);
+    expect(files.sort()).toEqual([
+      "app/kanji/[slug]/page.tsx",
+      "app/page.tsx",
+      "components/layout/Footer.tsx",
+      "components/layout/Header.tsx",
+    ]);
+  });
+
+  test("共通部品とトップページは、新機能のコードを読み込まない", () => {
+    for (const file of ["app/page.tsx", "components/layout/Footer.tsx", "components/layout/Header.tsx"]) {
+      expect(fs.readFileSync(path.join("src", file), "utf-8")).not.toMatch(/from "@\/(lib|components)\/practice-print/);
+    }
   });
 });

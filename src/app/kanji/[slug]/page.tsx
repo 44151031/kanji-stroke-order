@@ -25,6 +25,7 @@ import KanjiEditorialSection from "@/components/kanji/KanjiEditorialSection";
 import { loadKanjiEditorial } from "@/lib/kanjiEditorial";
 import { getKanjiWithMeta } from "@/lib/getKanjiWithMeta";
 import { isKanjiPublishable } from "@/lib/kanji/publication";
+import { getPracticePrintHref } from "@/lib/practice-print/fragment";
 
 // 書き順を間違えやすい漢字リスト
 import misorderList from "@/data/misorder-kanji.json";
@@ -293,6 +294,9 @@ export default async function KanjiPage({ params }: Props) {
   // SVGの存在確認（hasStrokeDataフラグまたはファイル存在確認）
   const hasStrokeData = detail.hasStrokeData !== false && hasSvgFile(detail.ucsHex);
 
+  // 練習プリントは常用漢字だけに対応
+  const canPrint = hasStrokeData && loadKanjiJoyo().some((k) => k.kanji === kanji);
+
   // 編集コンテンツ（data/kanji-editorial/ に存在する漢字のみ）
   const editorial = loadKanjiEditorial(detail.ucsHex);
 
@@ -420,6 +424,18 @@ export default async function KanjiPage({ params }: Props) {
             )}
           </CardContent>
         </Card>
+
+        {/* この漢字を選んだ状態で練習プリントを開く */}
+        {canPrint && (
+          <Link
+            href={getPracticePrintHref(kanji)}
+            prefetch={false}
+            className="flex flex-col items-center px-6 py-3 bg-green-50 border border-green-200 rounded-xl hover:bg-green-100 hover:border-green-400 transition-colors"
+          >
+            <span className="font-medium text-green-700">🖨️ 「{kanji}」の漢字練習プリント</span>
+            <span className="text-xs text-green-700 mt-1">無料・印刷してすぐ練習</span>
+          </Link>
+        )}
 
         {/* 書き順クイズをXでシェア */}
         <div className="flex justify-center">

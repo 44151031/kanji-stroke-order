@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { parseFragment } from "@/lib/practice-print/fragment";
+import { getPracticePrintHref, parseFragment } from "@/lib/practice-print/fragment";
 import { joyo, joyoSet } from "./helpers";
 
 const parse = (hash: string) => parseFragment(hash, joyoSet);
@@ -8,6 +8,13 @@ describe("URL フラグメント", () => {
   test("漢字を受け取る", () => {
     expect(parse("#k=5c71")).toEqual({ type: "kanji", kanji: ["山"] });
     expect(parse("#k=5C71-53e3-5c71")).toEqual({ type: "kanji", kanji: ["山", "口"] });
+  });
+
+  test("詳細ページからのリンクは、常用漢字の全字で同じ漢字を引き継ぐ", () => {
+    expect(getPracticePrintHref("山")).toBe("/practice-print#k=5c71");
+    for (const kanji of joyo) {
+      expect(parse(new URL(getPracticePrintHref(kanji), "https://example.com").hash)).toEqual({ type: "kanji", kanji: [kanji] });
+    }
   });
 
   test("学年は選択画面を開く指定だけで、漢字は含まない", () => {
