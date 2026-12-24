@@ -23,8 +23,6 @@ const FRAME_PADDING = 1;
 const MAX_HIDDEN = 0.34;
 const SAMPLE_SPACING = 1.5;
 
-/** 紙の上でこれより小さい番号は、拡大見本の対象とする（暫定。試し刷りで決める） */
-export const MIN_READABLE_PT = 5;
 const PT_PER_MM = 72 / 25.4;
 
 export interface PlacedNumber {
@@ -220,8 +218,4 @@ export function placeNumbers(data: StrokeData): NumberPlacement {
 /** 紙の上での番号の文字サイズ（pt） */
 export function numberSizeInPt(size: number, cellMm: number): number {
   return (size / KANJIVG_SIZE) * cellMm * PT_PER_MM;
-}
-
-export function needsLargeGuide(placement: NumberPlacement, cellMm: number): boolean {
-  return placement.overlaps.length > 0 || numberSizeInPt(placement.size, cellMm) < MIN_READABLE_PT;
 }

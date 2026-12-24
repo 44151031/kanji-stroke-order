@@ -1,0 +1,464 @@
+/* 練習プリント作成ページだけのスタイル。共通 CSS を増やさないよう、部品の見た目はすべてここに書く。 */
+
+.intro {
+  margin: 1rem 0 1.5rem;
+}
+.intro h1 {
+  font-size: clamp(1.25rem, 4.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.intro p {
+  margin-top: 0.5rem;
+  color: #555;
+}
+
+.tool {
+  display: grid;
+  gap: 1rem;
+  color: #111;
+}
+/* 狭い画面では、入力がすぐ反映されて見えるよう、できあがりを設定より先に置く */
+.controls {
+  display: contents;
+}
+.after {
+  display: grid;
+  gap: 1rem;
+  order: 1;
+}
+.after:empty {
+  display: none;
+}
+.card,
+.preview,
+.printBar {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+.card {
+  min-width: 0;
+}
+.card.after {
+  display: block;
+}
+.card h2,
+.preview h2 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.card h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.note {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: #555;
+}
+.warning {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #b34700;
+  background: #fff6ec;
+  font-size: 0.875rem;
+}
+.notices {
+  font-size: 0.875rem;
+}
+.notices p {
+  margin-top: 0.5rem;
+}
+
+.inputRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.textInput {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid #888;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+}
+.inputRow .textInput {
+  font-size: 1.25rem;
+}
+
+.button,
+.primary,
+.choice,
+.kanji,
+.chip button {
+  cursor: pointer;
+}
+.button {
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 1px solid #888;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.875rem;
+}
+.button:hover:enabled,
+.choice:hover,
+.kanji:hover {
+  background: #f3f1e8;
+}
+.button:disabled,
+.primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.primary {
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.linkButton {
+  min-height: 32px;
+  margin-left: 0.25rem;
+  color: #0b57a4;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tool :is(button, input, summary, a):focus-visible,
+.choice:focus-within {
+  outline: 3px solid #1565c0;
+  outline-offset: 2px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+.toolbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #0b57a4;
+  text-decoration: underline;
+}
+
+.grades,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid #888;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.9375rem;
+}
+.choice[data-on="true"],
+.choice[data-on="true"]:hover,
+.kanji[aria-pressed="true"],
+.kanji[aria-pressed="true"]:hover {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+.choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.kanjiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 4px;
+  max-height: 300px;
+  margin-top: 0.75rem;
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.kanji {
+  min-height: 44px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 1.375rem;
+  /* 中学校は1,110字あるため、見えていない字の描画を省く */
+  content-visibility: auto;
+  contain-intrinsic-size: 44px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 260px;
+  margin-top: 0.75rem;
+  padding: 4px;
+  overflow-y: auto;
+}
+.chip {
+  display: flex;
+  border: 1px solid #999;
+  border-radius: 8px;
+  background: #fff;
+}
+.chip[data-on="true"] {
+  border-color: #111;
+  box-shadow: 0 0 0 2px #111;
+}
+.chip button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.375rem;
+}
+.chip button + button {
+  min-width: 36px;
+  border-left: 1px solid #ddd;
+  color: #555;
+  font-size: 1.125rem;
+}
+
+.field {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+.field legend {
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+.field .textInput {
+  margin-top: 0.375rem;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+}
+.details {
+  margin-top: 0.75rem;
+}
+.details summary {
+  min-height: 44px;
+  line-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.side {
+  display: contents;
+}
+.preview {
+  min-width: 0;
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.pager .toolbar {
+  margin-top: 0;
+}
+.pages {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  border: 1px solid #bbb;
+  background: #fff;
+}
+.sheet {
+  display: none;
+}
+.sheet[data-current="true"] {
+  display: block;
+}
+.sheet svg {
+  width: 100%;
+  height: auto;
+}
+.pages[data-zoomed="true"] .sheet {
+  width: max(200%, 900px);
+}
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 297 / 210;
+  padding: 1rem;
+  color: #555;
+  text-align: center;
+}
+.printNotice {
+  display: none;
+}
+
+.printBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  order: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 -1rem;
+  padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
+  border-width: 1px 0 0;
+  border-radius: 0;
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
+}
+.summary {
+  min-width: 0;
+}
+.summary p:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.summary strong {
+  font-size: 1.125rem;
+}
+.summary span {
+  font-size: 0.8125rem;
+  color: #555;
+}
+
+.dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid #888;
+  border-radius: 12px;
+  background: #fff;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.dialog h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.dialog p,
+.dialog li {
+  margin-top: 0.625rem;
+}
+.dialog li button {
+  width: 100%;
+}
+
+.help {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+  margin-top: 2.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.help h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.help ol {
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+.help a {
+  color: #0b57a4;
+  text-decoration: underline;
+}
+
+@media (min-width: 960px) {
+  .tool {
+    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+    align-items: start;
+  }
+  .controls {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .after {
+    order: 0;
+  }
+  .side {
+    position: sticky;
+    top: 72px;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .printBar {
+    position: static;
+    order: 0;
+    margin: 0;
+    padding: 1rem;
+    border-width: 1px;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .tool,
+  .side,
+  .preview,
+  .pages {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+  .sheet,
+  .sheet[data-current="true"],
+  .pages[data-zoomed="true"] .sheet {
+    display: block;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .sheet + .sheet {
+    break-before: page;
+  }
+  /* 準備が終わる前に印刷された場合は、未完成の用紙の代わりに案内だけを出す */
+  .pages[data-print-ready="false"] .sheet {
+    display: none;
+  }
+  .pages[data-print-ready="false"] .printNotice {
+    display: block;
+    padding: 20mm;
+    font-size: 14pt;
+  }
+}

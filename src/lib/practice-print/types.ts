@@ -31,17 +31,5 @@ export interface PrintSettings {
   showNameDate: boolean;
 }
 
-/** 仮の標準設定。実際の印刷物で視認性を確認するまで確定しない。 */
-export const DEFAULT_SETTINGS: PrintSettings = {
-  orientation: "landscape",
-  columns: 15,
-  rowsPerKanji: 1,
-  traceCells: 2,
-  strokeStyle: "color",
-  showGuides: true,
-  title: "",
-  showNameDate: true,
-};
-
 /** 小学4年生の配当 202 字を一括選択できる上限 */
 export const MAX_KANJI = 202;

@@ -2,29 +2,32 @@ import {
   FOOTER_HEIGHT,
   HEADER_HEIGHT,
   MARGIN,
-  getSheetMetrics,
-  type SheetPage,
-} from "@/lib/practice-print/layout";
-import { DIGIT_HEIGHT, type NumberPlacement } from "@/lib/practice-print/numberPlacement";
+  MODEL_LINE,
+  ORDER_LINE_WIDTH,
+  TRACE_LINE,
+} from "@/lib/practice-print/config";
+import type { Glyph } from "@/lib/practice-print/glyph";
+import { getSheetMetrics, type SheetPage } from "@/lib/practice-print/layout";
+import { DIGIT_HEIGHT } from "@/lib/practice-print/numberPlacement";
 import { KANJIVG_SIZE, toKanjiVgCode } from "@/lib/practice-print/parseKanjiVg";
 import { getStrokePaint } from "@/lib/practice-print/strokeColors";
-import type { PrintSettings, StrokeData, StrokeStyle } from "@/lib/practice-print/types";
+import type { PrintSettings, StrokeStyle } from "@/lib/practice-print/types";
 
-export interface Glyph {
-  data: StrokeData;
-  placement: NumberPlacement;
+/** 番号の配置までできている字を引く。まだ準備できていない字は undefined */
+export interface GlyphSource {
+  get(kanji: string): Pick<Glyph, "data" | "placement"> | undefined;
 }
 
-const FONT = "Arial, Helvetica, 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif";
-const LINE = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
+export const FONT = "Arial, Helvetica, 'Hiragino Sans', 'Yu Gothic', Meiryo, sans-serif";
+export const LINE = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 /** 色付きの筆画と筆順番号。筆画と番号の色は getStrokePaint から一緒に受け取る。 */
-function StrokeOrder({ glyph, style }: { glyph: Glyph; style: StrokeStyle }) {
+export function StrokeOrder({ glyph, style }: { glyph: Pick<Glyph, "data" | "placement">; style: StrokeStyle }) {
   const { data, placement } = glyph;
   return (
     <>
       {data.strokes.map(({ d }, i) => (
-        <path key={i} d={d} {...LINE} stroke={getStrokePaint(i, style).stroke} strokeWidth={3} />
+        <path key={i} d={d} {...LINE} stroke={getStrokePaint(i, style).stroke} strokeWidth={ORDER_LINE_WIDTH} />
       ))}
       {placement.numbers.map(({ label, x, y }, i) => {
         const color = getStrokePaint(i, style).number;
@@ -51,7 +54,7 @@ function StrokeOrder({ glyph, style }: { glyph: Glyph; style: StrokeStyle }) {
   );
 }
 
-function Footer({ width, height, page, total }: { width: number; height: number; page: number; total: number }) {
+export function Footer({ width, height, page, total }: { width: number; height: number; page: number; total: number }) {
   const y = height - MARGIN - FOOTER_HEIGHT;
   return (
     <g fontFamily={FONT} fontSize={2.5} fill="#444">
@@ -96,7 +99,7 @@ function Header({ width, title, showNameDate }: { width: number; title: string; 
 interface PrintSheetProps {
   page: SheetPage;
   settings: PrintSettings;
-  glyphs: ReadonlyMap<string, Glyph>;
+  glyphs: GlyphSource;
   pageNumber: number;
   totalPages: number;
   /**
@@ -162,12 +165,18 @@ export default function PrintSheet({
         const href = `#${shapeId(kanji)}`;
         return (
           <g key={kanji}>
-            <use href={href} transform={at(0, row)} stroke="#111" strokeWidth={4} />
+            <use href={href} transform={at(0, row)} stroke={MODEL_LINE.color} strokeWidth={MODEL_LINE.width} />
             <g transform={at(1, row)}>
               <StrokeOrder glyph={glyph} style={strokeStyle} />
             </g>
             {Array.from({ length: traceCells }, (_, i) => (
-              <use key={i} href={href} transform={at(2 + i, row)} stroke="#CFCFCF" strokeWidth={4} />
+              <use
+                key={i}
+                href={href}
+                transform={at(2 + i, row)}
+                stroke={TRACE_LINE.color}
+                strokeWidth={TRACE_LINE.width}
+              />
             ))}
           </g>
         );
@@ -190,65 +199,6 @@ export default function PrintSheet({
       style={{ display: "block" }}
     >
       {rotated ? <g transform={`translate(${paperWidth} 0) rotate(90)`}>{content}</g> : content}
-    </svg>
-  );
-}
-
-export const GUIDE_CELL = 44;
-
-/** 1ページに並べられる拡大見本の数 */
-export function getGuideCapacity(settings: PrintSettings) {
-  const { width, height } = getSheetMetrics(settings);
-  const columns = Math.floor((width - MARGIN * 2) / (GUIDE_CELL + 1));
-  const rows = Math.floor((height - MARGIN * 2 - HEADER_HEIGHT - FOOTER_HEIGHT) / (GUIDE_CELL + 1));
-  return { columns, rows, perPage: columns * rows };
-}
-
-/** 番号が小さくなる字をまとめた拡大見本のページ（試作） */
-export function LargeGuideSheet({
-  kanji,
-  settings,
-  glyphs,
-  pageNumber,
-  totalPages,
-}: {
-  kanji: readonly string[];
-  settings: PrintSettings;
-  glyphs: ReadonlyMap<string, Glyph>;
-  pageNumber: number;
-  totalPages: number;
-}) {
-  const { width, height } = getSheetMetrics(settings);
-  const { columns } = getGuideCapacity(settings);
-  const gap = (width - MARGIN * 2 - columns * GUIDE_CELL) / (columns - 1);
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={`${width}mm`}
-      height={`${height}mm`}
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={`筆順の拡大見本：${kanji.join("、")}`}
-      style={{ display: "block" }}
-    >
-      <text x={MARGIN} y={MARGIN + HEADER_HEIGHT - 5} fontFamily={FONT} fontSize={5} fill="#111">
-        筆順の拡大見本
-      </text>
-      {kanji.map((char, i) => {
-        const glyph = glyphs.get(char);
-        if (!glyph) return null;
-        const x = MARGIN + (i % columns) * (GUIDE_CELL + gap);
-        const y = MARGIN + HEADER_HEIGHT + Math.floor(i / columns) * (GUIDE_CELL + 1);
-        return (
-          <g key={char}>
-            <rect x={x} y={y} width={GUIDE_CELL} height={GUIDE_CELL} fill="none" stroke="#666" strokeWidth={0.25} />
-            <g transform={`translate(${x} ${y}) scale(${GUIDE_CELL / KANJIVG_SIZE})`}>
-              <StrokeOrder glyph={glyph} style={settings.strokeStyle} />
-            </g>
-          </g>
-        );
-      })}
-      <Footer width={width} height={height} page={pageNumber} total={totalPages} />
     </svg>
   );
 }

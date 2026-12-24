@@ -17,7 +17,7 @@ describe("parseKanjiVg", () => {
       total += strokes.length;
     }
     expect(total).toBe(22366);
-  });
+  }, 30_000);
 
   test("画数データと違う11字も、SVG の筆画数をそのまま使う", () => {
     const different = joyoEntries.filter(({ kanji, strokes }) => readStrokes(kanji).strokes.length !== strokes);

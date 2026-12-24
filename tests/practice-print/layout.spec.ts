@@ -2,13 +2,12 @@ import { describe, expect, test } from "vitest";
 import {
   countPages,
   countPractice,
-  FOOTER_HEIGHT,
   getSheetMetrics,
-  MARGIN,
   paginate,
   suggestPaperSaving,
 } from "@/lib/practice-print/layout";
-import { DEFAULT_SETTINGS, MAX_KANJI, type PrintSettings } from "@/lib/practice-print/types";
+import { DEFAULT_SETTINGS, FOOTER_HEIGHT, MARGIN } from "@/lib/practice-print/config";
+import { MAX_KANJI, type PrintSettings } from "@/lib/practice-print/types";
 import { joyo } from "./helpers";
 
 const combinations: PrintSettings[] = (["landscape", "portrait"] as const).flatMap((orientation) =>
@@ -57,10 +56,9 @@ describe("用紙のレイアウト", () => {
     expect(countPractice({ ...DEFAULT_SETTINGS, rowsPerKanji: 4 }).blank).toBe(56);
   });
 
-  test("30枚を超えると、枚数が減る設定だけを少ない順に案内する", () => {
-    expect(suggestPaperSaving(202, DEFAULT_SETTINGS)).toEqual([]);
+  test("枚数が減る設定だけを少ない順に案内する", () => {
     const settings = { ...DEFAULT_SETTINGS, columns: 10, rowsPerKanji: 4 } as const;
-    const plans = suggestPaperSaving(202, settings);
+    const plans = suggestPaperSaving<PrintSettings>(settings, (s) => countPages(202, s));
     expect(plans.length).toBeGreaterThan(0);
     expect(plans.every((p) => p.pages < 202)).toBe(true);
     expect(plans.map((p) => p.pages)).toEqual(plans.map((p) => p.pages).sort((a, b) => a - b));

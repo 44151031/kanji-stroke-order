@@ -70,7 +70,7 @@ describe("StrokeLoader", () => {
     const dropped = loader.load("川");
     loader.keepOnly(new Set(["山"]));
     expect((await kept).status).toBe("ready");
-    expect((await dropped).status).toBe("failed");
+    expect((await dropped).status).toBe("cancelled");
     expect(fetcher).toHaveBeenCalledTimes(1);
   });
 });

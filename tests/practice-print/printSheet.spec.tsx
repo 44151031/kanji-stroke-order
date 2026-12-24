@@ -5,7 +5,8 @@ import PrintSheet from "@/components/practice-print/PrintSheet";
 import { paginate } from "@/lib/practice-print/layout";
 import { placeNumbers } from "@/lib/practice-print/numberPlacement";
 import { getStrokePaint } from "@/lib/practice-print/strokeColors";
-import { DEFAULT_SETTINGS, type PrintSettings } from "@/lib/practice-print/types";
+import { DEFAULT_SETTINGS } from "@/lib/practice-print/config";
+import type { PrintSettings } from "@/lib/practice-print/types";
 import { readStrokes } from "./helpers";
 
 function render(kanji: string[], change: Partial<PrintSettings> = {}) {

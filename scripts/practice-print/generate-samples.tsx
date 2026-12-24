@@ -6,12 +6,15 @@
 import fs from "fs";
 import path from "path";
 import { renderToStaticMarkup } from "react-dom/server";
-import PrintSheet, { getGuideCapacity, LargeGuideSheet, type Glyph } from "@/components/practice-print/PrintSheet";
+import { LargeGuideSheet, StepGuideSheet } from "@/components/practice-print/GuideSheets";
+import PrintSheet from "@/components/practice-print/PrintSheet";
+import { DEFAULT_SETTINGS } from "@/lib/practice-print/config";
+import { buildDocument } from "@/lib/practice-print/document";
+import { createGlyph, getGuideAdvice, type Glyph } from "@/lib/practice-print/glyph";
 import { getElementaryKanji } from "@/lib/practice-print/gradeAllocation";
-import { getSheetMetrics, MARGIN, paginate } from "@/lib/practice-print/layout";
-import { needsLargeGuide, placeNumbers } from "@/lib/practice-print/numberPlacement";
+import { getGuideCapacity, getSheetMetrics, paginate } from "@/lib/practice-print/layout";
 import { parseKanjiVg, toKanjiVgCode } from "@/lib/practice-print/parseKanjiVg";
-import { DEFAULT_SETTINGS, type PrintSettings } from "@/lib/practice-print/types";
+import type { PrintSettings } from "@/lib/practice-print/types";
 
 const outDir = process.argv[2];
 if (!outDir) throw new Error("出力フォルダを指定してください");
@@ -29,8 +32,7 @@ function loadGlyphs(kanji: readonly string[]): Map<string, Glyph> {
       let glyph = cache.get(char);
       if (!glyph) {
         const file = path.join(process.cwd(), "public", "kanjivg", `${toKanjiVgCode(char)}.svg`);
-        const data = parseKanjiVg(fs.readFileSync(file, "utf-8"), char);
-        glyph = { data, placement: placeNumbers(data) };
+        glyph = createGlyph(parseKanjiVg(fs.readFileSync(file, "utf-8"), char));
         cache.set(char, glyph);
       }
       return [char, glyph];
@@ -87,6 +89,26 @@ function guides(kanji: readonly string[], change: Partial<PrintSettings>): Rende
       />
     ),
   }));
+}
+
+function steps(kanji: readonly string[], change: Partial<PrintSettings>): Rendered[] {
+  const settings = { ...DEFAULT_SETTINGS, ...change };
+  const glyphs = loadGlyphs(kanji);
+  const pages = buildDocument({
+    kanji: [], settings, large: [], steps: kanji, countStrokes: (char) => glyphs.get(char)!.data.strokes.length,
+  });
+  return pages.flatMap((page, i) =>
+    page.type === "steps"
+      ? {
+          orientation: settings.orientation,
+          html: renderToStaticMarkup(
+            <StepGuideSheet
+              blocks={page.blocks} settings={settings} glyphs={glyphs} pageNumber={i + 1} totalPages={pages.length}
+            />
+          ),
+        }
+      : []
+  );
 }
 
 function checklist(): Rendered {
@@ -159,7 +181,7 @@ const variations = (["landscape", "portrait"] as const).flatMap((orientation) =>
   )
 );
 const hard = [...FOCUS, ...STROKE_MISMATCH, ...OVERLAP_PRONE].filter((char) =>
-  needsLargeGuide(loadGlyphs([char]).get(char)!.placement, (297 - MARGIN * 2) / 15)
+  getGuideAdvice(loadGlyphs([char]).get(char)!, "color", getSheetMetrics(DEFAULT_SETTINGS).cell).large
 );
 
 write("00-check-sheet", "確認シート", [checklist()]);
@@ -179,6 +201,11 @@ write("03-multiple-rows", "複数行", [
 ]);
 write("04-overlap-prone", "番号が重なりやすい字", sheets(OVERLAP_PRONE, {}));
 write("05-large-guide", "拡大見本（試作）", [...guides(hard, {}), ...guides(hard, { strokeStyle: "mono" })]);
+write("07-step-guide", "一画ずつの見本（試作）", [
+  ...steps([..."葉構亀繭鬱戸"], { strokeStyle: "mono" }),
+  ...steps([..."読躍籠鬱森"], {}),
+  ...steps([..."鬱読"], { orientation: "portrait" }),
+]);
 write("06-safari-a-landscape", "Safari確認 A案 横向き指定", sheets(all.slice(0, 18), { title: "A案：印刷画面で横向きを選ぶ" }));
 write("06-safari-b-rotated", "Safari確認 B案 90度回転", sheets(all.slice(0, 18), { title: "B案：縦の用紙に90度回転" }, true));
 

@@ -2,6 +2,8 @@ import { parseKanjiVg, toKanjiVgCode } from "./parseKanjiVg";
 import type { StrokeData } from "./types";
 
 export type LoadResult = { status: "ready"; data: StrokeData } | { status: "failed" };
+/** 始める前に選択から外れ、取得しなかった場合は cancelled になる。読み込みの失敗とは区別する */
+export type LoadOutcome = LoadResult | { status: "cancelled" };
 
 interface Options {
   fetcher?: (url: string, init: { signal: AbortSignal }) => Promise<Pick<Response, "ok" | "status" | "text">>;
@@ -13,8 +15,8 @@ interface Options {
 
 interface Job {
   kanji: string;
-  promise: Promise<LoadResult>;
-  resolve: (result: LoadResult) => void;
+  promise: Promise<LoadOutcome>;
+  resolve: (result: LoadOutcome) => void;
 }
 
 /** 同じサイトの /kanjivg/ だけから SVG を取得し、解析結果をページ表示中だけ再利用する。 */
@@ -41,15 +43,15 @@ export class StrokeLoader {
   }
 
   /** 取得済み・取得中の字は再利用する。失敗した字は、もう一度呼ぶと取得し直す。 */
-  load(kanji: string): Promise<LoadResult> {
+  load(kanji: string): Promise<LoadOutcome> {
     const cached = this.cache.get(kanji);
     if (cached?.status === "ready") return Promise.resolve(cached);
     const pending = this.jobs.get(kanji);
     if (pending) return pending.promise;
 
     this.cache.delete(kanji);
-    let resolve!: (result: LoadResult) => void;
-    const promise = new Promise<LoadResult>((done) => (resolve = done));
+    let resolve!: (result: LoadOutcome) => void;
+    const promise = new Promise<LoadOutcome>((done) => (resolve = done));
     const job: Job = { kanji, promise, resolve };
     this.jobs.set(kanji, job);
     this.queue.push(job);
@@ -64,7 +66,7 @@ export class StrokeLoader {
       if (selected.has(job.kanji)) continue;
       this.queue.splice(i, 1);
       this.jobs.delete(job.kanji);
-      job.resolve({ status: "failed" });
+      job.resolve({ status: "cancelled" });
     }
   }
 

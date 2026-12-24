@@ -1,3 +1,4 @@
+import { FOOTER_HEIGHT, GUIDE_CELL, HEADER_HEIGHT, MARGIN, STEP_CAPTION, STEP_COLUMNS } from "./config";
 import type { Columns, Orientation, PrintSettings, RowsPerKanji } from "./types";
 
 /** 単位はすべて mm */
@@ -5,9 +6,6 @@ export const PAPER = {
   landscape: { width: 297, height: 210 },
   portrait: { width: 210, height: 297 },
 } as const;
-export const MARGIN = 10;
-export const HEADER_HEIGHT = 13;
-export const FOOTER_HEIGHT = 9;
 
 export interface SheetMetrics {
   width: number;
@@ -72,7 +70,23 @@ export function countPractice(settings: Pick<PrintSettings, "columns" | "rowsPer
   };
 }
 
-export const PAPER_SAVING_THRESHOLD = 30;
+/** 拡大見本のページに並べられる数 */
+export function getGuideCapacity(settings: Pick<PrintSettings, "orientation">) {
+  const { width, height } = PAPER[settings.orientation];
+  const columns = Math.floor((width - MARGIN * 2) / (GUIDE_CELL + 1));
+  const rows = Math.floor((height - MARGIN * 2 - HEADER_HEIGHT - FOOTER_HEIGHT) / (GUIDE_CELL + 1));
+  return { columns, rows, perPage: columns * rows };
+}
+
+/** 一画ずつの見本のページの寸法。先頭の1コマは完成形に使う */
+export function getStepMetrics(settings: Pick<PrintSettings, "orientation">) {
+  const { width, height } = PAPER[settings.orientation];
+  const columns = STEP_COLUMNS[settings.orientation];
+  const cell = (width - MARGIN * 2) / columns;
+  const rowHeight = cell + STEP_CAPTION;
+  const rowsPerPage = Math.floor((height - MARGIN * 2 - HEADER_HEIGHT - FOOTER_HEIGHT) / rowHeight);
+  return { width, height, cell, rowHeight, rowsPerPage, framesPerRow: columns - 1 };
+}
 
 export interface PaperSaving {
   orientation: Orientation;
@@ -81,10 +95,15 @@ export interface PaperSaving {
   pages: number;
 }
 
-/** 枚数が多いとき、設定を1項目だけ変えて減らせる案を少ない順に返す。 */
-export function suggestPaperSaving(kanjiCount: number, settings: LayoutSettings): PaperSaving[] {
-  const current = countPages(kanjiCount, settings);
-  if (current <= PAPER_SAVING_THRESHOLD) return [];
+/**
+ * 設定を1項目だけ変えて枚数を減らせる案を、少ない順に返す。
+ * 見本のページを含む総枚数で比べられるよう、数え方は呼び出し側が渡す。
+ */
+export function suggestPaperSaving<T extends LayoutSettings>(
+  settings: T,
+  count: (settings: T) => number
+): PaperSaving[] {
+  const current = count(settings);
   const { orientation, columns, rowsPerKanji } = settings;
   const candidates = [
     ...(orientation === "landscape" ? [{ orientation: "portrait" as const, columns, rowsPerKanji }] : []),
@@ -92,7 +111,7 @@ export function suggestPaperSaving(kanjiCount: number, settings: LayoutSettings)
     ...([1, 2, 3] as const).filter((r) => r < rowsPerKanji).map((r) => ({ orientation, columns, rowsPerKanji: r })),
   ];
   return candidates
-    .map((candidate) => ({ ...candidate, pages: countPages(kanjiCount, { ...settings, ...candidate }) }))
+    .map((candidate) => ({ ...candidate, pages: count({ ...settings, ...candidate }) }))
     .filter(({ pages }) => pages < current)
     .sort((a, b) => a.pages - b.pages);
 }
