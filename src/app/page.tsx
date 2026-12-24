@@ -202,6 +202,15 @@ export default function Home() {
             <span className="text-xs text-amber-600/70 mt-1">古文・漢文の漢字</span>
           </Link>
           </>}
+          <Link
+            href="/practice-print"
+            prefetch={false}
+            className="sm:col-span-2 lg:col-span-4 flex flex-col items-center p-5 bg-green-50 border border-green-200 rounded-xl hover:bg-green-100 hover:border-green-400 transition-all group"
+          >
+            <span className="text-3xl mb-2 group-hover:scale-110 transition-transform">🖨️</span>
+            <span className="font-medium text-green-700">漢字練習プリント</span>
+            <span className="text-xs text-green-700 mt-1">好きな漢字を選んで無料で印刷</span>
+          </Link>
         </div>
       </section>
 

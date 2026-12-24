@@ -6,13 +6,15 @@ import { usePathname, useRouter } from "next/navigation";
 import { getKanjiLink } from "@/lib/linkUtils";
 import { resolveSearchKanjiPath } from "@/lib/kanjiModePreference";
 
-const navItems = [
+const navItems: { href: string; label: string; emoji: string; prefetch?: false }[] = [
   { href: "/", label: "ホーム", emoji: "🏠" },
   { href: "/exam-kanji", label: "入試頻出", emoji: "🎓" },
   { href: "/mistake-kanji", label: "間違えやすい", emoji: "⚠️" },
   { href: "/confused-kanji", label: "似ている漢字", emoji: "🔄" },
   { href: "/grade/1", label: "学年別", emoji: "📚" },
   { href: "/radical", label: "部首", emoji: "📘" },
+  // 全ページで先読みしないよう、開いたときにだけ読み込む
+  { href: "/practice-print", label: "漢字練習プリント", emoji: "🖨️", prefetch: false },
   { href: "/ranking", label: "ランキング", emoji: "📊" },
   { href: "/search", label: "検索", emoji: "🔍" },
 ];
@@ -43,25 +45,26 @@ export default function Header() {
         {/* ロゴ */}
         <Link 
           href="/" 
-          className="font-bold text-lg flex items-center gap-2 hover:opacity-80 transition-opacity"
+          className="shrink-0 whitespace-nowrap font-bold text-lg flex items-center gap-2 hover:opacity-80 transition-opacity"
         >
           <span className="text-2xl">✍️</span>
           <span>漢字書き順ナビ</span>
         </Link>
 
-        {/* デスクトップナビ */}
-        <nav className="hidden md:flex items-center gap-1">
+        {/* デスクトップナビ（1024px未満は1行に収まらないため、ハンバーガーに切り替える） */}
+        <nav className="hidden lg:flex items-center">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`px-3 py-2 rounded-lg text-sm transition-colors ${
+              prefetch={item.prefetch}
+              className={`whitespace-nowrap px-1.5 py-2 rounded-lg text-sm transition-colors ${
                 isActive(item.href)
                   ? "bg-primary/10 text-primary font-medium"
                   : "text-muted-foreground hover:text-foreground hover:bg-secondary"
               }`}
             >
-              <span className="mr-1">{item.emoji}</span>
+              <span className="mr-1 hidden xl:inline">{item.emoji}</span>
               {item.label}
             </Link>
           ))}
@@ -87,7 +90,7 @@ export default function Header() {
 
         {/* モバイルハンバーガー */}
         <button
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg hover:bg-secondary transition-colors"
+          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg hover:bg-secondary transition-colors"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label="メニューを開く"
           aria-expanded={isOpen}
@@ -120,12 +123,13 @@ export default function Header() {
 
       {/* モバイルメニュー */}
       {isOpen && (
-        <div className="md:hidden border-t border-border/50 bg-white animate-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden max-h-[calc(100dvh-3.5rem-1px)] overflow-y-auto border-t border-border/50 bg-white animate-in slide-in-from-top-2 duration-200">
           <nav className="max-w-[1200px] mx-auto px-4 py-3 flex flex-col gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={item.prefetch}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                   isActive(item.href)
                     ? "bg-primary/10 text-primary font-medium"

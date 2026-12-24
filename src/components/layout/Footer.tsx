@@ -1,7 +1,7 @@
 import { siteMeta } from "@/lib/metadata";
 import Link from "next/link";
 
-const FOOTER_SECTIONS: { heading: string; links: { label: string; href: string }[] }[] = [
+const FOOTER_SECTIONS: { heading: string; links: { label: string; href: string; prefetch?: false }[] }[] = [
   {
     heading: "漢字を探す",
     links: [
@@ -15,6 +15,7 @@ const FOOTER_SECTIONS: { heading: string; links: { label: string; href: string }
     heading: "漢字を学ぶ",
     links: [
       { label: "書き順クイズ", href: "/quiz" },
+      { label: "漢字練習プリント", href: "/practice-print", prefetch: false },
       { label: "似ている漢字", href: "/confused-kanji" },
       { label: "間違えやすい漢字", href: "/mistake-kanji" },
       { label: "入試頻出漢字", href: "/exam-kanji" },
@@ -49,6 +50,7 @@ export default function Footer() {
                   <li key={link.href + link.label}>
                     <Link
                       href={link.href}
+                      prefetch={link.prefetch}
                       className="text-muted-foreground hover:text-foreground hover:underline"
                     >
                       {link.label}

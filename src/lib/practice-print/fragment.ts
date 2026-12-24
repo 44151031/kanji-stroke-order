@@ -3,6 +3,11 @@ import { SECONDARY_GRADE, type Grade } from "./gradeAllocation";
 
 export type Handoff = { type: "kanji"; kanji: string[] } | { type: "grade"; grade: Grade };
 
+/** 漢字を選んだ状態で練習プリントを開くリンク先 */
+export function getPracticePrintHref(kanji: string): string {
+  return `/practice-print#k=${kanji.codePointAt(0)!.toString(16)}`;
+}
+
 /**
  * 引き継ぎ用の URL フラグメントを読む。
  *   #k=5c71-6c34  漢字を指定
