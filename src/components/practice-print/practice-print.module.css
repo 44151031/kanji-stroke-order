@@ -477,6 +477,12 @@
 .printBar[data-pinned="false"] {
   position: static;
 }
+/* キーボードの表示で画面が低くなったときは、入力中の欄に重ならないようにする */
+@media (max-height: 560px) {
+  .tool:has(input[type="text"]:focus) .printBar {
+    position: static;
+  }
+}
 
 @media (min-width: 600px) {
   .samplePaper svg {

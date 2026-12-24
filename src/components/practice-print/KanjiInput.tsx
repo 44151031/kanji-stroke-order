@@ -38,7 +38,9 @@ export default memo(function KanjiInput({ onAdd, result }: KanjiInputProps) {
 
   return (
     <div>
+      {/* action がないと、GA4 の自動計測がフォームの宛先として「#」以降（選んだ漢字）を含む URL を送る */}
       <form
+        action="/practice-print"
         className={styles.inputRow}
         onSubmit={(e) => {
           e.preventDefault();

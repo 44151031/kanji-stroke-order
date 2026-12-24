@@ -18,6 +18,11 @@ describe("/practice-print", () => {
     expect(html).not.toContain("application/ld+json");
   });
 
+  test("フォームの宛先を固定し、引き継いだ漢字を含む URL が自動計測で送られないようにする", () => {
+    const forms = renderToStaticMarkup(PracticePrintPage()).match(/<form[^>]*>/g)!;
+    forms.forEach((form) => expect(form).toContain('action="/practice-print"'));
+  });
+
   test("選ぶ前の見本は見本と明示し、枚数にも印刷にも含めない", () => {
     const html = renderToStaticMarkup(PracticePrintPage());
     const sample = html.match(/<figure[^>]*>[\s\S]*?<\/figure>/)![0];

@@ -45,6 +45,17 @@ describe("筆順データの準備", () => {
     expect(getPrintReadiness(["山", "川"], store.getResult, 1, 1).canPrint).toBe(true);
   });
 
+  test("失敗した字を除いて選び直すと、自動で読み込み直す", async () => {
+    const { store, broken } = setup(new Set(["川"]));
+    store.setWanted(["山", "川"]);
+    await vi.runAllTimersAsync();
+    store.setWanted(["山"]);
+    broken.clear();
+    store.setWanted(["山", "川"]);
+    await vi.runAllTimersAsync();
+    expect(getPrintReadiness(["山", "川"], store.getResult, 1, 1)).toMatchObject({ canPrint: true, failed: [] });
+  });
+
   test("取り消しの直後に選び直しても、失敗扱いにならない", async () => {
     const { store } = setup();
     const many = [..."一二三四五六七八九十"];

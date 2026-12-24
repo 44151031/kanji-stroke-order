@@ -42,10 +42,13 @@ export class GlyphStore {
     return this.failed.has(kanji) ? { status: "failed" } : undefined;
   };
 
-  /** 選択中の字をそろえる。外された字の未着手の取得は取り消す。失敗した字は retry まで取得しない。 */
+  /** 選択中の字をそろえる。外された字の未着手の取得は取り消す。失敗した字は、retry か選び直しまで取得しない。 */
   setWanted(kanji: readonly string[]): void {
     this.wanted = new Set(kanji);
     this.loader.keepOnly(this.wanted);
+    this.failed.forEach((char) => {
+      if (!this.wanted.has(char)) this.failed.delete(char);
+    });
     for (const char of kanji) {
       if (!this.glyphs.has(char) && !this.failed.has(char) && !this.requested.has(char)) this.request(char);
     }
@@ -83,9 +86,9 @@ export class GlyphStore {
 
   private settle(kanji: string, result: LoadOutcome): void {
     this.requested.delete(kanji);
-    if (result.status === "failed") this.failed.add(kanji);
     // 選択から外れた字の計算は省く。取得したデータは残るので、選び直しても通信しない
-    else if (!this.wanted.has(kanji)) return;
+    if (!this.wanted.has(kanji)) return;
+    if (result.status === "failed") this.failed.add(kanji);
     else if (result.status === "ready") this.glyphs.set(kanji, createGlyph(result.data));
     // 取り消した後、結果が届く前に選び直された字は、改めて取得する
     else this.request(kanji);
