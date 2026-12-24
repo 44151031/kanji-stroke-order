@@ -5,7 +5,7 @@ export type GuideKind = "large" | "steps";
 
 export interface Selection {
   selected: readonly string[];
-  /** 見本を加えると決めた字。選択から外れた字が残っていても、使う側が selected で絞る */
+  /** 見本を加えると決めた字。元に戻せる間だけ、外した字の分も残す。使う側が selected で絞る */
   guides: Record<GuideKind, ReadonlySet<string>>;
   /** まとめて消した直前の一覧。次に選び直すまで元に戻せる */
   undo: readonly string[] | null;
@@ -30,21 +30,29 @@ export const EMPTY_SELECTION: Selection = {
   result: null,
 };
 
+/** 選択にない字の見本の指定を忘れる。後で選び直したときに、見本の枚数が勝手に増えないようにする */
+function keepGuides(guides: Selection["guides"], kanji: readonly string[]): Selection["guides"] {
+  const only = (chosen: ReadonlySet<string>) => new Set(kanji.filter((char) => chosen.has(char)));
+  return { large: only(guides.large), steps: only(guides.steps) };
+}
+
 export function selectionReducer(state: Selection, action: SelectionAction): Selection {
   const { selected } = state;
   switch (action.type) {
     case "add": {
       const result = parseInput(action.text, action.joyo, selected);
-      return { ...state, selected: result.selected, result, undo: result.added.length > 0 ? null : state.undo };
+      if (result.added.length === 0) return { ...state, result };
+      return { selected: result.selected, guides: keepGuides(state.guides, selected), result, undo: null };
     }
     case "toggle": {
       if (selected.includes(action.kanji)) {
-        return { ...state, selected: selected.filter((kanji) => kanji !== action.kanji), undo: null, result: null };
+        const rest = selected.filter((kanji) => kanji !== action.kanji);
+        return { selected: rest, guides: keepGuides(state.guides, rest), undo: null, result: null };
       }
       // 上限に達しているときだけ、加えられない理由を案内する
       const full = selected.length >= MAX_KANJI;
       return {
-        ...state,
+        guides: keepGuides(state.guides, selected),
         selected: full ? selected : [...selected, action.kanji],
         undo: null,
         result: full ? parseInput(action.kanji, action.joyo, selected) : null,
@@ -53,7 +61,13 @@ export function selectionReducer(state: Selection, action: SelectionAction): Sel
     case "remove": {
       const removing = new Set(action.kanji);
       const rest = selected.filter((kanji) => !removing.has(kanji));
-      return { ...state, selected: rest, undo: selected.length - rest.length > 1 ? selected : null, result: null };
+      const undoable = selected.length - rest.length > 1;
+      return {
+        selected: rest,
+        guides: undoable ? state.guides : keepGuides(state.guides, rest),
+        undo: undoable ? selected : null,
+        result: null,
+      };
     }
     case "move": {
       const from = selected.indexOf(action.kanji);

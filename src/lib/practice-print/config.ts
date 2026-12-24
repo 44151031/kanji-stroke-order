@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS: PrintSettings = {
   showGuides: true,
   title: "",
   showNameDate: true,
+  fillBlank: false,
 };
 
 /** 用紙の余白と、上部（タイトル・名前）・下部（出典）の高さ（mm） */
@@ -38,6 +39,8 @@ export const GUIDE_CELL = 44;
 export const STEP_COLUMNS = { landscape: 16, portrait: 11 } as const;
 /** コマの下に入れる番号の高さ（mm） */
 export const STEP_CAPTION = 4.5;
+/** 拡大見本と同じページに入れるときの、一画ずつの見本の見出しの高さ（mm） */
+export const STEP_HEADING = 10;
 
 /** この枚数を超えると、節約案と印刷前の確認を表示する */
 export const PAPER_SAVING_THRESHOLD = 30;

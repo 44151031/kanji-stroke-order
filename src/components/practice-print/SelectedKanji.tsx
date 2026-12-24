@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useRef, useState } from "react";
 import { getKanjiLink } from "@/lib/linkUtils";
 import styles from "./practice-print.module.css";
 
@@ -16,7 +16,7 @@ interface SelectedKanjiProps {
 }
 
 /** 選んだ漢字の一覧。字を押すと並べ替えの操作が開き、PC ではドラッグでも動かせる。 */
-export default function SelectedKanji({
+export default memo(function SelectedKanji({
   selected,
   canUndo,
   onRemove,
@@ -27,6 +27,12 @@ export default function SelectedKanji({
 }: SelectedKanjiProps) {
   const [picked, setPicked] = useState<string | null>(null);
   const [dragged, setDragged] = useState<string | null>(null);
+  const list = useRef<HTMLUListElement>(null);
+  /** キーボードで続けて外せるよう、隣の字の「×」に移る */
+  const focusNeighbour = (i: number) => {
+    const neighbour = i < selected.length - 1 ? i : i - 1; // 外した後の位置
+    setTimeout(() => list.current?.children[neighbour]?.querySelector<HTMLElement>("button:last-child")?.focus(), 0);
+  };
   const index = picked ? selected.indexOf(picked) : -1;
 
   return (
@@ -51,7 +57,7 @@ export default function SelectedKanji({
       {selected.length === 0 ? (
         <p className={styles.note}>まだ選ばれていません。</p>
       ) : (
-        <ul className={styles.chips}>
+        <ul ref={list} className={styles.chips}>
           {selected.map((kanji, i) => (
             <li
               key={kanji}
@@ -81,7 +87,14 @@ export default function SelectedKanji({
               >
                 {kanji}
               </button>
-              <button type="button" aria-label={`${kanji}を外す`} onClick={() => onRemove(kanji)}>
+              <button
+                type="button"
+                aria-label={`${kanji}を外す`}
+                onClick={(e) => {
+                  onRemove(kanji);
+                  if (e.detail === 0) focusNeighbour(i);
+                }}
+              >
                 ×
               </button>
             </li>
@@ -119,4 +132,4 @@ export default function SelectedKanji({
       )}
     </div>
   );
-}
+});

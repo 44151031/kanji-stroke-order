@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { SMALL_CELL_MM } from "@/lib/practice-print/config";
 import { countPractice, getSheetMetrics } from "@/lib/practice-print/layout";
 import type { PrintSettings } from "@/lib/practice-print/types";
@@ -40,7 +41,7 @@ function Choices<K extends keyof PrintSettings>({
   );
 }
 
-export default function SettingsPanel({ settings, onChange }: { settings: PrintSettings; onChange: Change }) {
+export default memo(function SettingsPanel({ settings, onChange }: { settings: PrintSettings; onChange: Change }) {
   const { cell } = getSheetMetrics(settings);
   const { trace, blank } = countPractice(settings);
   const shared = { settings, onChange };
@@ -73,6 +74,14 @@ export default function SettingsPanel({ settings, onChange }: { settings: PrintS
       <p className={styles.note}>
         1字につき、{trace > 0 && `なぞり書き${trace}回と、`}自分で書く欄が{blank}マスあります。
       </p>
+      <label className={styles.check}>
+        <input
+          type="checkbox"
+          checked={settings.fillBlank}
+          onChange={(e) => onChange({ fillBlank: e.target.checked })}
+        />
+        最後の用紙の余りも練習マスにする（枚数は同じ）
+      </label>
       <details className={styles.details}>
         <summary>その他の設定</summary>
         <Choices
@@ -112,4 +121,4 @@ export default function SettingsPanel({ settings, onChange }: { settings: PrintS
       </details>
     </div>
   );
-}
+});

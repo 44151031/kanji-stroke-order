@@ -1,5 +1,5 @@
 import { MIN_READABLE_PT, UNCLEAR_MARGIN } from "./config";
-import { numberSizeInPt, placeNumbers, type NumberPlacement } from "./numberPlacement";
+import { nearest, numberSizeInPt, placeNumbers, type NumberPlacement } from "./numberPlacement";
 import { flattenPath } from "./pathGeometry";
 import { STROKE_COLORS } from "./strokeColors";
 import type { StrokeData, StrokeStyle } from "./types";
@@ -20,8 +20,8 @@ function findUnclear(data: StrokeData, placement: NumberPlacement): Glyph["uncle
   const lines = data.strokes.map(({ d }) => flattenPath(d) ?? []);
   let color = false;
   let mono = false;
-  placement.numbers.forEach(({ x, y }, index) => {
-    const distances = lines.map((line) => Math.min(...line.map((p) => Math.hypot(p.x - x, p.y - y))));
+  placement.numbers.forEach((number, index) => {
+    const distances = lines.map((line) => nearest(number, line));
     distances.forEach((distance, other) => {
       if (other === index) return;
       // モノクロは近さだけが手がかり。カラーは、同じ色の筆画が近くにあるときだけ紛らわしい

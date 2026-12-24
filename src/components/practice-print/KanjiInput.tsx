@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import type { InputResult } from "@/lib/practice-print/parseInput";
 import { MAX_KANJI } from "@/lib/practice-print/types";
 import styles from "./practice-print.module.css";
@@ -18,7 +18,7 @@ interface KanjiInputProps {
 }
 
 /** 自由入力欄。変換が確定すると自動で一覧に加わり、欄は空に戻る。入力内容は URL にも外部にも出さない。 */
-export default function KanjiInput({ onAdd, result }: KanjiInputProps) {
+export default memo(function KanjiInput({ onAdd, result }: KanjiInputProps) {
   const [text, setText] = useState("");
   const composing = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -80,7 +80,7 @@ export default function KanjiInput({ onAdd, result }: KanjiInputProps) {
       </div>
     </div>
   );
-}
+});
 
 function InputNotices({ result, onAdd }: { result: InputResult; onAdd: KanjiInputProps["onAdd"] }) {
   const { added, duplicates, unsupported, variants, ignored, overflow } = result;

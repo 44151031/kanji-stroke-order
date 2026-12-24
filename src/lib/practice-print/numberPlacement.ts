@@ -41,6 +41,12 @@ export interface NumberPlacement {
   overlaps: [number, number][];
 }
 
+/** 番号の移動先の候補。near は、最大の文字サイズでも隠れうる筆画の点だけを先に集めたもの */
+interface Spot extends Point {
+  shift: number;
+  near: { line: number; dx: number; dy: number }[];
+}
+
 interface Candidate extends Point {
   shift: number;
   hidden: number[];
@@ -72,18 +78,46 @@ function overlapArea(a: Point, aLabel: string, b: Point, bLabel: string, size: n
   return width > 1e-9 && height > 1e-9 ? width * height : 0;
 }
 
-function nearest(point: Point, line: readonly Point[]): number {
+/** 点から線までの最短距離。平方根の計算は、最短になりうる点だけに限る */
+export function nearest(point: Point, line: readonly Point[]): number {
   let best = Infinity;
-  for (const p of line) best = Math.min(best, Math.hypot(p.x - point.x, p.y - point.y));
+  let limit = Infinity;
+  for (const p of line) {
+    const dx = p.x - point.x;
+    const dy = p.y - point.y;
+    const squared = dx * dx + dy * dy;
+    if (squared > limit) continue;
+    best = Math.min(best, Math.hypot(dx, dy));
+    limit = best * best * (1 + 1e-9);
+  }
   return best;
 }
 
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+function boundingBox(line: readonly Point[]): Box {
+  const xs = line.map((p) => p.x);
+  const ys = line.map((p) => p.y);
+  return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+}
+
+/** 外接枠までの距離。筆画までの実際の距離は、必ずこれ以上になる */
+function boxDistance({ x, y }: Point, { left, right, top, bottom }: Box): number {
+  return Math.hypot(Math.max(left - x, 0, x - right), Math.max(top - y, 0, y - bottom));
+}
+
 /** 自分の筆画までの距離と、ほかの筆画までの距離の差。大きいほど対応が明確 */
-function association(point: Point, index: number, lines: readonly Point[][]) {
+function association(point: Point, index: number, lines: readonly Point[][], boxes: readonly Box[]) {
   let other = Infinity;
-  lines.forEach((line, i) => {
-    if (i !== index) other = Math.min(other, nearest(point, line));
-  });
+  for (let i = 0; i < lines.length; i++) {
+    // これまでの最短より明らかに遠い筆画は、点を1つずつ調べない
+    if (i !== index && boxDistance(point, boxes[i]) <= other + 1e-6) other = Math.min(other, nearest(point, lines[i]));
+  }
   const own = nearest(point, lines[index]);
   return { own, margin: other - own };
 }
@@ -94,6 +128,7 @@ function association(point: Point, index: number, lines: readonly Point[][]) {
  */
 export function placeNumbers(data: StrokeData): NumberPlacement {
   const lines = data.strokes.map(({ d }) => resample(flattenPath(d) ?? [], SAMPLE_SPACING));
+  const boxes = lines.map(boundingBox);
   const anchors: Anchor[] = data.strokes.map(({ numberX, numberY }, index) => {
     const label = String(index + 1);
     return {
@@ -104,35 +139,43 @@ export function placeNumbers(data: StrokeData): NumberPlacement {
   });
 
   // 対応関係を損なわない移動先を先に絞り込む（文字サイズによらない）
-  const allowed = anchors.map((anchor, index) => {
-    const original = association(anchor, index, lines);
+  const reachX = (label: string) => halfWidth(label, MAX_NUMBER_SIZE) + 0.5;
+  const reachY = halfHeight(MAX_NUMBER_SIZE) + 0.5;
+  const allowed: Spot[][] = anchors.map((anchor, index) => {
+    const original = association(anchor, index, lines, boxes);
+    const width = reachX(anchor.label);
     return OFFSETS.map(({ x, y, shift }) => ({ x: anchor.x + x, y: anchor.y + y, shift }))
       .filter((point) => {
         if (point.shift === 0) return true;
-        const moved = association(point, index, lines);
+        // 自分の筆画から離れすぎる位置は、ほかの筆画を調べるまでもなく外す
+        if (nearest(point, lines[index]) > original.own + 1.5) return false;
+        const moved = association(point, index, lines, boxes);
         // 元の位置で自分の筆画が最寄り（または僅差）なら、移動後ははっきり最寄りであること
         const required = original.margin > -0.5 ? Math.max(Math.min(original.margin, 2), 0.5) : original.margin;
-        return moved.own <= original.own + 1.5 && moved.margin >= required;
+        return moved.margin >= required;
+      })
+      .map((point) => {
+        const near: Spot["near"] = [];
+        for (let line = 0; line < lines.length; line++) {
+          for (const p of lines[line]) {
+            const dx = Math.abs(p.x - point.x);
+            const dy = Math.abs(p.y - point.y);
+            if (dx < width && dy < reachY) near.push({ line, dx, dy });
+          }
+        }
+        return { ...point, near };
       });
   });
 
-  const boxes = lines.map((line) => ({
-    left: Math.min(...line.map((p) => p.x)),
-    right: Math.max(...line.map((p) => p.x)),
-    top: Math.min(...line.map((p) => p.y)),
-    bottom: Math.max(...line.map((p) => p.y)),
-  }));
-  const hiddenBy = (point: Point, label: string, size: number) => {
+  const hiddenBy = ({ x, y, near }: Spot, label: string, size: number) => {
     const w = halfWidth(label, size) + 0.5;
     const h = halfHeight(size) + 0.5;
-    return lines.map((line, i) => {
-      const box = boxes[i];
-      if (point.x + w <= box.left || point.x - w >= box.right || point.y + h <= box.top || point.y - h >= box.bottom) {
-        return 0;
-      }
-      let count = 0;
-      for (const p of line) if (Math.abs(p.x - point.x) < w && Math.abs(p.y - point.y) < h) count++;
-      return count;
+    const hidden = new Array<number>(lines.length).fill(0);
+    for (const { line, dx, dy } of near) if (dx < w && dy < h) hidden[line]++;
+    // 端が接するだけの筆画は、隠れたとみなさない
+    return hidden.map((count, line) => {
+      const { left, right, top, bottom } = boxes[line];
+      return count > 0 && (x + w <= left || x - w >= right || y + h <= top || y - h >= bottom) ? 0 : count;
     });
   };
 
@@ -143,26 +186,31 @@ export function placeNumbers(data: StrokeData): NumberPlacement {
       const h = halfHeight(size) + FRAME_PADDING;
       return points
         .filter((p) => p.x >= w && p.x <= KANJIVG_SIZE - w && p.y >= h && p.y <= KANJIVG_SIZE - h)
-        .map((p) => {
-          const hidden = hiddenBy(p, label, size);
-          return { ...p, hidden, hiddenTotal: hidden.reduce((sum, n) => sum + n, 0) };
+        .map((spot) => {
+          const hidden = hiddenBy(spot, label, size);
+          return { x: spot.x, y: spot.y, shift: spot.shift, hidden, hiddenTotal: hidden.reduce((sum, n) => sum + n, 0) };
         });
     });
     if (candidates.some((list) => list.length === 0)) return null;
 
     const chosen = candidates.map((list) => list[0]);
-    const conflict = (index: number, point: Point) =>
-      chosen.reduce(
-        (sum, other, i) =>
-          i === index ? sum : sum + overlapArea(point, anchors[index].label, other, anchors[i].label, size),
-        0
-      );
+    const conflict = (index: number, point: Point) => {
+      let sum = 0;
+      for (let i = 0; i < chosen.length; i++) {
+        // 縦に離れた番号とは重ならない（ほとんどの組はここで終わる）
+        if (i === index || Math.abs(point.y - chosen[i].y) >= DIGIT_HEIGHT * size) continue;
+        sum += overlapArea(point, anchors[index].label, chosen[i], anchors[i].label, size);
+      }
+      return sum;
+    };
     for (let round = 0; round < 6; round++) {
       let changed = false;
       candidates.forEach((list, index) => {
         let best = chosen[index];
         let bestCost = Infinity;
         for (const candidate of list) {
+          // 重なりを除いた分だけで今の最良に及ばなければ、重なりは調べない
+          if (candidate.hiddenTotal * 1.5 + candidate.shift >= bestCost) continue;
           const cost = conflict(index, candidate) * 50 + candidate.hiddenTotal * 1.5 + candidate.shift;
           if (cost < bestCost - 1e-9) {
             best = candidate;

@@ -29,6 +29,8 @@ export interface PrintSettings {
   showGuides: boolean;
   title: string;
   showNameDate: boolean;
+  /** 最後の用紙の余りを、空の練習マスで埋める（枚数は変わらない） */
+  fillBlank: boolean;
 }
 
 /** 小学4年生の配当 202 字を一括選択できる上限 */

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
-import { joinPaths, StepGuideSheet } from "@/components/practice-print/GuideSheets";
+import { GuideSheet, joinPaths } from "@/components/practice-print/GuideSheets";
 import { DEFAULT_SETTINGS } from "@/lib/practice-print/config";
 import { createGlyph } from "@/lib/practice-print/glyph";
 import { joyo, readStrokes } from "./helpers";
@@ -9,7 +9,8 @@ import { joyo, readStrokes } from "./helpers";
 describe("一画ずつの見本", () => {
   test("筆画の数だけコマを作り、番号を1から順に付ける", () => {
     const html = renderToStaticMarkup(
-      createElement(StepGuideSheet, {
+      createElement(GuideSheet, {
+        large: [],
         blocks: [{ kanji: "鬱", row: 0 }],
         settings: DEFAULT_SETTINGS,
         glyphs: new Map([["鬱", createGlyph(readStrokes("鬱"))]]),

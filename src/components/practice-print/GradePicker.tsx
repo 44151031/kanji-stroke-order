@@ -24,7 +24,7 @@ interface GradePickerProps {
 }
 
 /** 学年の一覧。開くだけでは何も選ばず、1字ずつ、または「すべて選ぶ」で加える。 */
-export default function GradePicker({
+export default memo(function GradePicker({
   joyo,
   open,
   selected,
@@ -88,7 +88,7 @@ export default function GradePicker({
       </div>
     </div>
   );
-}
+});
 
 const KanjiToggle = memo(function KanjiToggle({
   kanji,

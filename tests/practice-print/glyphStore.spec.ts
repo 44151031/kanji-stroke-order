@@ -66,4 +66,17 @@ describe("筆順データの準備", () => {
     await vi.runAllTimersAsync();
     expect(getPrintReadiness(many, store.getResult, 1, 1).canPrint).toBe(true);
   });
+
+  test("計算の前に外した字は計算を省き、選び直しても取得し直さない", async () => {
+    const { store, fetcher } = setup();
+    store.setWanted(["山", "川"]);
+    store.setWanted(["山"]);
+    await vi.runAllTimersAsync();
+    expect(store.get("川")).toBeUndefined();
+    expect(store.getResult("川")).toBeUndefined();
+    store.setWanted(["山", "川"]);
+    await vi.runAllTimersAsync();
+    expect(store.get("川")).toBeDefined();
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
 });

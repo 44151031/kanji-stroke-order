@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import type { GuideKind } from "@/lib/practice-print/selection";
 import styles from "./practice-print.module.css";
 
@@ -20,7 +21,7 @@ const TEXT: Record<GuideKind, { title: string; reason: string }> = {
 };
 
 /** 読みにくい字があるときだけ現れる提案。初めは何も加えず、枚数が勝手に増えないようにする。 */
-export default function GuideOptions({ advice, chosen, selected, onChange }: GuideOptionsProps) {
+export default memo(function GuideOptions({ advice, chosen, selected, onChange }: GuideOptionsProps) {
   return (["large", "steps"] as const).map((kind) => {
     const advised = new Set(advice[kind]);
     // 設定を変えて勧める対象から外れても、加えた字は外せるように表示を続ける
@@ -67,4 +68,4 @@ export default function GuideOptions({ advice, chosen, selected, onChange }: Gui
       </section>
     );
   });
-}
+});

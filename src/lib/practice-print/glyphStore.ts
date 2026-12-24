@@ -2,11 +2,13 @@ import { createGlyph, type Glyph } from "./glyph";
 import { StrokeLoader, type LoadOutcome, type LoadResult } from "./loadStrokes";
 
 /** 画面への通知の最短間隔。続けて届くときに描き直しすぎないようにする */
-const NOTIFY_INTERVAL_MS = 150;
+const NOTIFY_INTERVAL_MS = 250;
+/** 計算を続けてよい時間。これを過ぎたら、いったん画面の操作に譲る */
+const COMPUTE_SLICE_MS = 8;
 
 /**
  * 選択中の字の取得と番号配置の計算を受け持つ。
- * 計算は1字ずつ間を空けて行い、202字を選んでも画面の操作を止めない。
+ * 計算は短い時間ごとに区切り、202字を選んでも画面の操作を止めない。
  */
 export class GlyphStore {
   private readonly glyphs = new Map<string, Glyph>();
@@ -69,16 +71,24 @@ export class GlyphStore {
     this.computing = true;
     setTimeout(() => {
       this.computing = false;
-      const next = this.waiting.shift();
-      if (!next) return;
-      this.requested.delete(next.kanji);
-      if (next.result.status === "ready") this.glyphs.set(next.kanji, createGlyph(next.result.data));
-      else if (next.result.status === "failed") this.failed.add(next.kanji);
-      // 取り消した後、結果が届く前に選び直された字は、改めて取得する
-      else if (this.wanted.has(next.kanji)) this.request(next.kanji);
+      const deadline = performance.now() + COMPUTE_SLICE_MS;
+      do {
+        const next = this.waiting.shift();
+        if (next) this.settle(next.kanji, next.result);
+      } while (this.waiting.length > 0 && performance.now() < deadline);
       this.notify();
       if (this.waiting.length > 0) this.compute();
     }, 0);
+  }
+
+  private settle(kanji: string, result: LoadOutcome): void {
+    this.requested.delete(kanji);
+    if (result.status === "failed") this.failed.add(kanji);
+    // 選択から外れた字の計算は省く。取得したデータは残るので、選び直しても通信しない
+    else if (!this.wanted.has(kanji)) return;
+    else if (result.status === "ready") this.glyphs.set(kanji, createGlyph(result.data));
+    // 取り消した後、結果が届く前に選び直された字は、改めて取得する
+    else this.request(kanji);
   }
 
   private notify(): void {

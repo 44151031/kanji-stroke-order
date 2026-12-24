@@ -1,4 +1,12 @@
-import { FOOTER_HEIGHT, GUIDE_CELL, HEADER_HEIGHT, MARGIN, STEP_CAPTION, STEP_COLUMNS } from "./config";
+import {
+  FOOTER_HEIGHT,
+  GUIDE_CELL,
+  HEADER_HEIGHT,
+  MARGIN,
+  STEP_CAPTION,
+  STEP_COLUMNS,
+  STEP_HEADING,
+} from "./config";
 import type { Columns, Orientation, PrintSettings, RowsPerKanji } from "./types";
 
 /** 単位はすべて mm */
@@ -24,11 +32,12 @@ export interface SheetBlock {
 
 export interface SheetPage {
   blocks: SheetBlock[];
-  /** 1字分に満たない余りの行。練習用の空欄として印刷する */
+  /** 漢字を割り当てていない余りの行。練習用の空欄として印刷する */
   extraRows: number;
 }
 
-type LayoutSettings = Pick<PrintSettings, "orientation" | "columns" | "rowsPerKanji" | "title" | "showNameDate">;
+type LayoutSettings = Pick<PrintSettings, "orientation" | "columns" | "rowsPerKanji" | "title" | "showNameDate"> &
+  Partial<Pick<PrintSettings, "fillBlank">>;
 
 export function getSheetMetrics(settings: LayoutSettings): SheetMetrics {
   const { width, height } = PAPER[settings.orientation];
@@ -53,8 +62,8 @@ export function paginate(kanji: readonly string[], settings: LayoutSettings): Sh
     const blocks = kanji
       .slice(i, i + kanjiPerPage)
       .map((char, index) => ({ kanji: char, row: index * settings.rowsPerKanji }));
-    const full = blocks.length === kanjiPerPage;
-    pages.push({ blocks, extraRows: full ? rowsPerPage - kanjiPerPage * settings.rowsPerKanji : 0 });
+    const filled = blocks.length === kanjiPerPage || settings.fillBlank;
+    pages.push({ blocks, extraRows: filled ? rowsPerPage - blocks.length * settings.rowsPerKanji : 0 });
   }
   return pages;
 }
@@ -78,14 +87,19 @@ export function getGuideCapacity(settings: Pick<PrintSettings, "orientation">) {
   return { columns, rows, perPage: columns * rows };
 }
 
-/** 一画ずつの見本のページの寸法。先頭の1コマは完成形に使う */
-export function getStepMetrics(settings: Pick<PrintSettings, "orientation">) {
+/**
+ * 一画ずつの見本の寸法。先頭の1コマは完成形に使う。
+ * 同じページに拡大見本が largeCount 字あるときは、その下の空きに入る行数を返す。コマの大きさは変えない。
+ */
+export function getStepMetrics(settings: Pick<PrintSettings, "orientation">, largeCount = 0) {
   const { width, height } = PAPER[settings.orientation];
   const columns = STEP_COLUMNS[settings.orientation];
   const cell = (width - MARGIN * 2) / columns;
   const rowHeight = cell + STEP_CAPTION;
-  const rowsPerPage = Math.floor((height - MARGIN * 2 - HEADER_HEIGHT - FOOTER_HEIGHT) / rowHeight);
-  return { width, height, cell, rowHeight, rowsPerPage, framesPerRow: columns - 1 };
+  const largeRows = Math.ceil(largeCount / getGuideCapacity(settings).columns);
+  const top = MARGIN + HEADER_HEIGHT + (largeRows > 0 ? largeRows * (GUIDE_CELL + 1) + STEP_HEADING : 0);
+  const rowsPerPage = Math.max(0, Math.floor((height - MARGIN - FOOTER_HEIGHT - top) / rowHeight));
+  return { width, height, cell, rowHeight, top, rowsPerPage, framesPerRow: columns - 1 };
 }
 
 export interface PaperSaving {

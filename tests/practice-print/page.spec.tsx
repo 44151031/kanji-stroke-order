@@ -18,6 +18,16 @@ describe("/practice-print", () => {
     expect(html).not.toContain("application/ld+json");
   });
 
+  test("選ぶ前の見本は見本と明示し、枚数にも印刷にも含めない", () => {
+    const html = renderToStaticMarkup(PracticePrintPage());
+    const sample = html.match(/<figure[^>]*>[\s\S]*?<\/figure>/)![0];
+    expect(sample).toMatch(/^<figure data-screen-only="true"/);
+    expect(sample).toContain("<strong>見本</strong>");
+    expect(sample).toContain("口、山、森");
+    expect(html).not.toContain("<div data-sheet");
+    expect(html).toMatch(/>0<!-- -->字・<!-- -->0<!-- -->枚<|>0字・0枚</);
+  });
+
   test("印刷 CSS の対象はプリント作成ページに限られる", () => {
     const css = renderToStaticMarkup(PrintStyle({ orientation: "portrait" }));
     expect(css).toContain("size:A4 portrait");

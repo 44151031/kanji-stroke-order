@@ -1,16 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useReducer, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
 import { needsManualLandscape } from "@/lib/practice-print/browser";
 import { DEFAULT_SETTINGS, PAPER_SAVING_THRESHOLD } from "@/lib/practice-print/config";
-import { buildDocument, pageKanji, type DocumentPage } from "@/lib/practice-print/document";
+import { buildDocument, type DocumentPage } from "@/lib/practice-print/document";
 import { parseFragment } from "@/lib/practice-print/fragment";
-import { getGuideAdvice } from "@/lib/practice-print/glyph";
+import { getGuideAdvice, type Glyph } from "@/lib/practice-print/glyph";
 import { GlyphStore } from "@/lib/practice-print/glyphStore";
 import { ELEMENTARY_GRADES, getElementaryKanji, getSecondaryKanji, type Grade } from "@/lib/practice-print/gradeAllocation";
 import { getSheetMetrics, suggestPaperSaving } from "@/lib/practice-print/layout";
 import { getPrintReadiness } from "@/lib/practice-print/printReadiness";
-import { EMPTY_SELECTION, selectionReducer } from "@/lib/practice-print/selection";
+import { EMPTY_SELECTION, selectionReducer, type GuideKind } from "@/lib/practice-print/selection";
 import { MAX_KANJI, type PrintSettings } from "@/lib/practice-print/types";
 import GradePicker from "./GradePicker";
 import GuideOptions from "./GuideOptions";
@@ -18,6 +18,7 @@ import KanjiInput from "./KanjiInput";
 import PageView from "./PageView";
 import PrintDialog from "./PrintDialog";
 import PrintStyle from "./PrintStyle";
+import SampleSheet from "./SampleSheet";
 import SelectedKanji from "./SelectedKanji";
 import SettingsPanel from "./SettingsPanel";
 import styles from "./practice-print.module.css";
@@ -25,9 +26,32 @@ import styles from "./practice-print.module.css";
 /** 一度に用意する印刷ページ数。小さく区切り、枚数が多くても操作を止めない */
 const PAGES_PER_STEP = 4;
 
+/** 下部のバーを固定してよい高さ（画面の高さに対する割合） */
+const MAX_BAR_RATIO = 0.28;
+
 const noSubscription = () => () => {};
 
-export default function PracticePrintClient({ joyo }: { joyo: string }) {
+const SECTIONS = {
+  kanji: "practice-print-kanji",
+  preview: "practice-print-preview",
+  settings: "practice-print-settings",
+  guides: "practice-print-guides",
+} as const;
+
+/** 押したときだけ移動する。URL は変えず、読み上げとキーボードの位置もそろえる */
+function jumpTo(section: keyof typeof SECTIONS) {
+  const target = document.getElementById(SECTIONS[section]);
+  target?.scrollIntoView({ block: "start" });
+  target?.focus({ preventScroll: true });
+}
+
+interface PracticePrintClientProps {
+  joyo: string;
+  /** 漢字を選ぶ前に見せる見本。ページと一緒に届くので、追加の通信をしない */
+  sample: readonly Pick<Glyph, "data" | "placement">[];
+}
+
+export default function PracticePrintClient({ joyo, sample }: PracticePrintClientProps) {
   const joyoList = useMemo(() => [...joyo], [joyo]);
   const joyoSet = useMemo(() => new Set(joyoList), [joyoList]);
 
@@ -48,6 +72,23 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
 
   useEffect(() => store.setWanted(selected), [store, selected]);
 
+  // 横向きの携帯電話や文字の拡大で、バーが画面を大きくふさぐときは固定しない
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = bar.current;
+    if (!element) return;
+    const update = () => {
+      element.dataset.pinned = String(element.offsetHeight <= window.innerHeight * MAX_BAR_RATIO);
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
   // ほかのページからの引き継ぎ（#k=… は漢字を選択済みに、#grade=… は学年の一覧を開くだけ）
   useEffect(() => {
     const apply = () => {
@@ -64,29 +105,38 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
   }, [joyoSet]);
 
   const selectedSet = useMemo(() => new Set(selected), [selected]);
-  const advice = useMemo(() => {
-    void version; // データが届くたびに調べ直す
-    const { cell } = getSheetMetrics(settings);
-    const advised = (kind: "large" | "steps") =>
-      selected.filter((kanji) => {
+  // 読み込み中は短い間隔で描き直す。結果が同じなら同じ配列を渡し、一覧や全ページの描き直しを避ける
+  const { cell } = getSheetMetrics(settings);
+  const advised = (kind: GuideKind) =>
+    selected
+      .filter((kanji) => {
         const glyph = store.get(kanji);
         return glyph && getGuideAdvice(glyph, settings.strokeStyle, cell)[kind];
-      });
-    return { large: advised("large"), steps: advised("steps") };
-  }, [selected, settings, store, version]);
+      })
+      .join("");
+  const largeAdvice = advised("large");
+  const stepAdvice = advised("steps");
+  const advice = useMemo(() => ({ large: [...largeAdvice], steps: [...stepAdvice] }), [largeAdvice, stepAdvice]);
+  const unadded = new Set([
+    ...advice.large.filter((kanji) => !guides.large.has(kanji)),
+    ...advice.steps.filter((kanji) => !guides.steps.has(kanji)),
+  ]).size;
 
+  const large = useMemo(() => selected.filter((kanji) => guides.large.has(kanji)), [selected, guides]);
+  const steps = useMemo(() => selected.filter((kanji) => guides.steps.has(kanji)), [selected, guides]);
+  const strokeCounts = steps.map((kanji) => store.get(kanji)?.data.strokes.length ?? 1).join();
   const build = useCallback(
     (next: PrintSettings) => {
-      void version;
+      const counts = new Map(strokeCounts.split(",").map((count, i) => [steps[i], Number(count)]));
       return buildDocument({
         kanji: selected,
         settings: next,
-        large: selected.filter((kanji) => guides.large.has(kanji)),
-        steps: selected.filter((kanji) => guides.steps.has(kanji)),
-        countStrokes: (kanji) => store.get(kanji)?.data.strokes.length ?? 1,
+        large,
+        steps,
+        countStrokes: (kanji) => counts.get(kanji) ?? 1,
       });
     },
-    [selected, guides, store, version]
+    [selected, large, steps, strokeCounts]
   );
   const pages = useMemo(() => build(settings), [build, settings]);
   const total = pages.length;
@@ -121,23 +171,47 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
     setTimeout(() => window.print(), 0);
   };
 
-  const count = (type: DocumentPage["type"]) => pages.filter((page) => page.type === type).length;
-  const breakdown = [
-    `練習${count("sheet")}枚`,
-    count("large") > 0 && `拡大見本${count("large")}枚`,
-    count("steps") > 0 && `一画ずつの見本${count("steps")}枚`,
-  ].filter(Boolean);
-  const status =
+  const removeAll = useCallback((kanji: readonly string[]) => dispatch({ type: "remove", kanji }), []);
+  const removeOne = useCallback((kanji: string) => dispatch({ type: "remove", kanji: [kanji] }), []);
+  const move = useCallback((kanji: string, to: number) => dispatch({ type: "move", kanji, to }), []);
+  const sort = useCallback(
+    () =>
+      dispatch({
+        type: "sort",
+        order: [...ELEMENTARY_GRADES.flatMap(getElementaryKanji), ...getSecondaryKanji(joyoList)],
+      }),
+    [joyoList]
+  );
+  const clear = useCallback(() => dispatch({ type: "clear" }), []);
+  const restore = useCallback(() => dispatch({ type: "undo" }), []);
+  const addAll = useCallback((kanji: readonly string[]) => add(kanji.join("")), [add]);
+  const changeGuide = useCallback(
+    (kind: GuideKind, kanji: readonly string[], on: boolean) => dispatch({ type: "guide", kind, kanji, add: on }),
+    []
+  );
+
+  const guidePages = pages.filter((page) => page.type === "guide").length;
+  const preparing = selected.length > 0 && failed.length === 0 && !canPrint;
+  /** 読み上げ用。進み具合の数字は入れず、状態が変わったときだけ読まれるようにする */
+  const announcement =
     selected.length === 0
       ? "漢字を選ぶと印刷できます"
+      : failed.length > 0
+        ? "読み込めない漢字があります"
+        : preparing
+          ? "印刷の準備中です"
+          : `${selected.length}字・${total}枚。印刷できます。${unadded > 0 ? `番号が読みにくい字が${unadded}字あり、見本を加えられます。` : ""}`;
+  const status =
+    selected.length === 0 || failed.length > 0
+      ? announcement
       : loading.length > 0
         ? `書き順を準備中 ${selected.length - loading.length}/${selected.length}字`
-        : failed.length > 0
-          ? "読み込めない漢字があります"
-          : !canPrint
-            ? `印刷の準備中 ${preparedCount}/${total}枚`
-            : breakdown.length > 1
-              ? breakdown.join("＋")
+        : preparing
+          ? `印刷の準備中 ${preparedCount}/${total}枚`
+          : guidePages > 0
+            ? `練習${total - guidePages}枚＋見本${guidePages}枚`
+            : unadded > 0
+              ? `見本がおすすめの字：${unadded}字`
               : "印刷できます";
 
   return (
@@ -145,7 +219,7 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
       <PrintStyle orientation={settings.orientation} />
 
       <div data-screen-only className={styles.controls}>
-        <section className={styles.card}>
+        <section id={SECTIONS.kanji} tabIndex={-1} className={styles.card}>
           <h2>
             <label htmlFor="practice-print-input">練習する漢字を入力</label>
           </h2>
@@ -157,28 +231,23 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
             selected={selectedSet}
             onOpen={setOpenGrade}
             onToggle={toggle}
-            onAddAll={(kanji) => add(kanji.join(""))}
-            onRemoveAll={(kanji) => dispatch({ type: "remove", kanji })}
+            onAddAll={addAll}
+            onRemoveAll={removeAll}
           />
         </section>
 
-        <section className={styles.card}>
+        <section className={styles.card} hidden={selected.length === 0 && undo === null}>
           <h2>
             選んだ漢字（{selected.length}/{MAX_KANJI}字）
           </h2>
           <SelectedKanji
             selected={selected}
             canUndo={undo !== null}
-            onRemove={(kanji) => dispatch({ type: "remove", kanji: [kanji] })}
-            onMove={(kanji, to) => dispatch({ type: "move", kanji, to })}
-            onSort={() =>
-              dispatch({
-                type: "sort",
-                order: [...ELEMENTARY_GRADES.flatMap(getElementaryKanji), ...getSecondaryKanji(joyoList)],
-              })
-            }
-            onClear={() => dispatch({ type: "clear" })}
-            onUndo={() => dispatch({ type: "undo" })}
+            onRemove={removeOne}
+            onMove={move}
+            onSort={sort}
+            onClear={clear}
+            onUndo={restore}
           />
           {failed.length > 0 && (
             <div role="alert" className={styles.warning}>
@@ -190,7 +259,7 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
                 <button
                   type="button"
                   className={styles.button}
-                  onClick={() => dispatch({ type: "remove", kanji: failed })}
+                  onClick={() => removeAll(failed)}
                 >
                   この字を除く
                 </button>
@@ -199,29 +268,60 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
           )}
         </section>
 
-        <div className={styles.after}>
+        <div id={SECTIONS.guides} tabIndex={-1} className={styles.after}>
           <GuideOptions
             advice={advice}
             chosen={guides}
             selected={selected}
-            onChange={(kind, kanji, on) => dispatch({ type: "guide", kind, kanji, add: on })}
+            onChange={changeGuide}
           />
         </div>
 
-        <section className={`${styles.card} ${styles.after}`}>
+        <section id={SECTIONS.settings} tabIndex={-1} className={`${styles.card} ${styles.after}`}>
           <h2>プリントの設定</h2>
           <SettingsPanel settings={settings} onChange={change} />
         </section>
       </div>
 
       <div className={styles.side}>
-        <div data-screen-only className={styles.printBar}>
+        <div ref={bar} data-screen-only className={styles.printBar}>
+          <nav className={styles.jumps} aria-label="このページの移動">
+            <button type="button" onClick={() => jumpTo("kanji")}>
+              漢字
+            </button>
+            <button type="button" className={styles.narrowOnly} onClick={() => jumpTo("preview")}>
+              プレビュー
+            </button>
+            <button type="button" onClick={() => jumpTo("settings")}>
+              設定
+            </button>
+            {(unadded > 0 || guidePages > 0) && (
+              <button
+                type="button"
+                data-on={unadded > 0}
+                aria-label={unadded > 0 ? `おすすめの見本${unadded}字分へ移動` : "加えた見本へ移動"}
+                onClick={() => jumpTo("guides")}
+              >
+                見本{unadded > 0 && `（${unadded}字）`}
+              </button>
+            )}
+          </nav>
           <div className={styles.summary}>
-            <p role="status">
+            <p>
               <strong>
                 {selected.length}字・{total}枚
               </strong>
               <span>{status}</span>
+            </p>
+            {preparing && (
+              <progress
+                aria-hidden="true"
+                max={selected.length + total}
+                value={selected.length - loading.length + preparedCount}
+              />
+            )}
+            <p role="status" className={styles.readOnly}>
+              {announcement}
             </p>
             {canPrint && manualLandscape && settings.orientation === "landscape" && (
               <p className={styles.warning}>印刷画面で、用紙の向きを「横」にしてください。</p>
@@ -237,7 +337,7 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
           </button>
         </div>
 
-        <section className={styles.preview} aria-label="プレビュー">
+        <section id={SECTIONS.preview} tabIndex={-1} className={styles.preview} aria-label="プレビュー">
           <div data-screen-only className={styles.pager}>
             <h2>できあがり</h2>
             {total > 0 && (
@@ -273,28 +373,21 @@ export default function PracticePrintClient({ joyo }: { joyo: string }) {
                 ? "漢字が選ばれていません。漢字を選んでから印刷してください。"
                 : "プリントを準備中です。「印刷する」ボタンが押せるようになってから、もう一度印刷してください。"}
             </p>
-            {total === 0 && (
-              <p data-screen-only className={styles.placeholder}>
-                漢字を選ぶと、ここにプリントが表示されます
-              </p>
-            )}
-            {pages.map((page, i) => {
-              const complete = pageKanji(page).every((kanji) => store.get(kanji));
-              return (
-                <div key={i} data-sheet data-current={i === current} className={styles.sheet}>
-                  {(i === current || i < preparedCount) && (
-                    <PageView
-                      page={page}
-                      settings={settings}
-                      glyphs={store}
-                      pageNumber={i + 1}
-                      totalPages={total}
-                      revision={complete ? -1 : version}
-                    />
-                  )}
-                </div>
-              );
-            })}
+            {total === 0 && <SampleSheet sample={sample} settings={settings} />}
+            {pages.map((page, i) => (
+              <div key={i} data-sheet data-current={i === current} className={styles.sheet}>
+                {(i === current || i < preparedCount) && (
+                  <PageView
+                    page={page}
+                    settings={settings}
+                    glyphs={store}
+                    pageNumber={i + 1}
+                    totalPages={total}
+                    revision={dataReady ? -1 : version}
+                  />
+                )}
+              </div>
+            ))}
           </div>
         </section>
       </div>

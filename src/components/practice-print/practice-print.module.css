@@ -12,6 +12,19 @@
   margin-top: 0.5rem;
   color: #555;
 }
+.intro ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+}
+.intro li {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid #111;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
 
 .tool {
   display: grid;
@@ -29,6 +42,14 @@
 }
 .after:empty {
   display: none;
+}
+/* 移動ボタンの行き先。固定の見出しと下部のバーに隠れない位置で止める */
+.tool :is(section, .after)[tabindex] {
+  scroll-margin-top: 72px;
+  outline: none;
+}
+.tool :is(button, input, summary, a) {
+  scroll-margin: 72px 0 140px;
 }
 .card,
 .preview,
@@ -136,6 +157,7 @@
   cursor: pointer;
 }
 .tool :is(button, input, summary, a):focus-visible,
+.help a:focus-visible,
 .choice:focus-within {
   outline: 3px solid #1565c0;
   outline-offset: 2px;
@@ -164,6 +186,7 @@
   gap: 0.375rem;
 }
 .choice {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -192,7 +215,7 @@
 
 .kanjiGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(44px, 2rem), 1fr));
   gap: 4px;
   max-height: 300px;
   margin-top: 0.75rem;
@@ -311,14 +334,30 @@
 .pages[data-zoomed="true"] .sheet {
   width: max(200%, 900px);
 }
-.placeholder {
+.sample figcaption {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  aspect-ratio: 297 / 210;
-  padding: 1rem;
-  color: #555;
-  text-align: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+  background: #fff6ec;
+  font-size: 0.875rem;
+}
+.sample strong {
+  padding: 0 0.5rem;
+  border-radius: 4px;
+  background: #b34700;
+  color: #fff;
+}
+/* 用紙の上半分だけを見せる。狭い画面では、書き順が読める大きさまで左側を拡大する */
+.samplePaper {
+  aspect-ratio: 297 / 190;
+  overflow: hidden;
+}
+.samplePaper svg {
+  width: 220%;
+  height: auto;
 }
 .printNotice {
   display: none;
@@ -330,17 +369,54 @@
   z-index: 10;
   order: 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.375rem 0.75rem;
   margin: 0 -1rem;
-  padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
+  padding: 0.375rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
   border-width: 1px 0 0;
   border-radius: 0;
   box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
 }
+.jumps {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+}
+.jumps button {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  color: #0b57a4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.jumps button[data-on="true"] {
+  border-radius: 8px;
+  background: #fff1e0;
+  color: #8a3600;
+  font-weight: 700;
+}
 .summary {
+  flex: 1 1 9rem;
   min-width: 0;
+}
+.summary progress {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  height: 6px;
+  accent-color: #111;
+}
+.readOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .summary p:first-child {
   display: flex;
@@ -398,6 +474,28 @@
   text-decoration: underline;
 }
 
+.printBar[data-pinned="false"] {
+  position: static;
+}
+
+@media (min-width: 600px) {
+  .samplePaper svg {
+    width: 100%;
+  }
+  .samplePaper {
+    aspect-ratio: 297 / 115;
+  }
+}
+
+/* 配色を固定する設定では、背景色の代わりに枠で選択を示す */
+@media (forced-colors: active) {
+  .choice[data-on="true"],
+  .kanji[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
 @media (min-width: 960px) {
   .tool {
     grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
@@ -414,6 +512,8 @@
   .side {
     position: sticky;
     top: 72px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
     display: grid;
     gap: 1rem;
     min-width: 0;
@@ -427,6 +527,16 @@
     border-radius: 10px;
     box-shadow: none;
   }
+  .jumps {
+    flex: 0 1 auto;
+    order: 1;
+  }
+  .printBar .primary {
+    order: 2;
+  }
+  .narrowOnly {
+    display: none;
+  }
 }
 
 @media print {
@@ -436,6 +546,7 @@
   .pages {
     position: static;
     display: block;
+    max-height: none;
     margin: 0;
     padding: 0;
     overflow: visible;

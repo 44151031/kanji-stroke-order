@@ -6,13 +6,13 @@
 import fs from "fs";
 import path from "path";
 import { renderToStaticMarkup } from "react-dom/server";
-import { LargeGuideSheet, StepGuideSheet } from "@/components/practice-print/GuideSheets";
+import { GuideSheet } from "@/components/practice-print/GuideSheets";
 import PrintSheet from "@/components/practice-print/PrintSheet";
 import { DEFAULT_SETTINGS } from "@/lib/practice-print/config";
 import { buildDocument } from "@/lib/practice-print/document";
 import { createGlyph, getGuideAdvice, type Glyph } from "@/lib/practice-print/glyph";
 import { getElementaryKanji } from "@/lib/practice-print/gradeAllocation";
-import { getGuideCapacity, getSheetMetrics, paginate } from "@/lib/practice-print/layout";
+import { getSheetMetrics, paginate } from "@/lib/practice-print/layout";
 import { parseKanjiVg, toKanjiVgCode } from "@/lib/practice-print/parseKanjiVg";
 import type { PrintSettings } from "@/lib/practice-print/types";
 
@@ -72,38 +72,25 @@ function sheets(kanji: readonly string[], change: Partial<PrintSettings>, rotate
   }));
 }
 
-function guides(kanji: readonly string[], change: Partial<PrintSettings>): Rendered[] {
+/** 見本だけのページ。練習ページは含めない */
+function guides(large: readonly string[], steps: readonly string[], change: Partial<PrintSettings>): Rendered[] {
   const settings = { ...DEFAULT_SETTINGS, ...change };
-  const { perPage } = getGuideCapacity(settings);
-  const glyphs = loadGlyphs(kanji);
-  const total = Math.ceil(kanji.length / perPage);
-  return Array.from({ length: total }, (_, i) => ({
-    orientation: settings.orientation,
-    html: renderToStaticMarkup(
-      <LargeGuideSheet
-        kanji={kanji.slice(i * perPage, (i + 1) * perPage)}
-        settings={settings}
-        glyphs={glyphs}
-        pageNumber={i + 1}
-        totalPages={total}
-      />
-    ),
-  }));
-}
-
-function steps(kanji: readonly string[], change: Partial<PrintSettings>): Rendered[] {
-  const settings = { ...DEFAULT_SETTINGS, ...change };
-  const glyphs = loadGlyphs(kanji);
+  const glyphs = loadGlyphs([...large, ...steps]);
   const pages = buildDocument({
-    kanji: [], settings, large: [], steps: kanji, countStrokes: (char) => glyphs.get(char)!.data.strokes.length,
+    kanji: [], settings, large, steps, countStrokes: (char) => glyphs.get(char)!.data.strokes.length,
   });
   return pages.flatMap((page, i) =>
-    page.type === "steps"
+    page.type === "guide"
       ? {
           orientation: settings.orientation,
           html: renderToStaticMarkup(
-            <StepGuideSheet
-              blocks={page.blocks} settings={settings} glyphs={glyphs} pageNumber={i + 1} totalPages={pages.length}
+            <GuideSheet
+              large={page.large}
+              blocks={page.blocks}
+              settings={settings}
+              glyphs={glyphs}
+              pageNumber={i + 1}
+              totalPages={pages.length}
             />
           ),
         }
@@ -200,11 +187,11 @@ write("03-multiple-rows", "複数行", [
   ...sheets([..."口森鬱"], { rowsPerKanji: 1, traceCells: 0, strokeStyle: "plain", showGuides: false, showNameDate: false }),
 ]);
 write("04-overlap-prone", "番号が重なりやすい字", sheets(OVERLAP_PRONE, {}));
-write("05-large-guide", "拡大見本（試作）", [...guides(hard, {}), ...guides(hard, { strokeStyle: "mono" })]);
+write("05-large-guide", "拡大見本（試作）", [...guides(hard, [], {}), ...guides(hard, [], { strokeStyle: "mono" })]);
 write("07-step-guide", "一画ずつの見本（試作）", [
-  ...steps([..."葉構亀繭鬱戸"], { strokeStyle: "mono" }),
-  ...steps([..."読躍籠鬱森"], {}),
-  ...steps([..."鬱読"], { orientation: "portrait" }),
+  ...guides([], [..."葉構亀繭鬱戸"], { strokeStyle: "mono" }),
+  ...guides([], [..."読躍籠鬱森"], {}),
+  ...guides([], [..."鬱読"], { orientation: "portrait" }),
 ]);
 write("06-safari-a-landscape", "Safari確認 A案 横向き指定", sheets(all.slice(0, 18), { title: "A案：印刷画面で横向きを選ぶ" }));
 write("06-safari-b-rotated", "Safari確認 B案 90度回転", sheets(all.slice(0, 18), { title: "B案：縦の用紙に90度回転" }, true));

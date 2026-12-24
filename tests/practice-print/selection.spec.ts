@@ -42,4 +42,17 @@ describe("漢字の選択", () => {
     expect([...state.guides.large]).toEqual(["鬱"]);
     expect(state.guides.steps.size).toBe(0);
   });
+
+  test("外した字を選び直しても見本は付かず、元に戻したときだけ見本も戻る", () => {
+    const withGuide: SelectionAction[] = [add("森鬱"), { type: "guide", kind: "large", kanji: ["森", "鬱"], add: true }];
+    const large = (...actions: SelectionAction[]) => {
+      const state = run(...withGuide, ...actions);
+      return state.selected.filter((kanji) => state.guides.large.has(kanji)).join("");
+    };
+    expect(large({ type: "clear" }, { type: "undo" })).toBe("森鬱");
+    expect(large({ type: "clear" }, add("森"))).toBe("");
+    expect(large({ type: "remove", kanji: ["森"] }, add("森"))).toBe("鬱");
+    expect(large({ type: "toggle", kanji: "森", joyo: joyoSet }, { type: "toggle", kanji: "森", joyo: joyoSet })).toBe("鬱");
+    expect(large(add("山"))).toBe("森鬱");
+  });
 });

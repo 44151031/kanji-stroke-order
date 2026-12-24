@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { GUIDE_CELL, HEADER_HEIGHT, MARGIN, STEP_CAPTION } from "@/lib/practice-print/config";
 import type { StepBlock } from "@/lib/practice-print/document";
 import { getGuideCapacity, getStepMetrics, PAPER } from "@/lib/practice-print/layout";
@@ -8,49 +7,21 @@ import { getStrokePaint } from "@/lib/practice-print/strokeColors";
 import type { PrintSettings, Stroke } from "@/lib/practice-print/types";
 import { Footer, FONT, LINE, StrokeOrder, type GlyphSource } from "./PrintSheet";
 
-interface GuideSheetProps {
+interface GuideContentProps {
   settings: PrintSettings;
   glyphs: GlyphSource;
-  pageNumber: number;
-  totalPages: number;
 }
 
-function GuidePaper({
-  title,
-  label,
-  settings,
-  pageNumber,
-  totalPages,
-  children,
-}: Omit<GuideSheetProps, "glyphs"> & { title: string; label: string; children: ReactNode }) {
-  const { width, height } = PAPER[settings.orientation];
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={`${width}mm`}
-      height={`${height}mm`}
-      viewBox={`0 0 ${width} ${height}`}
-      role="img"
-      aria-label={label}
-      style={{ display: "block" }}
-    >
-      <text x={MARGIN} y={MARGIN + HEADER_HEIGHT - 5} fontFamily={FONT} fontSize={5} fill="#111">
-        {title}
-      </text>
-      {children}
-      <Footer width={width} height={height} page={pageNumber} total={totalPages} />
-    </svg>
-  );
-}
-
-/** 番号が小さくなる字をまとめた拡大見本のページ */
-export function LargeGuideSheet({ kanji, glyphs, ...props }: GuideSheetProps & { kanji: readonly string[] }) {
-  const { settings } = props;
+/** 番号が小さくなる字の拡大見本 */
+function LargeGuides({ kanji, glyphs, settings }: GuideContentProps & { kanji: readonly string[] }) {
   const { width } = PAPER[settings.orientation];
   const { columns } = getGuideCapacity(settings);
   const gap = (width - MARGIN * 2 - columns * GUIDE_CELL) / (columns - 1);
   return (
-    <GuidePaper title="筆順の拡大見本" label={`筆順の拡大見本：${kanji.join("、")}`} {...props}>
+    <>
+      <text x={MARGIN} y={MARGIN + HEADER_HEIGHT - 5} fontFamily={FONT} fontSize={5} fill="#111">
+        筆順の拡大見本
+      </text>
       {kanji.map((char, i) => {
         const glyph = glyphs.get(char);
         if (!glyph) return null;
@@ -65,7 +36,7 @@ export function LargeGuideSheet({ kanji, glyphs, ...props }: GuideSheetProps & {
           </g>
         );
       })}
-    </GuidePaper>
+    </>
   );
 }
 
@@ -78,17 +49,19 @@ export function joinPaths(strokes: readonly Stroke[]): string {
  * 一画ずつの見本。先頭のコマは完成形、続くコマは「書き終えた画＝グレー、今書く画＝濃い線」。
  * 番号をコマの下に置くので、番号と筆画の対応を位置や色で見分ける必要がない。
  */
-export function StepGuideSheet({ blocks, glyphs, ...props }: GuideSheetProps & { blocks: readonly StepBlock[] }) {
-  const { settings } = props;
-  const { cell, rowHeight, framesPerRow } = getStepMetrics(settings);
+function StepGuides({
+  blocks,
+  largeCount,
+  glyphs,
+  settings,
+}: GuideContentProps & { blocks: readonly StepBlock[]; largeCount: number }) {
+  const { cell, rowHeight, framesPerRow, top } = getStepMetrics(settings, largeCount);
   const scale = cell / KANJIVG_SIZE;
-  const top = MARGIN + HEADER_HEIGHT;
   return (
-    <GuidePaper
-      title="一画ずつの書き順（● は書き始め）"
-      label={`一画ずつの書き順：${blocks.map(({ kanji }) => kanji).join("、")}`}
-      {...props}
-    >
+    <>
+      <text x={MARGIN} y={top - 5} fontFamily={FONT} fontSize={5} fill="#111">
+        一画ずつの書き順（● は書き始め）
+      </text>
       {blocks.map(({ kanji, row }) => {
         const strokes = glyphs.get(kanji)?.data.strokes;
         if (!strokes) return null;
@@ -137,6 +110,44 @@ export function StepGuideSheet({ blocks, glyphs, ...props }: GuideSheetProps & {
           </g>
         );
       })}
-    </GuidePaper>
+    </>
+  );
+}
+
+/** 見本のページ。拡大見本の下に空きがあるときは、一画ずつの見本も同じ大きさのまま続ける。 */
+export function GuideSheet({
+  large,
+  blocks,
+  settings,
+  glyphs,
+  pageNumber,
+  totalPages,
+}: GuideContentProps & {
+  large: readonly string[];
+  blocks: readonly StepBlock[];
+  pageNumber: number;
+  totalPages: number;
+}) {
+  const { width, height } = PAPER[settings.orientation];
+  const label = [
+    large.length > 0 && `筆順の拡大見本：${large.join("、")}`,
+    blocks.length > 0 && `一画ずつの書き順：${blocks.map(({ kanji }) => kanji).join("、")}`,
+  ].filter(Boolean);
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={`${width}mm`}
+      height={`${height}mm`}
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label={label.join("。")}
+      style={{ display: "block" }}
+    >
+      {large.length > 0 && <LargeGuides kanji={large} settings={settings} glyphs={glyphs} />}
+      {blocks.length > 0 && (
+        <StepGuides blocks={blocks} largeCount={large.length} settings={settings} glyphs={glyphs} />
+      )}
+      <Footer width={width} height={height} page={pageNumber} total={totalPages} />
+    </svg>
   );
 }

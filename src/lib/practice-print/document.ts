@@ -8,8 +8,8 @@ export interface StepBlock {
 
 export type DocumentPage =
   | { type: "sheet"; page: SheetPage }
-  | { type: "large"; kanji: string[] }
-  | { type: "steps"; blocks: StepBlock[] };
+  /** 見本のページ。上に拡大見本、下に一画ずつの見本を置く（どちらか一方だけのこともある） */
+  | { type: "guide"; large: string[]; blocks: StepBlock[] };
 
 export interface DocumentInput {
   kanji: readonly string[];
@@ -20,39 +20,35 @@ export interface DocumentInput {
   countStrokes: (kanji: string) => number;
 }
 
-export function pageKanji(page: DocumentPage): string[] {
-  return page.type === "sheet"
-    ? page.page.blocks.map(({ kanji }) => kanji)
-    : page.type === "large"
-      ? page.kanji
-      : page.blocks.map(({ kanji }) => kanji);
-}
-
 /**
- * 印刷する全ページを、練習・拡大見本・一画ずつの見本の順に並べる。
+ * 印刷する全ページを、練習・見本の順に並べる。
  * 画面の枚数表示・プレビュー・印刷は、すべてこの結果を使う。
  */
 export function buildDocument({ kanji, settings, large, steps, countStrokes }: DocumentInput): DocumentPage[] {
   const pages: DocumentPage[] = paginate(kanji, settings).map((page) => ({ type: "sheet", page }));
 
   const { perPage } = getGuideCapacity(settings);
-  for (let i = 0; i < large.length; i += perPage) {
-    pages.push({ type: "large", kanji: large.slice(i, i + perPage) });
+  let guide = { type: "guide" as const, large: large.slice(0, perPage), blocks: [] as StepBlock[] };
+  for (let i = perPage; i < large.length; i += perPage) {
+    pages.push(guide);
+    guide = { type: "guide", large: large.slice(i, i + perPage), blocks: [] };
   }
 
-  const { rowsPerPage, framesPerRow } = getStepMetrics(settings);
-  let blocks: StepBlock[] = [];
+  // 最後の拡大見本の下に空きがあれば、そこから一画ずつの見本を入れて用紙を節約する
+  let { rowsPerPage } = getStepMetrics(settings, guide.large.length);
+  const { framesPerRow } = getStepMetrics(settings);
   let row = 0;
   for (const char of steps) {
     const rows = Math.max(1, Math.ceil(countStrokes(char) / framesPerRow));
     if (row + rows > rowsPerPage) {
-      pages.push({ type: "steps", blocks });
-      blocks = [];
+      pages.push(guide);
+      guide = { type: "guide", large: [], blocks: [] };
+      ({ rowsPerPage } = getStepMetrics(settings));
       row = 0;
     }
-    blocks.push({ kanji: char, row });
+    guide.blocks.push({ kanji: char, row });
     row += rows;
   }
-  if (blocks.length > 0) pages.push({ type: "steps", blocks });
+  if (guide.large.length > 0 || guide.blocks.length > 0) pages.push(guide);
   return pages;
 }

@@ -5,7 +5,9 @@ import Breadcrumb from "@/components/common/Breadcrumb";
 import PracticePrintClient from "@/components/practice-print/PracticePrintClient";
 import styles from "@/components/practice-print/practice-print.module.css";
 import { siteMeta } from "@/lib/metadata";
+import { createGlyph } from "@/lib/practice-print/glyph";
 import { ALLOCATION_SOURCE } from "@/lib/practice-print/gradeAllocation";
+import { parseKanjiVg, toKanjiVgCode } from "@/lib/practice-print/parseKanjiVg";
 import { MAX_KANJI } from "@/lib/practice-print/types";
 
 const TITLE = "漢字練習プリント無料作成｜書き順付き・A4印刷対応";
@@ -28,6 +30,15 @@ function loadJoyoKanji(): string {
   return entries.map(({ kanji }) => kanji).join("");
 }
 
+/** 漢字を選ぶ前の見本。ビルド時に既存の SVG から作り、ページに含める */
+function loadSample() {
+  return [..."口山森"].map((kanji) => {
+    const file = path.join(process.cwd(), "public", "kanjivg", `${toKanjiVgCode(kanji)}.svg`);
+    const { data, placement } = createGlyph(parseKanjiVg(fs.readFileSync(file, "utf-8"), kanji));
+    return { data, placement };
+  });
+}
+
 export default function PracticePrintPage() {
   return (
     <div data-practice-print>
@@ -35,11 +46,16 @@ export default function PracticePrintPage() {
         <Breadcrumb items={[{ label: "トップ", href: "/" }, { label: "漢字練習プリント作成" }]} />
         <header className={styles.intro}>
           <h1>漢字練習プリント無料作成｜書き順付き・A4印刷対応</h1>
-          <p>漢字を選ぶと、書き順付きの練習プリントができます。登録不要・無料です。</p>
+          <ul aria-label="特長">
+            <li>無料</li>
+            <li>登録不要</li>
+            <li>書き順付き</li>
+          </ul>
+          <p>漢字を選ぶだけで、すぐに印刷できる練習プリントができます。</p>
         </header>
       </div>
 
-      <PracticePrintClient joyo={loadJoyoKanji()} />
+      <PracticePrintClient joyo={loadJoyoKanji()} sample={loadSample()} />
 
       <div data-screen-only className={styles.help}>
         <section>
