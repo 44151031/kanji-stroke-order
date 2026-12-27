@@ -5,8 +5,11 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 
 describe("既存 SEO からの分離", () => {
-  test("公開承認まで、サイトマップと robots.txt に現れない", () => {
-    expect(sitemap().filter(({ url }) => url.includes("practice-print"))).toEqual([]);
+  test("サイトマップには正規の URL を1件だけ載せ、robots.txt には書かない", () => {
+    const urls = sitemap().map(({ url }) => url);
+    expect(urls.filter((url) => url.includes("practice-print"))).toEqual(["https://kanji-stroke-order.com/practice-print"]);
+    expect(urls).toHaveLength(2614);
+    expect(new Set(urls).size).toBe(2614);
     expect(JSON.stringify(robots())).not.toContain("practice-print");
   });
 
@@ -21,6 +24,7 @@ describe("既存 SEO からの分離", () => {
       "app/grade/[n]/page.tsx",
       "app/kanji/[slug]/page.tsx",
       "app/page.tsx",
+      "app/sitemap.ts",
       "components/layout/Footer.tsx",
       "components/layout/Header.tsx",
     ]);
