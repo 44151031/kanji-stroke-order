@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from "react";
+import { trackGradeHandoff, trackPracticePrint } from "@/lib/practice-print/analytics";
 import { needsManualLandscape } from "@/lib/practice-print/browser";
 import { DEFAULT_SETTINGS, PAPER_SAVING_THRESHOLD } from "@/lib/practice-print/config";
 import { buildDocument, type DocumentPage } from "@/lib/practice-print/document";
@@ -100,6 +101,7 @@ export default function PracticePrintClient({ joyo, sample }: PracticePrintClien
   useEffect(() => {
     const apply = () => {
       const handoff = parseFragment(window.location.hash, joyoSet);
+      trackGradeHandoff(handoff?.type === "grade" ? handoff.grade : null);
       if (handoff?.type === "kanji") dispatch({ type: "add", text: handoff.kanji.join(""), joyo: joyoSet });
       if (handoff?.type === "grade") {
         setOpenGrade(handoff.grade);
@@ -180,7 +182,19 @@ export default function PracticePrintClient({ joyo, sample }: PracticePrintClien
   const print = () => {
     setConfirming(false);
     // 確認の画面が閉じてから印刷画面を開く
-    setTimeout(() => window.print(), 0);
+    setTimeout(() => {
+      trackPracticePrint("practice_print_request", {});
+      window.print();
+    }, 0);
+  };
+  const pressPrint = () => {
+    trackPracticePrint("practice_print_click", {
+      kanji_count: selected.length,
+      page_count: total,
+      paper_orientation: settings.orientation,
+    });
+    if (total > PAPER_SAVING_THRESHOLD) setConfirming(true);
+    else print();
   };
 
   const removeAll = useCallback((kanji: readonly string[]) => dispatch({ type: "remove", kanji }), []);
@@ -343,7 +357,7 @@ export default function PracticePrintClient({ joyo, sample }: PracticePrintClien
             type="button"
             className={styles.primary}
             disabled={!canPrint}
-            onClick={() => (total > PAPER_SAVING_THRESHOLD ? setConfirming(true) : print())}
+            onClick={pressPrint}
           >
             印刷する
           </button>
