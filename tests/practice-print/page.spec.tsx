@@ -6,8 +6,8 @@ import PrintStyle from "@/components/practice-print/PrintStyle";
 import { needsManualLandscape } from "@/lib/practice-print/browser";
 
 describe("/practice-print", () => {
-  test("公開の承認を得るまで noindex で、canonical は固定の URL", () => {
-    expect(metadata.robots).toEqual({ index: false, follow: false, googleBot: { index: false, follow: false } });
+  test("サイト共通の index, follow を使い、canonical は固定の URL", () => {
+    expect(metadata.robots).toBeUndefined();
     expect(metadata.alternates?.canonical).toBe("https://kanji-stroke-order.com/practice-print");
   });
 

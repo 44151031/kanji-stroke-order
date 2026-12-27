@@ -12,16 +12,30 @@ import { MAX_KANJI } from "@/lib/practice-print/types";
 
 const TITLE = "漢字練習プリント無料作成｜書き順付き・A4印刷対応";
 const DESCRIPTION =
-  "練習したい漢字を選ぶだけで、書き順とお手本・なぞり書き付きの漢字練習プリントを作れます。常用漢字2136字に対応。登録不要・無料で、A4用紙への印刷やPDF保存ができます。";
+  "練習したい漢字を入力するか、学年から選ぶだけで、書き順・お手本・なぞり書き付きの漢字練習プリントを無料で作成できます。常用漢字2,136字に対応。登録不要で、A4印刷やPDF保存ができます。";
 const URL = `${siteMeta.url}/practice-print`;
+const IMAGE = `${siteMeta.url}${siteMeta.image}`;
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, siteName: siteMeta.siteName, type: "website" },
-  // 公開の承認を得るまで検索結果に載せない
-  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
+    siteName: siteMeta.siteName,
+    type: "website",
+    images: [{ url: IMAGE, width: siteMeta.imageWidth, height: siteMeta.imageHeight, alt: TITLE }],
+  },
+  twitter: {
+    card: siteMeta.twitterCard,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [IMAGE],
+    creator: siteMeta.twitterCreator,
+  },
+  // robots は指定せず、サイト共通の index, follow を使う
 };
 
 function loadJoyoKanji(): string {

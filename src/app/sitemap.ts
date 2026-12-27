@@ -104,6 +104,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    // 漢字練習プリント作成
+    {
+      url: `${baseUrl}/practice-print`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     // 運営管理
     {
       url: `${baseUrl}/operation`,
