@@ -33,6 +33,24 @@ describe("漢字の選択", () => {
     expect(joyo.length).toBe(2136);
   });
 
+  test("学年の引き継ぎは前の選択と入れ替え、前の選択は元に戻せる", () => {
+    const grade = getElementaryKanji(4);
+    const replace: SelectionAction = { type: "replace", kanji: grade };
+    expect(run(replace)).toMatchObject({ selected: grade, undo: null, result: null });
+    const replaced = run(add("山岡"), { type: "guide", kind: "large", kanji: ["岡"], add: true }, replace);
+    expect(replaced.selected).toEqual(grade);
+    expect(replaced.guides.large.size).toBe(0);
+    expect(chars(selectionReducer(replaced, { type: "undo" }))).toBe("山岡");
+  });
+
+  test("同じ学年を重ねて引き継いでも変わらず、重複と202字超は受け付けない", () => {
+    const replace: SelectionAction = { type: "replace", kanji: getElementaryKanji(6) };
+    const once = run(replace);
+    expect(selectionReducer(once, replace)).toBe(once);
+    expect(chars(run({ type: "replace", kanji: ["山", "山", "川"] }))).toBe("山川");
+    expect(run({ type: "replace", kanji: joyo }).selected).toHaveLength(202);
+  });
+
   test("見本の追加と取り消しは、種類ごとに独立している", () => {
     const state = run(
       add("鬱臓"),
