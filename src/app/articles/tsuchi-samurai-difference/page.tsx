@@ -128,7 +128,7 @@ export default function Page() {
       <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">練習のヒント</h2>
       <p>
         「土」は<Link href="/grade/1" className="text-blue-600 hover:text-blue-800 underline">小学1年生</Link>、
-        「士」は<Link href="/grade/4" className="text-blue-600 hover:text-blue-800 underline">小学4年生</Link>で習います。
+        「士」は<Link href="/grade/5" className="text-blue-600 hover:text-blue-800 underline">小学5年生</Link>で習います。
         先に「土」をしっかり覚えている子ほど、「士」が出てきたときに
         横棒の長さを意識せず書いてしまいがちなので、
         「武士」「博士」など熟語ごと書いて比べる練習がおすすめです。

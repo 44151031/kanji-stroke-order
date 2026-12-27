@@ -2640,10 +2640,10 @@
     "strokes": 18
   },
   {
-    "kanji": "士",
-    "ucsHex": "058eb",
+    "kanji": "井",
+    "ucsHex": "04e95",
     "grade": 4,
-    "strokes": 3
+    "strokes": 4
   },
   {
     "kanji": "欠",
@@ -2696,12 +2696,6 @@
   {
     "kanji": "司",
     "ucsHex": "053f8",
-    "grade": 4,
-    "strokes": 5
-  },
-  {
-    "kanji": "史",
-    "ucsHex": "053f2",
     "grade": 4,
     "strokes": 5
   },
@@ -2838,8 +2832,8 @@
     "strokes": 7
   },
   {
-    "kanji": "囲",
-    "ucsHex": "056f2",
+    "kanji": "沖",
+    "ucsHex": "06c96",
     "grade": 4,
     "strokes": 7
   },
@@ -2852,6 +2846,12 @@
   {
     "kanji": "完",
     "ucsHex": "05b8c",
+    "grade": 4,
+    "strokes": 7
+  },
+  {
+    "kanji": "岐",
+    "ucsHex": "05c90",
     "grade": 4,
     "strokes": 7
   },
@@ -2874,14 +2874,20 @@
     "strokes": 7
   },
   {
-    "kanji": "告",
-    "ucsHex": "0544a",
+    "kanji": "佐",
+    "ucsHex": "04f50",
     "grade": 4,
     "strokes": 7
   },
   {
     "kanji": "材",
     "ucsHex": "06750",
+    "grade": 4,
+    "strokes": 7
+  },
+  {
+    "kanji": "阪",
+    "ucsHex": "0962a",
     "grade": 4,
     "strokes": 7
   },
@@ -2966,6 +2972,12 @@
   {
     "kanji": "英",
     "ucsHex": "082f1",
+    "grade": 4,
+    "strokes": 8
+  },
+  {
+    "kanji": "岡",
+    "ucsHex": "05ca1",
     "grade": 4,
     "strokes": 8
   },
@@ -3072,8 +3084,8 @@
     "strokes": 8
   },
   {
-    "kanji": "毒",
-    "ucsHex": "06bd2",
+    "kanji": "奈",
+    "ucsHex": "05948",
     "grade": 4,
     "strokes": 8
   },
@@ -3086,6 +3098,12 @@
   {
     "kanji": "府",
     "ucsHex": "05e9c",
+    "grade": 4,
+    "strokes": 8
+  },
+  {
+    "kanji": "阜",
+    "ucsHex": "0961c",
     "grade": 4,
     "strokes": 8
   },
@@ -3108,8 +3126,8 @@
     "strokes": 8
   },
   {
-    "kanji": "胃",
-    "ucsHex": "080c3",
+    "kanji": "茨",
+    "ucsHex": "08328",
     "grade": 4,
     "strokes": 9
   },
@@ -3120,26 +3138,20 @@
     "strokes": 9
   },
   {
-    "kanji": "紀",
-    "ucsHex": "07d00",
-    "grade": 4,
-    "strokes": 9
-  },
-  {
     "kanji": "軍",
     "ucsHex": "08ecd",
     "grade": 4,
     "strokes": 9
   },
   {
-    "kanji": "型",
-    "ucsHex": "0578b",
+    "kanji": "建",
+    "ucsHex": "05efa",
     "grade": 4,
     "strokes": 9
   },
   {
-    "kanji": "建",
-    "ucsHex": "05efa",
+    "kanji": "香",
+    "ucsHex": "09999",
     "grade": 4,
     "strokes": 9
   },
@@ -3162,6 +3174,12 @@
     "strokes": 9
   },
   {
+    "kanji": "城",
+    "ucsHex": "057ce",
+    "grade": 4,
+    "strokes": 9
+  },
+  {
     "kanji": "信",
     "ucsHex": "04fe1",
     "grade": 4,
@@ -3176,6 +3194,12 @@
   {
     "kanji": "単",
     "ucsHex": "05358",
+    "grade": 4,
+    "strokes": 9
+  },
+  {
+    "kanji": "栃",
+    "ucsHex": "06803",
     "grade": 4,
     "strokes": 9
   },
@@ -3252,20 +3276,8 @@
     "strokes": 10
   },
   {
-    "kanji": "航",
-    "ucsHex": "0822a",
-    "grade": 4,
-    "strokes": 10
-  },
-  {
     "kanji": "差",
     "ucsHex": "05dee",
-    "grade": 4,
-    "strokes": 10
-  },
-  {
-    "kanji": "殺",
-    "ucsHex": "06bba",
     "grade": 4,
     "strokes": 10
   },
@@ -3330,18 +3342,6 @@
     "strokes": 10
   },
   {
-    "kanji": "粉",
-    "ucsHex": "07c89",
-    "grade": 4,
-    "strokes": 10
-  },
-  {
-    "kanji": "脈",
-    "ucsHex": "08108",
-    "grade": 4,
-    "strokes": 10
-  },
-  {
     "kanji": "浴",
     "ucsHex": "06d74",
     "grade": 4,
@@ -3372,12 +3372,6 @@
     "strokes": 11
   },
   {
-    "kanji": "救",
-    "ucsHex": "06551",
-    "grade": 4,
-    "strokes": 11
-  },
-  {
     "kanji": "健",
     "ucsHex": "05065",
     "grade": 4,
@@ -3396,8 +3390,26 @@
     "strokes": 11
   },
   {
+    "kanji": "崎",
+    "ucsHex": "05d0e",
+    "grade": 4,
+    "strokes": 11
+  },
+  {
+    "kanji": "埼",
+    "ucsHex": "057fc",
+    "grade": 4,
+    "strokes": 11
+  },
+  {
     "kanji": "産",
     "ucsHex": "07523",
+    "grade": 4,
+    "strokes": 11
+  },
+  {
+    "kanji": "鹿",
+    "ucsHex": "09e7f",
     "grade": 4,
     "strokes": 11
   },
@@ -3426,24 +3438,6 @@
     "strokes": 11
   },
   {
-    "kanji": "停",
-    "ucsHex": "0505c",
-    "grade": 4,
-    "strokes": 11
-  },
-  {
-    "kanji": "堂",
-    "ucsHex": "05802",
-    "grade": 4,
-    "strokes": 11
-  },
-  {
-    "kanji": "得",
-    "ucsHex": "05f97",
-    "grade": 4,
-    "strokes": 11
-  },
-  {
     "kanji": "敗",
     "ucsHex": "06557",
     "grade": 4,
@@ -3468,10 +3462,22 @@
     "strokes": 11
   },
   {
+    "kanji": "梨",
+    "ucsHex": "068a8",
+    "grade": 4,
+    "strokes": 11
+  },
+  {
     "kanji": "陸",
     "ucsHex": "09678",
     "grade": 4,
     "strokes": 11
+  },
+  {
+    "kanji": "賀",
+    "ucsHex": "08cc0",
+    "grade": 4,
+    "strokes": 12
   },
   {
     "kanji": "街",
@@ -3482,12 +3488,6 @@
   {
     "kanji": "覚",
     "ucsHex": "0899a",
-    "grade": 4,
-    "strokes": 12
-  },
-  {
-    "kanji": "喜",
-    "ucsHex": "0559c",
     "grade": 4,
     "strokes": 12
   },
@@ -3528,6 +3528,12 @@
     "strokes": 12
   },
   {
+    "kanji": "滋",
+    "ucsHex": "06ecb",
+    "grade": 4,
+    "strokes": 12
+  },
+  {
     "kanji": "順",
     "ucsHex": "09806",
     "grade": 4,
@@ -3536,12 +3542,6 @@
   {
     "kanji": "焼",
     "ucsHex": "0713c",
-    "grade": 4,
-    "strokes": 12
-  },
-  {
-    "kanji": "象",
-    "ucsHex": "08c61",
     "grade": 4,
     "strokes": 12
   },
@@ -3564,12 +3564,6 @@
     "strokes": 12
   },
   {
-    "kanji": "貯",
-    "ucsHex": "08caf",
-    "grade": 4,
-    "strokes": 12
-  },
-  {
     "kanji": "博",
     "ucsHex": "0535a",
     "grade": 4,
@@ -3582,8 +3576,14 @@
     "strokes": 12
   },
   {
-    "kanji": "費",
-    "ucsHex": "08cbb",
+    "kanji": "媛",
+    "ucsHex": "05a9b",
+    "grade": 4,
+    "strokes": 12
+  },
+  {
+    "kanji": "富",
+    "ucsHex": "05bcc",
     "grade": 4,
     "strokes": 12
   },
@@ -3614,6 +3614,12 @@
   {
     "kanji": "塩",
     "ucsHex": "05869",
+    "grade": 4,
+    "strokes": 13
+  },
+  {
+    "kanji": "群",
+    "ucsHex": "07fa4",
     "grade": 4,
     "strokes": 13
   },
@@ -3660,12 +3666,6 @@
     "strokes": 13
   },
   {
-    "kanji": "腸",
-    "ucsHex": "08178",
-    "grade": 4,
-    "strokes": 13
-  },
-  {
     "kanji": "働",
     "ucsHex": "050cd",
     "grade": 4,
@@ -3696,6 +3696,12 @@
     "strokes": 14
   },
   {
+    "kanji": "熊",
+    "ucsHex": "0718a",
+    "grade": 4,
+    "strokes": 14
+  },
+  {
     "kanji": "察",
     "ucsHex": "05bdf",
     "grade": 4,
@@ -3720,8 +3726,8 @@
     "strokes": 14
   },
   {
-    "kanji": "歴",
-    "ucsHex": "06b74",
+    "kanji": "徳",
+    "ucsHex": "05fb3",
     "grade": 4,
     "strokes": 14
   },
@@ -3738,20 +3744,26 @@
     "strokes": 15
   },
   {
+    "kanji": "潟",
+    "ucsHex": "06f5f",
+    "grade": 4,
+    "strokes": 15
+  },
+  {
     "kanji": "器",
     "ucsHex": "05668",
     "grade": 4,
     "strokes": 15
   },
   {
-    "kanji": "賞",
-    "ucsHex": "08cde",
+    "kanji": "選",
+    "ucsHex": "09078",
     "grade": 4,
     "strokes": 15
   },
   {
-    "kanji": "選",
-    "ucsHex": "09078",
+    "kanji": "縄",
+    "ucsHex": "07e04",
     "grade": 4,
     "strokes": 15
   },
@@ -3846,6 +3858,12 @@
     "strokes": 3
   },
   {
+    "kanji": "士",
+    "ucsHex": "058eb",
+    "grade": 5,
+    "strokes": 3
+  },
+  {
     "kanji": "支",
     "ucsHex": "0652f",
     "grade": 5,
@@ -3896,6 +3914,12 @@
   {
     "kanji": "句",
     "ucsHex": "053e5",
+    "grade": 5,
+    "strokes": 5
+  },
+  {
+    "kanji": "史",
+    "ucsHex": "053f2",
     "grade": 5,
     "strokes": 5
   },
@@ -3954,12 +3978,6 @@
     "strokes": 6
   },
   {
-    "kanji": "舌",
-    "ucsHex": "0820c",
-    "grade": 5,
-    "strokes": 6
-  },
-  {
     "kanji": "団",
     "ucsHex": "056e3",
     "grade": 5,
@@ -3970,6 +3988,12 @@
     "ucsHex": "04efb",
     "grade": 5,
     "strokes": 6
+  },
+  {
+    "kanji": "囲",
+    "ucsHex": "056f2",
+    "grade": 5,
+    "strokes": 7
   },
   {
     "kanji": "応",
@@ -3992,6 +4016,12 @@
   {
     "kanji": "均",
     "ucsHex": "05747",
+    "grade": 5,
+    "strokes": 7
+  },
+  {
+    "kanji": "告",
+    "ucsHex": "0544a",
     "grade": 5,
     "strokes": 7
   },
@@ -4080,12 +4110,6 @@
     "strokes": 8
   },
   {
-    "kanji": "券",
-    "ucsHex": "05238",
-    "grade": 5,
-    "strokes": 8
-  },
-  {
     "kanji": "効",
     "ucsHex": "052b9",
     "grade": 5,
@@ -4116,12 +4140,6 @@
     "strokes": 8
   },
   {
-    "kanji": "承",
-    "ucsHex": "0627f",
-    "grade": 5,
-    "strokes": 8
-  },
-  {
     "kanji": "招",
     "ucsHex": "062db",
     "grade": 5,
@@ -4136,6 +4154,12 @@
   {
     "kanji": "性",
     "ucsHex": "06027",
+    "grade": 5,
+    "strokes": 8
+  },
+  {
+    "kanji": "毒",
+    "ucsHex": "06bd2",
     "grade": 5,
     "strokes": 8
   },
@@ -4164,8 +4188,20 @@
     "strokes": 8
   },
   {
+    "kanji": "紀",
+    "ucsHex": "07d00",
+    "grade": 5,
+    "strokes": 9
+  },
+  {
     "kanji": "逆",
     "ucsHex": "09006",
+    "grade": 5,
+    "strokes": 9
+  },
+  {
+    "kanji": "型",
+    "ucsHex": "0578b",
     "grade": 5,
     "strokes": 9
   },
@@ -4212,12 +4248,6 @@
     "strokes": 9
   },
   {
-    "kanji": "退",
-    "ucsHex": "09000",
-    "grade": 5,
-    "strokes": 9
-  },
-  {
     "kanji": "独",
     "ucsHex": "072ec",
     "grade": 5,
@@ -4242,12 +4272,6 @@
     "strokes": 10
   },
   {
-    "kanji": "恩",
-    "ucsHex": "06069",
-    "grade": 5,
-    "strokes": 10
-  },
-  {
     "kanji": "格",
     "ucsHex": "0683c",
     "grade": 5,
@@ -4266,6 +4290,12 @@
     "strokes": 10
   },
   {
+    "kanji": "航",
+    "ucsHex": "0822a",
+    "grade": 5,
+    "strokes": 10
+  },
+  {
     "kanji": "財",
     "ucsHex": "08ca1",
     "grade": 5,
@@ -4274,6 +4304,12 @@
   {
     "kanji": "桜",
     "ucsHex": "0685c",
+    "grade": 5,
+    "strokes": 10
+  },
+  {
+    "kanji": "殺",
+    "ucsHex": "06bba",
     "grade": 5,
     "strokes": 10
   },
@@ -4314,8 +4350,14 @@
     "strokes": 10
   },
   {
-    "kanji": "俵",
-    "ucsHex": "04ff5",
+    "kanji": "粉",
+    "ucsHex": "07c89",
+    "grade": 5,
+    "strokes": 10
+  },
+  {
+    "kanji": "脈",
+    "ucsHex": "08108",
     "grade": 5,
     "strokes": 10
   },
@@ -4364,6 +4406,12 @@
   {
     "kanji": "規",
     "ucsHex": "0898f",
+    "grade": 5,
+    "strokes": 11
+  },
+  {
+    "kanji": "救",
+    "ucsHex": "06551",
     "grade": 5,
     "strokes": 11
   },
@@ -4458,6 +4506,24 @@
     "strokes": 11
   },
   {
+    "kanji": "停",
+    "ucsHex": "0505c",
+    "grade": 5,
+    "strokes": 11
+  },
+  {
+    "kanji": "堂",
+    "ucsHex": "05802",
+    "grade": 5,
+    "strokes": 11
+  },
+  {
+    "kanji": "得",
+    "ucsHex": "05f97",
+    "grade": 5,
+    "strokes": 11
+  },
+  {
     "kanji": "貧",
     "ucsHex": "08ca7",
     "grade": 5,
@@ -4500,8 +4566,8 @@
     "strokes": 12
   },
   {
-    "kanji": "賀",
-    "ucsHex": "08cc0",
+    "kanji": "喜",
+    "ucsHex": "0559c",
     "grade": 5,
     "strokes": 12
   },
@@ -4520,6 +4586,12 @@
   {
     "kanji": "証",
     "ucsHex": "08a3c",
+    "grade": 5,
+    "strokes": 12
+  },
+  {
+    "kanji": "象",
+    "ucsHex": "08c61",
     "grade": 5,
     "strokes": 12
   },
@@ -4554,6 +4626,12 @@
     "strokes": 12
   },
   {
+    "kanji": "貯",
+    "ucsHex": "08caf",
+    "grade": 5,
+    "strokes": 12
+  },
+  {
     "kanji": "提",
     "ucsHex": "063d0",
     "grade": 5,
@@ -4572,6 +4650,12 @@
     "strokes": 12
   },
   {
+    "kanji": "費",
+    "ucsHex": "08cbb",
+    "grade": 5,
+    "strokes": 12
+  },
+  {
     "kanji": "備",
     "ucsHex": "05099",
     "grade": 5,
@@ -4580,12 +4664,6 @@
   {
     "kanji": "評",
     "ucsHex": "08a55",
-    "grade": 5,
-    "strokes": 12
-  },
-  {
-    "kanji": "富",
-    "ucsHex": "05bcc",
     "grade": 5,
     "strokes": 12
   },
@@ -4628,12 +4706,6 @@
   {
     "kanji": "禁",
     "ucsHex": "07981",
-    "grade": 5,
-    "strokes": 13
-  },
-  {
-    "kanji": "群",
-    "ucsHex": "07fa4",
     "grade": 5,
     "strokes": 13
   },
@@ -4698,12 +4770,6 @@
     "strokes": 13
   },
   {
-    "kanji": "預",
-    "ucsHex": "09810",
-    "grade": 5,
-    "strokes": 13
-  },
-  {
     "kanji": "演",
     "ucsHex": "06f14",
     "grade": 5,
@@ -4758,12 +4824,6 @@
     "strokes": 14
   },
   {
-    "kanji": "銭",
-    "ucsHex": "092ad",
-    "grade": 5,
-    "strokes": 14
-  },
-  {
     "kanji": "総",
     "ucsHex": "07dcf",
     "grade": 5,
@@ -4800,12 +4860,6 @@
     "strokes": 14
   },
   {
-    "kanji": "徳",
-    "ucsHex": "05fb3",
-    "grade": 5,
-    "strokes": 14
-  },
-  {
     "kanji": "複",
     "ucsHex": "08907",
     "grade": 5,
@@ -4820,6 +4874,12 @@
   {
     "kanji": "領",
     "ucsHex": "09818",
+    "grade": 5,
+    "strokes": 14
+  },
+  {
+    "kanji": "歴",
+    "ucsHex": "06b74",
     "grade": 5,
     "strokes": 14
   },
@@ -4848,8 +4908,8 @@
     "strokes": 15
   },
   {
-    "kanji": "敵",
-    "ucsHex": "06575",
+    "kanji": "賞",
+    "ucsHex": "08cde",
     "grade": 5,
     "strokes": 15
   },
@@ -5070,6 +5130,12 @@
     "strokes": 6
   },
   {
+    "kanji": "舌",
+    "ucsHex": "0820c",
+    "grade": 6,
+    "strokes": 6
+  },
+  {
     "kanji": "存",
     "ucsHex": "05b58",
     "grade": 6,
@@ -5166,6 +5232,12 @@
     "strokes": 8
   },
   {
+    "kanji": "券",
+    "ucsHex": "05238",
+    "grade": 6,
+    "strokes": 8
+  },
+  {
     "kanji": "呼",
     "ucsHex": "0547c",
     "grade": 6,
@@ -5186,6 +5258,12 @@
   {
     "kanji": "宗",
     "ucsHex": "05b97",
+    "grade": 6,
+    "strokes": 8
+  },
+  {
+    "kanji": "承",
+    "ucsHex": "0627f",
     "grade": 6,
     "strokes": 8
   },
@@ -5250,6 +5328,12 @@
     "strokes": 8
   },
   {
+    "kanji": "胃",
+    "ucsHex": "080c3",
+    "grade": 6,
+    "strokes": 9
+  },
+  {
     "kanji": "映",
     "ucsHex": "06620",
     "grade": 6,
@@ -5298,12 +5382,6 @@
     "strokes": 9
   },
   {
-    "kanji": "城",
-    "ucsHex": "057ce",
-    "grade": 6,
-    "strokes": 9
-  },
-  {
     "kanji": "宣",
     "ucsHex": "05ba3",
     "grade": 6,
@@ -5340,6 +5418,12 @@
     "strokes": 9
   },
   {
+    "kanji": "退",
+    "ucsHex": "09000",
+    "grade": 6,
+    "strokes": 9
+  },
+  {
     "kanji": "段",
     "ucsHex": "06bb5",
     "grade": 6,
@@ -5368,6 +5452,12 @@
     "ucsHex": "05f8b",
     "grade": 6,
     "strokes": 9
+  },
+  {
+    "kanji": "恩",
+    "ucsHex": "06069",
+    "grade": 6,
+    "strokes": 10
   },
   {
     "kanji": "株",
@@ -5486,6 +5576,12 @@
   {
     "kanji": "秘",
     "ucsHex": "079d8",
+    "grade": 6,
+    "strokes": 10
+  },
+  {
+    "kanji": "俵",
+    "ucsHex": "04ff5",
     "grade": 6,
     "strokes": 10
   },
@@ -5784,6 +5880,12 @@
     "strokes": 13
   },
   {
+    "kanji": "腸",
+    "ucsHex": "08178",
+    "grade": 6,
+    "strokes": 13
+  },
+  {
     "kanji": "賃",
     "ucsHex": "08cc3",
     "grade": 6,
@@ -5804,6 +5906,12 @@
   {
     "kanji": "盟",
     "ucsHex": "076df",
+    "grade": 6,
+    "strokes": 13
+  },
+  {
+    "kanji": "預",
+    "ucsHex": "09810",
     "grade": 6,
     "strokes": 13
   },
@@ -5852,6 +5960,12 @@
   {
     "kanji": "障",
     "ucsHex": "0969c",
+    "grade": 6,
+    "strokes": 14
+  },
+  {
+    "kanji": "銭",
+    "ucsHex": "092ad",
     "grade": 6,
     "strokes": 14
   },
@@ -5924,6 +6038,12 @@
   {
     "kanji": "潮",
     "ucsHex": "06f6e",
+    "grade": 6,
+    "strokes": 15
+  },
+  {
+    "kanji": "敵",
+    "ucsHex": "06575",
     "grade": 6,
     "strokes": 15
   },
@@ -6094,12 +6214,6 @@
     "ucsHex": "04e0e",
     "grade": 8,
     "strokes": 3
-  },
-  {
-    "kanji": "井",
-    "ucsHex": "04e95",
-    "grade": 8,
-    "strokes": 4
   },
   {
     "kanji": "介",
@@ -6636,12 +6750,6 @@
     "strokes": 7
   },
   {
-    "kanji": "沖",
-    "ucsHex": "06c96",
-    "grade": 8,
-    "strokes": 7
-  },
-  {
     "kanji": "戒",
     "ucsHex": "06212",
     "grade": 8,
@@ -6656,12 +6764,6 @@
   {
     "kanji": "含",
     "ucsHex": "0542b",
-    "grade": 8,
-    "strokes": 7
-  },
-  {
-    "kanji": "岐",
-    "ucsHex": "05c90",
     "grade": 8,
     "strokes": 7
   },
@@ -6738,20 +6840,8 @@
     "strokes": 7
   },
   {
-    "kanji": "佐",
-    "ucsHex": "04f50",
-    "grade": 8,
-    "strokes": 7
-  },
-  {
     "kanji": "沙",
     "ucsHex": "06c99",
-    "grade": 8,
-    "strokes": 7
-  },
-  {
-    "kanji": "阪",
-    "ucsHex": "0962a",
     "grade": 8,
     "strokes": 7
   },
@@ -7064,12 +7154,6 @@
   {
     "kanji": "殴",
     "ucsHex": "06bb4",
-    "grade": 8,
-    "strokes": 8
-  },
-  {
-    "kanji": "岡",
-    "ucsHex": "05ca1",
     "grade": 8,
     "strokes": 8
   },
@@ -7398,12 +7482,6 @@
     "strokes": 8
   },
   {
-    "kanji": "奈",
-    "ucsHex": "05948",
-    "grade": 8,
-    "strokes": 8
-  },
-  {
     "kanji": "杯",
     "ucsHex": "0676f",
     "grade": 8,
@@ -7454,12 +7532,6 @@
   {
     "kanji": "怖",
     "ucsHex": "06016",
-    "grade": 8,
-    "strokes": 8
-  },
-  {
-    "kanji": "阜",
-    "ucsHex": "0961c",
     "grade": 8,
     "strokes": 8
   },
@@ -7610,12 +7682,6 @@
   {
     "kanji": "畏",
     "ucsHex": "0754f",
-    "grade": 8,
-    "strokes": 9
-  },
-  {
-    "kanji": "茨",
-    "ucsHex": "08328",
     "grade": 8,
     "strokes": 9
   },
@@ -7778,12 +7844,6 @@
   {
     "kanji": "郊",
     "ucsHex": "090ca",
-    "grade": 8,
-    "strokes": 9
-  },
-  {
-    "kanji": "香",
-    "ucsHex": "09999",
     "grade": 8,
     "strokes": 9
   },
@@ -8030,12 +8090,6 @@
   {
     "kanji": "峠",
     "ucsHex": "05ce0",
-    "grade": 8,
-    "strokes": 9
-  },
-  {
-    "kanji": "栃",
-    "ucsHex": "06803",
     "grade": 8,
     "strokes": 9
   },
@@ -9120,18 +9174,6 @@
     "strokes": 11
   },
   {
-    "kanji": "崎",
-    "ucsHex": "05d0e",
-    "grade": 8,
-    "strokes": 11
-  },
-  {
-    "kanji": "埼",
-    "ucsHex": "057fc",
-    "grade": 8,
-    "strokes": 11
-  },
-  {
     "kanji": "惨",
     "ucsHex": "060e8",
     "grade": 8,
@@ -9140,12 +9182,6 @@
   {
     "kanji": "斬",
     "ucsHex": "065ac",
-    "grade": 8,
-    "strokes": 11
-  },
-  {
-    "kanji": "鹿",
-    "ucsHex": "09e7f",
     "grade": 8,
     "strokes": 11
   },
@@ -9540,12 +9576,6 @@
     "strokes": 11
   },
   {
-    "kanji": "梨",
-    "ucsHex": "068a8",
-    "grade": 8,
-    "strokes": 11
-  },
-  {
     "kanji": "粒",
     "ucsHex": "07c92",
     "grade": 8,
@@ -9822,12 +9852,6 @@
     "strokes": 12
   },
   {
-    "kanji": "滋",
-    "ucsHex": "06ecb",
-    "grade": 8,
-    "strokes": 12
-  },
-  {
     "kanji": "軸",
     "ucsHex": "08ef8",
     "grade": 8,
@@ -10100,12 +10124,6 @@
   {
     "kanji": "扉",
     "ucsHex": "06249",
-    "grade": 8,
-    "strokes": 12
-  },
-  {
-    "kanji": "媛",
-    "ucsHex": "05a9b",
     "grade": 8,
     "strokes": 12
   },
@@ -11010,12 +11028,6 @@
     "strokes": 14
   },
   {
-    "kanji": "熊",
-    "ucsHex": "0718a",
-    "grade": 8,
-    "strokes": 14
-  },
-  {
     "kanji": "綱",
     "ucsHex": "07db1",
     "grade": 8,
@@ -11394,12 +11406,6 @@
     "strokes": 15
   },
   {
-    "kanji": "潟",
-    "ucsHex": "06f5f",
-    "grade": 8,
-    "strokes": 15
-  },
-  {
     "kanji": "歓",
     "ucsHex": "06b53",
     "grade": 8,
@@ -11642,12 +11648,6 @@
   {
     "kanji": "憧",
     "ucsHex": "061a7",
-    "grade": 8,
-    "strokes": 15
-  },
-  {
-    "kanji": "縄",
-    "ucsHex": "07e04",
     "grade": 8,
     "strokes": 15
   },
@@ -12816,21 +12816,3 @@
     "strokes": 29
   }
 ]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

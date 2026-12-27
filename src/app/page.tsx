@@ -11,10 +11,10 @@ const GRADE_LINKS = [
   { grade: 1, label: "小学1年", count: 80 },
   { grade: 2, label: "小学2年", count: 160 },
   { grade: 3, label: "小学3年", count: 200 },
-  { grade: 4, label: "小学4年", count: 200 },
-  { grade: 5, label: "小学5年", count: 185 },
-  { grade: 6, label: "小学6年", count: 181 },
-  { grade: 8, label: "中学校", count: 1130 },
+  { grade: 4, label: "小学4年", count: 202 },
+  { grade: 5, label: "小学5年", count: 193 },
+  { grade: 6, label: "小学6年", count: 191 },
+  { grade: 8, label: "中学校", count: 1110 },
 ];
 
 // 主な画数

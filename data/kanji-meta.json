@@ -5634,7 +5634,7 @@
     "grade": 3
   },
   {
-    "kanji": "士",
+    "kanji": "井",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -5642,7 +5642,7 @@
     "meanings": [],
     "bushu": "",
     "bushuNumber": 0,
-    "strokes": 3,
+    "strokes": 4,
     "grade": 4
   },
   {
@@ -5743,18 +5743,6 @@
   },
   {
     "kanji": "司",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 5,
-    "grade": 4
-  },
-  {
-    "kanji": "史",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6030,7 +6018,7 @@
     "grade": 4
   },
   {
-    "kanji": "囲",
+    "kanji": "沖",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6055,6 +6043,18 @@
   },
   {
     "kanji": "完",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 7,
+    "grade": 4
+  },
+  {
+    "kanji": "岐",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6102,7 +6102,7 @@
     "grade": 4
   },
   {
-    "kanji": "告",
+    "kanji": "佐",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6115,6 +6115,18 @@
   },
   {
     "kanji": "材",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 7,
+    "grade": 4
+  },
+  {
+    "kanji": "阪",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6283,6 +6295,18 @@
   },
   {
     "kanji": "英",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 8,
+    "grade": 4
+  },
+  {
+    "kanji": "岡",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6498,7 +6522,7 @@
     "grade": 4
   },
   {
-    "kanji": "毒",
+    "kanji": "奈",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6523,6 +6547,18 @@
   },
   {
     "kanji": "府",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 8,
+    "grade": 4
+  },
+  {
+    "kanji": "阜",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6570,7 +6606,7 @@
     "grade": 4
   },
   {
-    "kanji": "胃",
+    "kanji": "茨",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6594,18 +6630,6 @@
     "grade": 4
   },
   {
-    "kanji": "紀",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 9,
-    "grade": 4
-  },
-  {
     "kanji": "軍",
     "readings": {
       "onyomi": [],
@@ -6618,7 +6642,7 @@
     "grade": 4
   },
   {
-    "kanji": "型",
+    "kanji": "建",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6630,7 +6654,7 @@
     "grade": 4
   },
   {
-    "kanji": "建",
+    "kanji": "香",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6678,6 +6702,18 @@
     "grade": 4
   },
   {
+    "kanji": "城",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 9,
+    "grade": 4
+  },
+  {
     "kanji": "信",
     "readings": {
       "onyomi": [],
@@ -6703,6 +6739,18 @@
   },
   {
     "kanji": "単",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 9,
+    "grade": 4
+  },
+  {
+    "kanji": "栃",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -6858,31 +6906,7 @@
     "grade": 4
   },
   {
-    "kanji": "航",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 10,
-    "grade": 4
-  },
-  {
     "kanji": "差",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 10,
-    "grade": 4
-  },
-  {
-    "kanji": "殺",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -7014,30 +7038,6 @@
     "grade": 4
   },
   {
-    "kanji": "粉",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 10,
-    "grade": 4
-  },
-  {
-    "kanji": "脈",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 10,
-    "grade": 4
-  },
-  {
     "kanji": "浴",
     "readings": {
       "onyomi": [],
@@ -7098,18 +7098,6 @@
     "grade": 4
   },
   {
-    "kanji": "救",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 11,
-    "grade": 4
-  },
-  {
     "kanji": "健",
     "readings": {
       "onyomi": [],
@@ -7146,7 +7134,43 @@
     "grade": 4
   },
   {
+    "kanji": "崎",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 11,
+    "grade": 4
+  },
+  {
+    "kanji": "埼",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 11,
+    "grade": 4
+  },
+  {
     "kanji": "産",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 11,
+    "grade": 4
+  },
+  {
+    "kanji": "鹿",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -7206,42 +7230,6 @@
     "grade": 4
   },
   {
-    "kanji": "停",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 11,
-    "grade": 4
-  },
-  {
-    "kanji": "堂",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 11,
-    "grade": 4
-  },
-  {
-    "kanji": "得",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 11,
-    "grade": 4
-  },
-  {
     "kanji": "敗",
     "readings": {
       "onyomi": [],
@@ -7290,6 +7278,18 @@
     "grade": 4
   },
   {
+    "kanji": "梨",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 11,
+    "grade": 4
+  },
+  {
     "kanji": "陸",
     "readings": {
       "onyomi": [],
@@ -7299,6 +7299,18 @@
     "bushu": "",
     "bushuNumber": 0,
     "strokes": 11,
+    "grade": 4
+  },
+  {
+    "kanji": "賀",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 12,
     "grade": 4
   },
   {
@@ -7315,18 +7327,6 @@
   },
   {
     "kanji": "覚",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 12,
-    "grade": 4
-  },
-  {
-    "kanji": "喜",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -7410,6 +7410,18 @@
     "grade": 4
   },
   {
+    "kanji": "滋",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 12,
+    "grade": 4
+  },
+  {
     "kanji": "順",
     "readings": {
       "onyomi": [],
@@ -7423,18 +7435,6 @@
   },
   {
     "kanji": "焼",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 12,
-    "grade": 4
-  },
-  {
-    "kanji": "象",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -7482,18 +7482,6 @@
     "grade": 4
   },
   {
-    "kanji": "貯",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 12,
-    "grade": 4
-  },
-  {
     "kanji": "博",
     "readings": {
       "onyomi": [],
@@ -7518,7 +7506,19 @@
     "grade": 4
   },
   {
-    "kanji": "費",
+    "kanji": "媛",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 12,
+    "grade": 4
+  },
+  {
+    "kanji": "富",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -7579,6 +7579,18 @@
   },
   {
     "kanji": "塩",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 13,
+    "grade": 4
+  },
+  {
+    "kanji": "群",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -7674,18 +7686,6 @@
     "grade": 4
   },
   {
-    "kanji": "腸",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 13,
-    "grade": 4
-  },
-  {
     "kanji": "働",
     "readings": {
       "onyomi": [],
@@ -7746,6 +7746,18 @@
     "grade": 4
   },
   {
+    "kanji": "熊",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 14,
+    "grade": 4
+  },
+  {
     "kanji": "察",
     "readings": {
       "onyomi": [],
@@ -7794,7 +7806,7 @@
     "grade": 4
   },
   {
-    "kanji": "歴",
+    "kanji": "徳",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -7830,6 +7842,18 @@
     "grade": 4
   },
   {
+    "kanji": "潟",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 15,
+    "grade": 4
+  },
+  {
     "kanji": "器",
     "readings": {
       "onyomi": [],
@@ -7842,7 +7866,7 @@
     "grade": 4
   },
   {
-    "kanji": "賞",
+    "kanji": "選",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -7854,7 +7878,7 @@
     "grade": 4
   },
   {
-    "kanji": "選",
+    "kanji": "縄",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -8046,6 +8070,18 @@
     "grade": 5
   },
   {
+    "kanji": "士",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 3,
+    "grade": 5
+  },
+  {
     "kanji": "支",
     "readings": {
       "onyomi": [],
@@ -8143,6 +8179,18 @@
   },
   {
     "kanji": "句",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 5,
+    "grade": 5
+  },
+  {
+    "kanji": "史",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -8262,18 +8310,6 @@
     "grade": 5
   },
   {
-    "kanji": "舌",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 6,
-    "grade": 5
-  },
-  {
     "kanji": "団",
     "readings": {
       "onyomi": [],
@@ -8295,6 +8331,18 @@
     "bushu": "",
     "bushuNumber": 0,
     "strokes": 6,
+    "grade": 5
+  },
+  {
+    "kanji": "囲",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 7,
     "grade": 5
   },
   {
@@ -8335,6 +8383,18 @@
   },
   {
     "kanji": "均",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 7,
+    "grade": 5
+  },
+  {
+    "kanji": "告",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -8514,18 +8574,6 @@
     "grade": 5
   },
   {
-    "kanji": "券",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 8,
-    "grade": 5
-  },
-  {
     "kanji": "効",
     "readings": {
       "onyomi": [],
@@ -8586,18 +8634,6 @@
     "grade": 5
   },
   {
-    "kanji": "承",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 8,
-    "grade": 5
-  },
-  {
     "kanji": "招",
     "readings": {
       "onyomi": [],
@@ -8623,6 +8659,18 @@
   },
   {
     "kanji": "性",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 8,
+    "grade": 5
+  },
+  {
+    "kanji": "毒",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -8682,7 +8730,31 @@
     "grade": 5
   },
   {
+    "kanji": "紀",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 9,
+    "grade": 5
+  },
+  {
     "kanji": "逆",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 9,
+    "grade": 5
+  },
+  {
+    "kanji": "型",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -8778,18 +8850,6 @@
     "grade": 5
   },
   {
-    "kanji": "退",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 9,
-    "grade": 5
-  },
-  {
     "kanji": "独",
     "readings": {
       "onyomi": [],
@@ -8838,18 +8898,6 @@
     "grade": 5
   },
   {
-    "kanji": "恩",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 10,
-    "grade": 5
-  },
-  {
     "kanji": "格",
     "readings": {
       "onyomi": [],
@@ -8886,6 +8934,18 @@
     "grade": 5
   },
   {
+    "kanji": "航",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 10,
+    "grade": 5
+  },
+  {
     "kanji": "財",
     "readings": {
       "onyomi": [],
@@ -8899,6 +8959,18 @@
   },
   {
     "kanji": "桜",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 10,
+    "grade": 5
+  },
+  {
+    "kanji": "殺",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -8982,7 +9054,19 @@
     "grade": 5
   },
   {
-    "kanji": "俵",
+    "kanji": "粉",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 10,
+    "grade": 5
+  },
+  {
+    "kanji": "脈",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -9079,6 +9163,18 @@
   },
   {
     "kanji": "規",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 11,
+    "grade": 5
+  },
+  {
+    "kanji": "救",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -9270,6 +9366,42 @@
     "grade": 5
   },
   {
+    "kanji": "停",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 11,
+    "grade": 5
+  },
+  {
+    "kanji": "堂",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 11,
+    "grade": 5
+  },
+  {
+    "kanji": "得",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 11,
+    "grade": 5
+  },
+  {
     "kanji": "貧",
     "readings": {
       "onyomi": [],
@@ -9354,7 +9486,7 @@
     "grade": 5
   },
   {
-    "kanji": "賀",
+    "kanji": "喜",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -9391,6 +9523,18 @@
   },
   {
     "kanji": "証",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 12,
+    "grade": 5
+  },
+  {
+    "kanji": "象",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -9462,6 +9606,18 @@
     "grade": 5
   },
   {
+    "kanji": "貯",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 12,
+    "grade": 5
+  },
+  {
     "kanji": "提",
     "readings": {
       "onyomi": [],
@@ -9498,6 +9654,18 @@
     "grade": 5
   },
   {
+    "kanji": "費",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 12,
+    "grade": 5
+  },
+  {
     "kanji": "備",
     "readings": {
       "onyomi": [],
@@ -9511,18 +9679,6 @@
   },
   {
     "kanji": "評",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 12,
-    "grade": 5
-  },
-  {
-    "kanji": "富",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -9607,18 +9763,6 @@
   },
   {
     "kanji": "禁",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 13,
-    "grade": 5
-  },
-  {
-    "kanji": "群",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -9750,18 +9894,6 @@
     "grade": 5
   },
   {
-    "kanji": "預",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 13,
-    "grade": 5
-  },
-  {
     "kanji": "演",
     "readings": {
       "onyomi": [],
@@ -9870,18 +10002,6 @@
     "grade": 5
   },
   {
-    "kanji": "銭",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 14,
-    "grade": 5
-  },
-  {
     "kanji": "総",
     "readings": {
       "onyomi": [],
@@ -9954,18 +10074,6 @@
     "grade": 5
   },
   {
-    "kanji": "徳",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 14,
-    "grade": 5
-  },
-  {
     "kanji": "複",
     "readings": {
       "onyomi": [],
@@ -9991,6 +10099,18 @@
   },
   {
     "kanji": "領",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 14,
+    "grade": 5
+  },
+  {
+    "kanji": "歴",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -10050,7 +10170,7 @@
     "grade": 5
   },
   {
-    "kanji": "敵",
+    "kanji": "賞",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -10494,6 +10614,18 @@
     "grade": 6
   },
   {
+    "kanji": "舌",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 6,
+    "grade": 6
+  },
+  {
     "kanji": "存",
     "readings": {
       "onyomi": [],
@@ -10686,6 +10818,18 @@
     "grade": 6
   },
   {
+    "kanji": "券",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 8,
+    "grade": 6
+  },
+  {
     "kanji": "呼",
     "readings": {
       "onyomi": [],
@@ -10723,6 +10867,18 @@
   },
   {
     "kanji": "宗",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 8,
+    "grade": 6
+  },
+  {
+    "kanji": "承",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -10854,6 +11010,18 @@
     "grade": 6
   },
   {
+    "kanji": "胃",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 9,
+    "grade": 6
+  },
+  {
     "kanji": "映",
     "readings": {
       "onyomi": [],
@@ -10950,18 +11118,6 @@
     "grade": 6
   },
   {
-    "kanji": "城",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 9,
-    "grade": 6
-  },
-  {
     "kanji": "宣",
     "readings": {
       "onyomi": [],
@@ -11034,6 +11190,18 @@
     "grade": 6
   },
   {
+    "kanji": "退",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 9,
+    "grade": 6
+  },
+  {
     "kanji": "段",
     "readings": {
       "onyomi": [],
@@ -11091,6 +11259,18 @@
     "bushu": "",
     "bushuNumber": 0,
     "strokes": 9,
+    "grade": 6
+  },
+  {
+    "kanji": "恩",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 10,
     "grade": 6
   },
   {
@@ -11323,6 +11503,18 @@
   },
   {
     "kanji": "秘",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 10,
+    "grade": 6
+  },
+  {
+    "kanji": "俵",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -11922,6 +12114,18 @@
     "grade": 6
   },
   {
+    "kanji": "腸",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 13,
+    "grade": 6
+  },
+  {
     "kanji": "賃",
     "readings": {
       "onyomi": [],
@@ -11959,6 +12163,18 @@
   },
   {
     "kanji": "盟",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 13,
+    "grade": 6
+  },
+  {
+    "kanji": "預",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -12055,6 +12271,18 @@
   },
   {
     "kanji": "障",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 14,
+    "grade": 6
+  },
+  {
+    "kanji": "銭",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -12199,6 +12427,18 @@
   },
   {
     "kanji": "潮",
+    "readings": {
+      "onyomi": [],
+      "kunyomi": []
+    },
+    "meanings": [],
+    "bushu": "",
+    "bushuNumber": 0,
+    "strokes": 15,
+    "grade": 6
+  },
+  {
+    "kanji": "敵",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -12543,18 +12783,6 @@
     "bushu": "",
     "bushuNumber": 0,
     "strokes": 3,
-    "grade": 8
-  },
-  {
-    "kanji": "井",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 4,
     "grade": 8
   },
   {
@@ -13626,18 +13854,6 @@
     "grade": 8
   },
   {
-    "kanji": "沖",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 7,
-    "grade": 8
-  },
-  {
     "kanji": "戒",
     "readings": {
       "onyomi": [],
@@ -13663,18 +13879,6 @@
   },
   {
     "kanji": "含",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 7,
-    "grade": 8
-  },
-  {
-    "kanji": "岐",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -13830,31 +14034,7 @@
     "grade": 8
   },
   {
-    "kanji": "佐",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 7,
-    "grade": 8
-  },
-  {
     "kanji": "沙",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 7,
-    "grade": 8
-  },
-  {
-    "kanji": "阪",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -14479,18 +14659,6 @@
   },
   {
     "kanji": "殴",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 8,
-    "grade": 8
-  },
-  {
-    "kanji": "岡",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -15150,18 +15318,6 @@
     "grade": 8
   },
   {
-    "kanji": "奈",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 8,
-    "grade": 8
-  },
-  {
     "kanji": "杯",
     "readings": {
       "onyomi": [],
@@ -15259,18 +15415,6 @@
   },
   {
     "kanji": "怖",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 8,
-    "grade": 8
-  },
-  {
-    "kanji": "阜",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -15571,18 +15715,6 @@
   },
   {
     "kanji": "畏",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 9,
-    "grade": 8
-  },
-  {
-    "kanji": "茨",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -15907,18 +16039,6 @@
   },
   {
     "kanji": "郊",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 9,
-    "grade": 8
-  },
-  {
-    "kanji": "香",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -16411,18 +16531,6 @@
   },
   {
     "kanji": "峠",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 9,
-    "grade": 8
-  },
-  {
-    "kanji": "栃",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -18594,30 +18702,6 @@
     "grade": 8
   },
   {
-    "kanji": "崎",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 11,
-    "grade": 8
-  },
-  {
-    "kanji": "埼",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 11,
-    "grade": 8
-  },
-  {
     "kanji": "惨",
     "readings": {
       "onyomi": [],
@@ -18631,18 +18715,6 @@
   },
   {
     "kanji": "斬",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 11,
-    "grade": 8
-  },
-  {
-    "kanji": "鹿",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -19434,18 +19506,6 @@
     "grade": 8
   },
   {
-    "kanji": "梨",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 11,
-    "grade": 8
-  },
-  {
     "kanji": "粒",
     "readings": {
       "onyomi": [],
@@ -19998,18 +20058,6 @@
     "grade": 8
   },
   {
-    "kanji": "滋",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 12,
-    "grade": 8
-  },
-  {
     "kanji": "軸",
     "readings": {
       "onyomi": [],
@@ -20551,18 +20599,6 @@
   },
   {
     "kanji": "扉",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 12,
-    "grade": 8
-  },
-  {
-    "kanji": "媛",
     "readings": {
       "onyomi": [],
       "kunyomi": []
@@ -22374,18 +22410,6 @@
     "grade": 8
   },
   {
-    "kanji": "熊",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 14,
-    "grade": 8
-  },
-  {
     "kanji": "綱",
     "readings": {
       "onyomi": [],
@@ -23142,18 +23166,6 @@
     "grade": 8
   },
   {
-    "kanji": "潟",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 15,
-    "grade": 8
-  },
-  {
     "kanji": "歓",
     "readings": {
       "onyomi": [],
@@ -23635,18 +23647,6 @@
   },
   {
     "kanji": "憧",
-    "readings": {
-      "onyomi": [],
-      "kunyomi": []
-    },
-    "meanings": [],
-    "bushu": "",
-    "bushuNumber": 0,
-    "strokes": 15,
-    "grade": 8
-  },
-  {
-    "kanji": "縄",
     "readings": {
       "onyomi": [],
       "kunyomi": []

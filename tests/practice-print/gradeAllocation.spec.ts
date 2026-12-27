@@ -29,23 +29,9 @@ describe("学年別漢字配当（平成29年告示）", () => {
     expect(missing).toEqual([]);
   });
 
-  test("既存データから学年が変わるのは確認済みの57字だけ", () => {
-    const now = new Map(ELEMENTARY_GRADES.flatMap((g) => getElementaryKanji(g).map((k) => [k, g] as const)));
-    const moved: Record<string, string[]> = {};
-    for (const { kanji, grade } of joyoEntries) {
-      const next = now.get(kanji) ?? 8;
-      if (next !== grade) (moved[`${grade}→${next}`] ??= []).push(kanji);
-    }
-    const sorted = (text: string) => [...text].sort();
-    expect(Object.fromEntries(Object.entries(moved).map(([k, v]) => [k, v.sort()]))).toEqual({
-      "8→4": sorted("茨媛岡潟岐熊香佐埼崎滋鹿縄井沖栃奈梨阪阜"),
-      "5→4": sorted("賀群徳富"),
-      "6→4": sorted("城"),
-      "4→5": sorted("囲紀喜救型航告殺士史象賞貯停堂得毒費粉脈歴"),
-      "4→6": sorted("胃腸"),
-      "5→6": sorted("恩券承舌銭退敵俵預"),
-    });
-    expect(Object.values(moved).flat()).toHaveLength(57);
+  test("サイト全体の学年データとすべて一致する", () => {
+    const official = new Map(ELEMENTARY_GRADES.flatMap((g) => getElementaryKanji(g).map((k) => [k, g] as const)));
+    expect(joyoEntries.filter(({ kanji, grade }) => grade !== (official.get(kanji) ?? 8))).toEqual([]);
   });
 
   test("4年生は一括選択でき、中学校はできない", () => {

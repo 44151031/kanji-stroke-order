@@ -11759,64 +11759,6 @@
     ]
   },
   {
-    "kanji": "得",
-    "on": [
-      "とく"
-    ],
-    "kun": [
-      "え.る",
-      "う.る"
-    ],
-    "meaning": [
-      "Gain",
-      "Get",
-      "Find",
-      "Earn",
-      "Acquire",
-      "Can",
-      "May",
-      "Able To",
-      "Profit",
-      "Advantage",
-      "Benefit"
-    ],
-    "jlpt": "N3",
-    "strokes": 11,
-    "grade": 4,
-    "ucsHex": "05f97",
-    "freq": 175,
-    "radicals": [
-      "Loiter",
-      "Sun",
-      "Temple"
-    ]
-  },
-  {
-    "kanji": "告",
-    "on": [
-      "こく"
-    ],
-    "kun": [
-      "つ.げる"
-    ],
-    "meaning": [
-      "Revelation",
-      "Tell",
-      "Inform",
-      "Announce"
-    ],
-    "jlpt": "N3",
-    "strokes": 7,
-    "grade": 4,
-    "ucsHex": "0544a",
-    "freq": 188,
-    "radicals": [
-      "Slide",
-      "Dirt",
-      "Mouth"
-    ]
-  },
-  {
     "kanji": "軍",
     "on": [
       "ぐん"
@@ -12380,32 +12322,6 @@
     ]
   },
   {
-    "kanji": "費",
-    "on": [
-      "ひ"
-    ],
-    "kun": [
-      "つい.やす",
-      "つい.える"
-    ],
-    "meaning": [
-      "Expense",
-      "Cost",
-      "Spend",
-      "Consume",
-      "Waste"
-    ],
-    "jlpt": "N3",
-    "strokes": 12,
-    "grade": 4,
-    "ucsHex": "08cbb",
-    "freq": 321,
-    "radicals": [
-      "Dollar",
-      "Shellfish"
-    ]
-  },
-  {
     "kanji": "付",
     "on": [
       "ふ"
@@ -12490,6 +12406,30 @@
     "freq": 335,
     "radicals": [
       "Husband"
+    ]
+  },
+  {
+    "kanji": "井",
+    "on": [
+      "せい",
+      "しょう"
+    ],
+    "kun": [
+      "い"
+    ],
+    "meaning": [
+      "Well",
+      "Well Crib",
+      "Town",
+      "Community"
+    ],
+    "jlpt": "N1",
+    "strokes": 4,
+    "grade": 4,
+    "ucsHex": "04e95",
+    "freq": 339,
+    "radicals": [
+      "Well"
     ]
   },
   {
@@ -12637,32 +12577,6 @@
       "Say",
       "Ceremony",
       "Construction"
-    ]
-  },
-  {
-    "kanji": "象",
-    "on": [
-      "しょう",
-      "ぞう"
-    ],
-    "kun": [
-      "かたど.る"
-    ],
-    "meaning": [
-      "Elephant",
-      "Pattern After",
-      "Imitate",
-      "Image",
-      "Shape",
-      "Sign (of The Times)"
-    ],
-    "jlpt": "N2",
-    "strokes": 12,
-    "grade": 4,
-    "ucsHex": "08c61",
-    "freq": 394,
-    "radicals": [
-      "Elephant"
     ]
   },
   {
@@ -12878,30 +12792,6 @@
     "radicals": [
       "Woman",
       "Child"
-    ]
-  },
-  {
-    "kanji": "賞",
-    "on": [
-      "しょう"
-    ],
-    "kun": [
-      "ほ.める"
-    ],
-    "meaning": [
-      "Prize",
-      "Reward",
-      "Praise"
-    ],
-    "jlpt": "N2",
-    "strokes": 15,
-    "grade": 4,
-    "ucsHex": "08cde",
-    "freq": 426,
-    "radicals": [
-      "Viking",
-      "Mouth",
-      "Shellfish"
     ]
   },
   {
@@ -13153,6 +13043,31 @@
     ]
   },
   {
+    "kanji": "岡",
+    "on": [
+      "こう"
+    ],
+    "kun": [
+      "おか"
+    ],
+    "meaning": [
+      "Mount",
+      "Hill",
+      "Knoll"
+    ],
+    "jlpt": null,
+    "strokes": 8,
+    "grade": 4,
+    "ucsHex": "05ca1",
+    "freq": 463,
+    "radicals": [
+      "Head",
+      "Horns",
+      "Ground",
+      "Mountain"
+    ]
+  },
+  {
     "kanji": "量",
     "on": [
       "りょう"
@@ -13230,6 +13145,27 @@
     ]
   },
   {
+    "kanji": "佐",
+    "on": [
+      "さ"
+    ],
+    "kun": [],
+    "meaning": [
+      "Assistant",
+      "Help"
+    ],
+    "jlpt": "N1",
+    "strokes": 7,
+    "grade": 4,
+    "ucsHex": "04f50",
+    "freq": 474,
+    "radicals": [
+      "Leader",
+      "Narwhal",
+      "Construction"
+    ]
+  },
+  {
     "kanji": "観",
     "on": [
       "かん"
@@ -13277,31 +13213,6 @@
     "radicals": [
       "Roof",
       "Festival"
-    ]
-  },
-  {
-    "kanji": "型",
-    "on": [
-      "けい"
-    ],
-    "kun": [
-      "かた",
-      "-がた"
-    ],
-    "meaning": [
-      "Mould",
-      "Type",
-      "Model"
-    ],
-    "jlpt": "N2",
-    "strokes": 9,
-    "grade": 4,
-    "ucsHex": "0578b",
-    "freq": 482,
-    "radicals": [
-      "Lantern",
-      "Knife",
-      "Dirt"
     ]
   },
   {
@@ -13378,6 +13289,28 @@
     ]
   },
   {
+    "kanji": "阪",
+    "on": [
+      "はん"
+    ],
+    "kun": [
+      "さか"
+    ],
+    "meaning": [
+      "Heights",
+      "Slope"
+    ],
+    "jlpt": null,
+    "strokes": 7,
+    "grade": 4,
+    "ucsHex": "0962a",
+    "freq": 503,
+    "radicals": [
+      "Building",
+      "Anti"
+    ]
+  },
+  {
     "kanji": "候",
     "on": [
       "こう"
@@ -13402,25 +13335,6 @@
       "Stick",
       "Hook",
       "Arrow"
-    ]
-  },
-  {
-    "kanji": "史",
-    "on": [
-      "し"
-    ],
-    "kun": [],
-    "meaning": [
-      "History",
-      "Chronicle"
-    ],
-    "jlpt": "N2",
-    "strokes": 5,
-    "grade": 4,
-    "ucsHex": "053f2",
-    "freq": 511,
-    "radicals": [
-      "History"
     ]
   },
   {
@@ -13560,26 +13474,29 @@
     ]
   },
   {
-    "kanji": "士",
+    "kanji": "崎",
     "on": [
-      "し"
+      "き"
     ],
     "kun": [
-      "さむらい"
+      "さき",
+      "さい",
+      "みさき"
     ],
     "meaning": [
-      "Gentleman",
-      "Scholar",
-      "Samurai",
-      "Samurai Radical (no. 33)"
+      "Promontory",
+      "Cape",
+      "Spit"
     ],
     "jlpt": "N1",
-    "strokes": 3,
+    "strokes": 11,
     "grade": 4,
-    "ucsHex": "058eb",
-    "freq": 526,
+    "ucsHex": "05d0e",
+    "freq": 533,
     "radicals": [
-      "Samurai"
+      "Mountain",
+      "Big",
+      "Lip Ring"
     ]
   },
   {
@@ -13758,39 +13675,6 @@
     ]
   },
   {
-    "kanji": "殺",
-    "on": [
-      "さつ",
-      "さい",
-      "せつ"
-    ],
-    "kun": [
-      "ころ.す",
-      "-ごろ.し",
-      "そ.ぐ"
-    ],
-    "meaning": [
-      "Kill",
-      "Murder",
-      "Butcher",
-      "Slice Off",
-      "Split",
-      "Diminish",
-      "Reduce",
-      "Spoil"
-    ],
-    "jlpt": "N3",
-    "strokes": 10,
-    "grade": 4,
-    "ucsHex": "06bba",
-    "freq": 581,
-    "radicals": [
-      "Treasure",
-      "Tree",
-      "Weapon"
-    ]
-  },
-  {
     "kanji": "単",
     "on": [
       "たん"
@@ -13916,29 +13800,6 @@
     ]
   },
   {
-    "kanji": "歴",
-    "on": [
-      "れき",
-      "れっき"
-    ],
-    "kun": [],
-    "meaning": [
-      "Curriculum",
-      "Continuation",
-      "Passage Of Time"
-    ],
-    "jlpt": "N2",
-    "strokes": 14,
-    "grade": 4,
-    "ucsHex": "06b74",
-    "freq": 632,
-    "radicals": [
-      "Cliff",
-      "Tree",
-      "Stop"
-    ]
-  },
-  {
     "kanji": "辞",
     "on": [
       "じ"
@@ -13993,6 +13854,31 @@
     ]
   },
   {
+    "kanji": "富",
+    "on": [
+      "ふ",
+      "ふう"
+    ],
+    "kun": [
+      "と.む",
+      "とみ"
+    ],
+    "meaning": [
+      "Wealth",
+      "Enrich",
+      "Abundant"
+    ],
+    "jlpt": "N3",
+    "strokes": 12,
+    "grade": 4,
+    "ucsHex": "05bcc",
+    "freq": 644,
+    "radicals": [
+      "Roof",
+      "Scarecrow"
+    ]
+  },
+  {
     "kanji": "未",
     "on": [
       "み",
@@ -14020,29 +13906,6 @@
     "freq": 650,
     "radicals": [
       "Jet"
-    ]
-  },
-  {
-    "kanji": "航",
-    "on": [
-      "こう"
-    ],
-    "kun": [],
-    "meaning": [
-      "Navigate",
-      "Sail",
-      "Cruise",
-      "Fly"
-    ],
-    "jlpt": "N2",
-    "strokes": 10,
-    "grade": 4,
-    "ucsHex": "0822a",
-    "freq": 665,
-    "radicals": [
-      "Boat",
-      "Lid",
-      "Table"
     ]
   },
   {
@@ -14385,29 +14248,6 @@
     ]
   },
   {
-    "kanji": "停",
-    "on": [
-      "てい"
-    ],
-    "kun": [
-      "と.める",
-      "と.まる"
-    ],
-    "meaning": [
-      "Halt",
-      "Stopping"
-    ],
-    "jlpt": "N2",
-    "strokes": 11,
-    "grade": 4,
-    "ucsHex": "0505c",
-    "freq": 733,
-    "radicals": [
-      "Leader",
-      "Restaurant"
-    ]
-  },
-  {
     "kanji": "陸",
     "on": [
       "りく",
@@ -14613,59 +14453,6 @@
     ]
   },
   {
-    "kanji": "喜",
-    "on": [
-      "き"
-    ],
-    "kun": [
-      "よろこ.ぶ",
-      "よろこ.ばす"
-    ],
-    "meaning": [
-      "Rejoice",
-      "Take Pleasure In"
-    ],
-    "jlpt": "N3",
-    "strokes": 12,
-    "grade": 4,
-    "ucsHex": "0559c",
-    "freq": 769,
-    "radicals": [
-      "Drum",
-      "Mouth"
-    ]
-  },
-  {
-    "kanji": "囲",
-    "on": [
-      "い"
-    ],
-    "kun": [
-      "かこ.む",
-      "かこ.う",
-      "かこ.い"
-    ],
-    "meaning": [
-      "Surround",
-      "Besiege",
-      "Store",
-      "Paling",
-      "Enclosure",
-      "Encircle",
-      "Preserve",
-      "Keep"
-    ],
-    "jlpt": "N2",
-    "strokes": 7,
-    "grade": 4,
-    "ucsHex": "056f2",
-    "freq": 771,
-    "radicals": [
-      "Mouth",
-      "Well"
-    ]
-  },
-  {
     "kanji": "卒",
     "on": [
       "そつ",
@@ -14720,30 +14507,6 @@
     ]
   },
   {
-    "kanji": "紀",
-    "on": [
-      "き"
-    ],
-    "kun": [],
-    "meaning": [
-      "Chronicle",
-      "Account",
-      "Narrative",
-      "History",
-      "Annals",
-      "Geologic Period"
-    ],
-    "jlpt": "N1",
-    "strokes": 9,
-    "grade": 4,
-    "ucsHex": "07d00",
-    "freq": 780,
-    "radicals": [
-      "Thread",
-      "Oneself"
-    ]
-  },
-  {
     "kanji": "博",
     "on": [
       "はく",
@@ -14770,28 +14533,25 @@
     ]
   },
   {
-    "kanji": "救",
+    "kanji": "城",
     "on": [
-      "きゅう"
+      "じょう",
+      "せい"
     ],
     "kun": [
-      "すく.う"
+      "しろ"
     ],
     "meaning": [
-      "Salvation",
-      "Save",
-      "Help",
-      "Rescue",
-      "Reclaim"
+      "Castle"
     ],
-    "jlpt": "N1",
-    "strokes": 11,
+    "jlpt": "N2",
+    "strokes": 9,
     "grade": 4,
-    "ucsHex": "06551",
-    "freq": 799,
+    "ucsHex": "057ce",
+    "freq": 795,
     "radicals": [
-      "Request",
-      "Winter"
+      "Dirt",
+      "Become"
     ]
   },
   {
@@ -14895,6 +14655,31 @@
     ]
   },
   {
+    "kanji": "奈",
+    "on": [
+      "な",
+      "ない",
+      "だい"
+    ],
+    "kun": [
+      "いかん",
+      "からなし"
+    ],
+    "meaning": [
+      "Nara",
+      "What?"
+    ],
+    "jlpt": "N1",
+    "strokes": 8,
+    "grade": 4,
+    "ucsHex": "05948",
+    "freq": 841,
+    "radicals": [
+      "Big",
+      "Jackhammer"
+    ]
+  },
+  {
     "kanji": "季",
     "on": [
       "き"
@@ -14937,6 +14722,32 @@
     "radicals": [
       "Construction",
       "Power"
+    ]
+  },
+  {
+    "kanji": "香",
+    "on": [
+      "こう",
+      "きょう"
+    ],
+    "kun": [
+      "か",
+      "かお.り",
+      "かお.る"
+    ],
+    "meaning": [
+      "Incense",
+      "Smell",
+      "Perfume"
+    ],
+    "jlpt": "N2",
+    "strokes": 9,
+    "grade": 4,
+    "ucsHex": "09999",
+    "freq": 859,
+    "radicals": [
+      "Grain",
+      "Sun"
     ]
   },
   {
@@ -15230,6 +15041,32 @@
     ]
   },
   {
+    "kanji": "沖",
+    "on": [
+      "ちゅう"
+    ],
+    "kun": [
+      "おき",
+      "おきつ",
+      "ちゅう.する",
+      "わく"
+    ],
+    "meaning": [
+      "Open Sea",
+      "Offing",
+      "Rise High Into Sky"
+    ],
+    "jlpt": "N1",
+    "strokes": 7,
+    "grade": 4,
+    "ucsHex": "06c96",
+    "freq": 929,
+    "radicals": [
+      "Tsunami",
+      "Middle"
+    ]
+  },
+  {
     "kanji": "借",
     "on": [
       "しゃく"
@@ -15314,6 +15151,29 @@
     ]
   },
   {
+    "kanji": "鹿",
+    "on": [
+      "ろく"
+    ],
+    "kun": [
+      "しか",
+      "か"
+    ],
+    "meaning": [
+      "Deer"
+    ],
+    "jlpt": "N1",
+    "strokes": 11,
+    "grade": 4,
+    "ucsHex": "09e7f",
+    "freq": 957,
+    "radicals": [
+      "Canopy",
+      "Helicopter",
+      "Compare"
+    ]
+  },
+  {
     "kanji": "折",
     "on": [
       "せつ",
@@ -15364,6 +15224,31 @@
     "radicals": [
       "Buddy",
       "Building"
+    ]
+  },
+  {
+    "kanji": "埼",
+    "on": [
+      "き"
+    ],
+    "kun": [
+      "さき",
+      "さい",
+      "みさき"
+    ],
+    "meaning": [
+      "Cape",
+      "Spit",
+      "Promontory"
+    ],
+    "jlpt": null,
+    "strokes": 11,
+    "grade": 4,
+    "ucsHex": "057fc",
+    "freq": 971,
+    "radicals": [
+      "Dirt",
+      "Odd"
     ]
   },
   {
@@ -15420,24 +15305,32 @@
     ]
   },
   {
-    "kanji": "堂",
+    "kanji": "群",
     "on": [
-      "どう"
+      "ぐん"
     ],
-    "kun": [],
+    "kun": [
+      "む.れる",
+      "む.れ",
+      "むら",
+      "むら.がる"
+    ],
     "meaning": [
-      "Public Chamber",
-      "Hall"
+      "Flock",
+      "Group",
+      "Crowd",
+      "Herd",
+      "Swarm",
+      "Cluster"
     ],
-    "jlpt": "N4",
-    "strokes": 11,
+    "jlpt": "N2",
+    "strokes": 13,
     "grade": 4,
-    "ucsHex": "05802",
-    "freq": 1010,
+    "ucsHex": "07fa4",
+    "freq": 1012,
     "radicals": [
-      "Viking",
-      "Mouth",
-      "Dirt"
+      "Buddy",
+      "Sheep"
     ]
   },
   {
@@ -15486,6 +15379,74 @@
     ]
   },
   {
+    "kanji": "賀",
+    "on": [
+      "が"
+    ],
+    "kun": [],
+    "meaning": [
+      "Congratulations",
+      "Joy"
+    ],
+    "jlpt": "N1",
+    "strokes": 12,
+    "grade": 4,
+    "ucsHex": "08cc0",
+    "freq": 1056,
+    "radicals": [
+      "Power",
+      "Mouth",
+      "Shellfish"
+    ]
+  },
+  {
+    "kanji": "縄",
+    "on": [
+      "じょう"
+    ],
+    "kun": [
+      "なわ",
+      "ただ.す"
+    ],
+    "meaning": [
+      "Straw Rope",
+      "Cord"
+    ],
+    "jlpt": "N1",
+    "strokes": 15,
+    "grade": 4,
+    "ucsHex": "07e04",
+    "freq": 1075,
+    "radicals": [
+      "Thread",
+      "Turtle"
+    ]
+  },
+  {
+    "kanji": "徳",
+    "on": [
+      "とく"
+    ],
+    "kun": [],
+    "meaning": [
+      "Benevolence",
+      "Virtue",
+      "Goodness",
+      "Commanding Respect"
+    ],
+    "jlpt": "N1",
+    "strokes": 14,
+    "grade": 4,
+    "ucsHex": "05fb3",
+    "freq": 1091,
+    "radicals": [
+      "Loiter",
+      "Cross",
+      "Net",
+      "Heart"
+    ]
+  },
+  {
     "kanji": "漁",
     "on": [
       "ぎょ",
@@ -15509,30 +15470,24 @@
     ]
   },
   {
-    "kanji": "貯",
+    "kanji": "熊",
     "on": [
-      "ちょ"
+      "ゆう"
     ],
     "kun": [
-      "た.める",
-      "たくわ.える"
+      "くま"
     ],
     "meaning": [
-      "Savings",
-      "Store",
-      "Lay In",
-      "Keep",
-      "Wear Mustache"
+      "Bear"
     ],
-    "jlpt": "N2",
-    "strokes": 12,
+    "jlpt": "N1",
+    "strokes": 14,
     "grade": 4,
-    "ucsHex": "08caf",
-    "freq": 1100,
+    "ucsHex": "0718a",
+    "freq": 1105,
     "radicals": [
-      "Shellfish",
-      "Roof",
-      "Street"
+      "Ability",
+      "Boil"
     ]
   },
   {
@@ -15731,6 +15686,54 @@
     ]
   },
   {
+    "kanji": "茨",
+    "on": [
+      "し",
+      "じ"
+    ],
+    "kun": [
+      "いばら",
+      "かや",
+      "くさぶき"
+    ],
+    "meaning": [
+      "Briar",
+      "Thorn"
+    ],
+    "jlpt": null,
+    "strokes": 9,
+    "grade": 4,
+    "ucsHex": "08328",
+    "freq": 1203,
+    "radicals": [
+      "Flowers",
+      "Next"
+    ]
+  },
+  {
+    "kanji": "潟",
+    "on": [
+      "せき"
+    ],
+    "kun": [
+      "かた",
+      "-がた"
+    ],
+    "meaning": [
+      "Lagoon"
+    ],
+    "jlpt": "N1",
+    "strokes": 15,
+    "grade": 4,
+    "ucsHex": "06f5f",
+    "freq": 1204,
+    "radicals": [
+      "Tsunami",
+      "Sun",
+      "Wing"
+    ]
+  },
+  {
     "kanji": "衣",
     "on": [
       "い",
@@ -15897,6 +15900,28 @@
     ]
   },
   {
+    "kanji": "梨",
+    "on": [
+      "り"
+    ],
+    "kun": [
+      "なし"
+    ],
+    "meaning": [
+      "Pear Tree"
+    ],
+    "jlpt": "N1",
+    "strokes": 11,
+    "grade": 4,
+    "ucsHex": "068a8",
+    "freq": 1331,
+    "radicals": [
+      "Grain",
+      "Knife",
+      "Tree"
+    ]
+  },
+  {
     "kanji": "刷",
     "on": [
       "さつ"
@@ -15994,28 +16019,48 @@
     ]
   },
   {
-    "kanji": "毒",
+    "kanji": "栃",
+    "on": [],
+    "kun": [
+      "とち"
+    ],
+    "meaning": [
+      "Horse Chestnut",
+      "(kokuji)"
+    ],
+    "jlpt": null,
+    "strokes": 9,
+    "grade": 4,
+    "ucsHex": "06803",
+    "freq": 1427,
+    "radicals": [
+      "Tree",
+      "Cliff",
+      "Ten Thousand"
+    ]
+  },
+  {
+    "kanji": "岐",
     "on": [
-      "どく"
+      "き",
+      "ぎ"
     ],
     "kun": [],
     "meaning": [
-      "Poison",
-      "Virus",
-      "Venom",
-      "Germ",
-      "Harm",
-      "Injury",
-      "Spite"
+      "Branch Off",
+      "Fork In Road",
+      "Scene",
+      "Arena",
+      "Theater"
     ],
-    "jlpt": "N2",
-    "strokes": 8,
+    "jlpt": "N1",
+    "strokes": 7,
     "grade": 4,
-    "ucsHex": "06bd2",
-    "freq": 1419,
+    "ucsHex": "05c90",
+    "freq": 1428,
     "radicals": [
-      "Life",
-      "Window"
+      "Mountain",
+      "Branch"
     ]
   },
   {
@@ -16045,55 +16090,6 @@
     ]
   },
   {
-    "kanji": "脈",
-    "on": [
-      "みゃく"
-    ],
-    "kun": [
-      "すじ"
-    ],
-    "meaning": [
-      "Vein",
-      "Pulse",
-      "Hope"
-    ],
-    "jlpt": "N1",
-    "strokes": 10,
-    "grade": 4,
-    "ucsHex": "08108",
-    "freq": 1477,
-    "radicals": [
-      "Moon",
-      "Cliff",
-      "Tofu"
-    ]
-  },
-  {
-    "kanji": "粉",
-    "on": [
-      "ふん"
-    ],
-    "kun": [
-      "デシメートル",
-      "こ",
-      "こな"
-    ],
-    "meaning": [
-      "Flour",
-      "Powder",
-      "Dust"
-    ],
-    "jlpt": "N2",
-    "strokes": 10,
-    "grade": 4,
-    "ucsHex": "07c89",
-    "freq": 1484,
-    "radicals": [
-      "Rice",
-      "Part"
-    ]
-  },
-  {
     "kanji": "鏡",
     "on": [
       "きょう",
@@ -16117,6 +16113,55 @@
       "Gold",
       "Stand",
       "See"
+    ]
+  },
+  {
+    "kanji": "阜",
+    "on": [
+      "ふ",
+      "ふう"
+    ],
+    "kun": [],
+    "meaning": [
+      "Hill",
+      "Mound",
+      "Left Village Radical (no. 170)"
+    ],
+    "jlpt": null,
+    "strokes": 8,
+    "grade": 4,
+    "ucsHex": "0961c",
+    "freq": 1532,
+    "radicals": [
+      "Drop",
+      "Bear",
+      "Cross"
+    ]
+  },
+  {
+    "kanji": "滋",
+    "on": [
+      "じ",
+      "し"
+    ],
+    "kun": [],
+    "meaning": [
+      "Nourishing",
+      "More & More",
+      "Be Luxuriant",
+      "Planting",
+      "Turbidity"
+    ],
+    "jlpt": "N1",
+    "strokes": 12,
+    "grade": 4,
+    "ucsHex": "06ecb",
+    "freq": 1563,
+    "radicals": [
+      "Tsunami",
+      "Horns",
+      "Ground",
+      "Poop"
     ]
   },
   {
@@ -16174,28 +16219,6 @@
     ]
   },
   {
-    "kanji": "胃",
-    "on": [
-      "い"
-    ],
-    "kun": [],
-    "meaning": [
-      "Stomach",
-      "Paunch",
-      "Crop",
-      "Craw"
-    ],
-    "jlpt": "N2",
-    "strokes": 9,
-    "grade": 4,
-    "ucsHex": "080c3",
-    "freq": 1647,
-    "radicals": [
-      "Rice Paddy",
-      "Moon"
-    ]
-  },
-  {
     "kanji": "芽",
     "on": [
       "が"
@@ -16220,28 +16243,25 @@
     ]
   },
   {
-    "kanji": "腸",
+    "kanji": "媛",
     "on": [
-      "ちょう"
+      "えん"
     ],
     "kun": [
-      "はらわた",
-      "わた"
+      "ひめ"
     ],
     "meaning": [
-      "Intestines",
-      "Guts",
-      "Bowels",
-      "Viscera"
+      "Beautiful Woman",
+      "Princess"
     ],
     "jlpt": "N1",
-    "strokes": 13,
+    "strokes": 12,
     "grade": 4,
-    "ucsHex": "08178",
-    "freq": 1807,
+    "ucsHex": "05a9b",
+    "freq": 1735,
     "radicals": [
-      "Moon",
-      "Easy"
+      "Woman",
+      "Football"
     ]
   },
   {
@@ -16574,6 +16594,39 @@
     ]
   },
   {
+    "kanji": "得",
+    "on": [
+      "とく"
+    ],
+    "kun": [
+      "え.る",
+      "う.る"
+    ],
+    "meaning": [
+      "Gain",
+      "Get",
+      "Find",
+      "Earn",
+      "Acquire",
+      "Can",
+      "May",
+      "Able To",
+      "Profit",
+      "Advantage",
+      "Benefit"
+    ],
+    "jlpt": "N3",
+    "strokes": 11,
+    "grade": 5,
+    "ucsHex": "05f97",
+    "freq": 175,
+    "radicals": [
+      "Loiter",
+      "Sun",
+      "Temple"
+    ]
+  },
+  {
     "kanji": "解",
     "on": [
       "かい",
@@ -16686,6 +16739,31 @@
     "radicals": [
       "Tree",
       "Top Hat"
+    ]
+  },
+  {
+    "kanji": "告",
+    "on": [
+      "こく"
+    ],
+    "kun": [
+      "つ.げる"
+    ],
+    "meaning": [
+      "Revelation",
+      "Tell",
+      "Inform",
+      "Announce"
+    ],
+    "jlpt": "N3",
+    "strokes": 7,
+    "grade": 5,
+    "ucsHex": "0544a",
+    "freq": 188,
+    "radicals": [
+      "Slide",
+      "Dirt",
+      "Mouth"
     ]
   },
   {
@@ -17452,6 +17530,32 @@
     ]
   },
   {
+    "kanji": "費",
+    "on": [
+      "ひ"
+    ],
+    "kun": [
+      "つい.やす",
+      "つい.える"
+    ],
+    "meaning": [
+      "Expense",
+      "Cost",
+      "Spend",
+      "Consume",
+      "Waste"
+    ],
+    "jlpt": "N3",
+    "strokes": 12,
+    "grade": 5,
+    "ucsHex": "08cbb",
+    "freq": 321,
+    "radicals": [
+      "Dollar",
+      "Shellfish"
+    ]
+  },
+  {
     "kanji": "比",
     "on": [
       "ひ"
@@ -17918,6 +18022,32 @@
     ]
   },
   {
+    "kanji": "象",
+    "on": [
+      "しょう",
+      "ぞう"
+    ],
+    "kun": [
+      "かたど.る"
+    ],
+    "meaning": [
+      "Elephant",
+      "Pattern After",
+      "Imitate",
+      "Image",
+      "Shape",
+      "Sign (of The Times)"
+    ],
+    "jlpt": "N2",
+    "strokes": 12,
+    "grade": 5,
+    "ucsHex": "08c61",
+    "freq": 394,
+    "radicals": [
+      "Elephant"
+    ]
+  },
+  {
     "kanji": "衛",
     "on": [
       "えい",
@@ -18041,38 +18171,6 @@
     ]
   },
   {
-    "kanji": "退",
-    "on": [
-      "たい"
-    ],
-    "kun": [
-      "しりぞ.く",
-      "しりぞ.ける",
-      "ひ.く",
-      "の.く",
-      "の.ける",
-      "ど.く"
-    ],
-    "meaning": [
-      "Retreat",
-      "Withdraw",
-      "Retire",
-      "Resign",
-      "Repel",
-      "Expel",
-      "Reject"
-    ],
-    "jlpt": "N3",
-    "strokes": 9,
-    "grade": 5,
-    "ucsHex": "09000",
-    "freq": 424,
-    "radicals": [
-      "Scooter",
-      "Root"
-    ]
-  },
-  {
     "kanji": "準",
     "on": [
       "じゅん"
@@ -18101,6 +18199,30 @@
       "Tsunami",
       "Turkey",
       "Cross"
+    ]
+  },
+  {
+    "kanji": "賞",
+    "on": [
+      "しょう"
+    ],
+    "kun": [
+      "ほ.める"
+    ],
+    "meaning": [
+      "Prize",
+      "Reward",
+      "Praise"
+    ],
+    "jlpt": "N2",
+    "strokes": 15,
+    "grade": 5,
+    "ucsHex": "08cde",
+    "freq": 426,
+    "radicals": [
+      "Viking",
+      "Mouth",
+      "Shellfish"
     ]
   },
   {
@@ -18276,6 +18398,31 @@
     ]
   },
   {
+    "kanji": "型",
+    "on": [
+      "けい"
+    ],
+    "kun": [
+      "かた",
+      "-がた"
+    ],
+    "meaning": [
+      "Mould",
+      "Type",
+      "Model"
+    ],
+    "jlpt": "N2",
+    "strokes": 9,
+    "grade": 5,
+    "ucsHex": "0578b",
+    "freq": 482,
+    "radicals": [
+      "Lantern",
+      "Knife",
+      "Dirt"
+    ]
+  },
+  {
     "kanji": "製",
     "on": [
       "せい"
@@ -18347,6 +18494,25 @@
     ]
   },
   {
+    "kanji": "史",
+    "on": [
+      "し"
+    ],
+    "kun": [],
+    "meaning": [
+      "History",
+      "Chronicle"
+    ],
+    "jlpt": "N2",
+    "strokes": 5,
+    "grade": 5,
+    "ucsHex": "053f2",
+    "freq": 511,
+    "radicals": [
+      "History"
+    ]
+  },
+  {
     "kanji": "程",
     "on": [
       "てい"
@@ -18399,6 +18565,29 @@
       "Fingers",
       "Stand",
       "Woman"
+    ]
+  },
+  {
+    "kanji": "士",
+    "on": [
+      "し"
+    ],
+    "kun": [
+      "さむらい"
+    ],
+    "meaning": [
+      "Gentleman",
+      "Scholar",
+      "Samurai",
+      "Samurai Radical (no. 33)"
+    ],
+    "jlpt": "N1",
+    "strokes": 3,
+    "grade": 5,
+    "ucsHex": "058eb",
+    "freq": 526,
+    "radicals": [
+      "Samurai"
     ]
   },
   {
@@ -18534,22 +18723,36 @@
     ]
   },
   {
-    "kanji": "券",
+    "kanji": "殺",
     "on": [
-      "けん"
+      "さつ",
+      "さい",
+      "せつ"
     ],
-    "kun": [],
+    "kun": [
+      "ころ.す",
+      "-ごろ.し",
+      "そ.ぐ"
+    ],
     "meaning": [
-      "Ticket"
+      "Kill",
+      "Murder",
+      "Butcher",
+      "Slice Off",
+      "Split",
+      "Diminish",
+      "Reduce",
+      "Spoil"
     ],
-    "jlpt": "N2",
-    "strokes": 8,
+    "jlpt": "N3",
+    "strokes": 10,
     "grade": 5,
-    "ucsHex": "05238",
-    "freq": 583,
+    "ucsHex": "06bba",
+    "freq": 581,
     "radicals": [
-      "Gladiator",
-      "Sword"
+      "Treasure",
+      "Tree",
+      "Weapon"
     ]
   },
   {
@@ -18780,6 +18983,29 @@
     ]
   },
   {
+    "kanji": "歴",
+    "on": [
+      "れき",
+      "れっき"
+    ],
+    "kun": [],
+    "meaning": [
+      "Curriculum",
+      "Continuation",
+      "Passage Of Time"
+    ],
+    "jlpt": "N2",
+    "strokes": 14,
+    "grade": 5,
+    "ucsHex": "06b74",
+    "freq": 632,
+    "radicals": [
+      "Cliff",
+      "Tree",
+      "Stop"
+    ]
+  },
+  {
     "kanji": "因",
     "on": [
       "いん"
@@ -18803,31 +19029,6 @@
     "radicals": [
       "Mouth",
       "Big"
-    ]
-  },
-  {
-    "kanji": "富",
-    "on": [
-      "ふ",
-      "ふう"
-    ],
-    "kun": [
-      "と.む",
-      "とみ"
-    ],
-    "meaning": [
-      "Wealth",
-      "Enrich",
-      "Abundant"
-    ],
-    "jlpt": "N3",
-    "strokes": 12,
-    "grade": 5,
-    "ucsHex": "05bcc",
-    "freq": 644,
-    "radicals": [
-      "Roof",
-      "Scarecrow"
     ]
   },
   {
@@ -18916,6 +19117,29 @@
     "radicals": [
       "Tsunami",
       "Lip Ring"
+    ]
+  },
+  {
+    "kanji": "航",
+    "on": [
+      "こう"
+    ],
+    "kun": [],
+    "meaning": [
+      "Navigate",
+      "Sail",
+      "Cruise",
+      "Fly"
+    ],
+    "jlpt": "N2",
+    "strokes": 10,
+    "grade": 5,
+    "ucsHex": "0822a",
+    "freq": 665,
+    "radicals": [
+      "Boat",
+      "Lid",
+      "Table"
     ]
   },
   {
@@ -19336,6 +19560,29 @@
     ]
   },
   {
+    "kanji": "停",
+    "on": [
+      "てい"
+    ],
+    "kun": [
+      "と.める",
+      "と.まる"
+    ],
+    "meaning": [
+      "Halt",
+      "Stopping"
+    ],
+    "jlpt": "N2",
+    "strokes": 11,
+    "grade": 5,
+    "ucsHex": "0505c",
+    "freq": 733,
+    "radicals": [
+      "Leader",
+      "Restaurant"
+    ]
+  },
+  {
     "kanji": "興",
     "on": [
       "こう",
@@ -19499,6 +19746,59 @@
     ]
   },
   {
+    "kanji": "喜",
+    "on": [
+      "き"
+    ],
+    "kun": [
+      "よろこ.ぶ",
+      "よろこ.ばす"
+    ],
+    "meaning": [
+      "Rejoice",
+      "Take Pleasure In"
+    ],
+    "jlpt": "N3",
+    "strokes": 12,
+    "grade": 5,
+    "ucsHex": "0559c",
+    "freq": 769,
+    "radicals": [
+      "Drum",
+      "Mouth"
+    ]
+  },
+  {
+    "kanji": "囲",
+    "on": [
+      "い"
+    ],
+    "kun": [
+      "かこ.む",
+      "かこ.う",
+      "かこ.い"
+    ],
+    "meaning": [
+      "Surround",
+      "Besiege",
+      "Store",
+      "Paling",
+      "Enclosure",
+      "Encircle",
+      "Preserve",
+      "Keep"
+    ],
+    "jlpt": "N2",
+    "strokes": 7,
+    "grade": 5,
+    "ucsHex": "056f2",
+    "freq": 771,
+    "radicals": [
+      "Mouth",
+      "Well"
+    ]
+  },
+  {
     "kanji": "略",
     "on": [
       "りゃく"
@@ -19530,31 +19830,27 @@
     ]
   },
   {
-    "kanji": "承",
+    "kanji": "紀",
     "on": [
-      "しょう",
-      "じょう"
+      "き"
     ],
-    "kun": [
-      "うけたまわ.る",
-      "う.ける"
-    ],
+    "kun": [],
     "meaning": [
-      "Acquiesce",
-      "Hear",
-      "Listen To",
-      "Be Informed",
-      "Receive"
+      "Chronicle",
+      "Account",
+      "Narrative",
+      "History",
+      "Annals",
+      "Geologic Period"
     ],
-    "jlpt": "N2",
-    "strokes": 8,
+    "jlpt": "N1",
+    "strokes": 9,
     "grade": 5,
-    "ucsHex": "0627f",
-    "freq": 775,
+    "ucsHex": "07d00",
+    "freq": 780,
     "radicals": [
-      "Child",
-      "Two",
-      "Water"
+      "Thread",
+      "Oneself"
     ]
   },
   {
@@ -19587,6 +19883,31 @@
     "radicals": [
       "Thread",
       "Color"
+    ]
+  },
+  {
+    "kanji": "救",
+    "on": [
+      "きゅう"
+    ],
+    "kun": [
+      "すく.う"
+    ],
+    "meaning": [
+      "Salvation",
+      "Save",
+      "Help",
+      "Rescue",
+      "Reclaim"
+    ],
+    "jlpt": "N1",
+    "strokes": 11,
+    "grade": 5,
+    "ucsHex": "06551",
+    "freq": 799,
+    "radicals": [
+      "Request",
+      "Winter"
     ]
   },
   {
@@ -20164,31 +20485,6 @@
     ]
   },
   {
-    "kanji": "預",
-    "on": [
-      "よ"
-    ],
-    "kun": [
-      "あず.ける",
-      "あず.かる"
-    ],
-    "meaning": [
-      "Deposit",
-      "Custody",
-      "Leave With",
-      "Entrust To"
-    ],
-    "jlpt": "N2",
-    "strokes": 13,
-    "grade": 5,
-    "ucsHex": "09810",
-    "freq": 981,
-    "radicals": [
-      "Beforehand",
-      "Geoduck"
-    ]
-  },
-  {
     "kanji": "貸",
     "on": [
       "たい"
@@ -20212,57 +20508,24 @@
     ]
   },
   {
-    "kanji": "銭",
+    "kanji": "堂",
     "on": [
-      "せん",
-      "ぜん"
+      "どう"
     ],
-    "kun": [
-      "ぜに",
-      "すき"
-    ],
+    "kun": [],
     "meaning": [
-      "Coin",
-      ".01 Yen",
-      "Money"
+      "Public Chamber",
+      "Hall"
     ],
-    "jlpt": "N1",
-    "strokes": 14,
+    "jlpt": "N4",
+    "strokes": 11,
     "grade": 5,
-    "ucsHex": "092ad",
-    "freq": 1008,
+    "ucsHex": "05802",
+    "freq": 1010,
     "radicals": [
-      "Gold",
-      "Bar"
-    ]
-  },
-  {
-    "kanji": "群",
-    "on": [
-      "ぐん"
-    ],
-    "kun": [
-      "む.れる",
-      "む.れ",
-      "むら",
-      "むら.がる"
-    ],
-    "meaning": [
-      "Flock",
-      "Group",
-      "Crowd",
-      "Herd",
-      "Swarm",
-      "Cluster"
-    ],
-    "jlpt": "N2",
-    "strokes": 13,
-    "grade": 5,
-    "ucsHex": "07fa4",
-    "freq": 1012,
-    "radicals": [
-      "Buddy",
-      "Sheep"
+      "Viking",
+      "Mouth",
+      "Dirt"
     ]
   },
   {
@@ -20317,27 +20580,6 @@
     ]
   },
   {
-    "kanji": "賀",
-    "on": [
-      "が"
-    ],
-    "kun": [],
-    "meaning": [
-      "Congratulations",
-      "Joy"
-    ],
-    "jlpt": "N1",
-    "strokes": 12,
-    "grade": 5,
-    "ucsHex": "08cc0",
-    "freq": 1056,
-    "radicals": [
-      "Power",
-      "Mouth",
-      "Shellfish"
-    ]
-  },
-  {
     "kanji": "快",
     "on": [
       "かい"
@@ -20363,27 +20605,30 @@
     ]
   },
   {
-    "kanji": "徳",
+    "kanji": "貯",
     "on": [
-      "とく"
+      "ちょ"
     ],
-    "kun": [],
+    "kun": [
+      "た.める",
+      "たくわ.える"
+    ],
     "meaning": [
-      "Benevolence",
-      "Virtue",
-      "Goodness",
-      "Commanding Respect"
+      "Savings",
+      "Store",
+      "Lay In",
+      "Keep",
+      "Wear Mustache"
     ],
-    "jlpt": "N1",
-    "strokes": 14,
+    "jlpt": "N2",
+    "strokes": 12,
     "grade": 5,
-    "ucsHex": "05fb3",
-    "freq": 1091,
+    "ucsHex": "08caf",
+    "freq": 1100,
     "radicals": [
-      "Loiter",
-      "Cross",
-      "Net",
-      "Heart"
+      "Shellfish",
+      "Roof",
+      "Street"
     ]
   },
   {
@@ -20462,31 +20707,6 @@
       "Soul",
       "Window",
       "Shellfish"
-    ]
-  },
-  {
-    "kanji": "敵",
-    "on": [
-      "てき"
-    ],
-    "kun": [
-      "かたき",
-      "あだ",
-      "かな.う"
-    ],
-    "meaning": [
-      "Enemy",
-      "Foe",
-      "Opponent"
-    ],
-    "jlpt": "N1",
-    "strokes": 15,
-    "grade": 5,
-    "ucsHex": "06575",
-    "freq": 1205,
-    "radicals": [
-      "Mohawk",
-      "Winter"
     ]
   },
   {
@@ -20720,29 +20940,28 @@
     ]
   },
   {
-    "kanji": "恩",
+    "kanji": "毒",
     "on": [
-      "おん"
+      "どく"
     ],
     "kun": [],
     "meaning": [
-      "Grace",
-      "Kindness",
-      "Goodness",
-      "Favor",
-      "Mercy",
-      "Blessing",
-      "Benefit"
+      "Poison",
+      "Virus",
+      "Venom",
+      "Germ",
+      "Harm",
+      "Injury",
+      "Spite"
     ],
-    "jlpt": "N1",
-    "strokes": 10,
+    "jlpt": "N2",
+    "strokes": 8,
     "grade": 5,
-    "ucsHex": "06069",
-    "freq": 1418,
+    "ucsHex": "06bd2",
+    "freq": 1419,
     "radicals": [
-      "Mouth",
-      "Big",
-      "Heart"
+      "Life",
+      "Window"
     ]
   },
   {
@@ -20805,28 +21024,52 @@
     ]
   },
   {
-    "kanji": "俵",
+    "kanji": "脈",
     "on": [
-      "ひょう"
+      "みゃく"
     ],
     "kun": [
-      "たわら"
+      "すじ"
     ],
     "meaning": [
-      "Bag",
-      "Bale",
-      "Sack",
-      "Counter For Bags"
+      "Vein",
+      "Pulse",
+      "Hope"
     ],
     "jlpt": "N1",
     "strokes": 10,
     "grade": 5,
-    "ucsHex": "04ff5",
-    "freq": 1481,
+    "ucsHex": "08108",
+    "freq": 1477,
     "radicals": [
-      "Leader",
-      "Life",
-      "Kick"
+      "Moon",
+      "Cliff",
+      "Tofu"
+    ]
+  },
+  {
+    "kanji": "粉",
+    "on": [
+      "ふん"
+    ],
+    "kun": [
+      "デシメートル",
+      "こ",
+      "こな"
+    ],
+    "meaning": [
+      "Flour",
+      "Powder",
+      "Dust"
+    ],
+    "jlpt": "N2",
+    "strokes": 10,
+    "grade": 5,
+    "ucsHex": "07c89",
+    "freq": 1484,
+    "radicals": [
+      "Rice",
+      "Part"
     ]
   },
   {
@@ -20943,28 +21186,6 @@
       "Life",
       "Sword",
       "Thread"
-    ]
-  },
-  {
-    "kanji": "舌",
-    "on": [
-      "ぜつ"
-    ],
-    "kun": [
-      "した"
-    ],
-    "meaning": [
-      "Tongue",
-      "Reed",
-      "Clapper"
-    ],
-    "jlpt": "N1",
-    "strokes": 6,
-    "grade": 5,
-    "ucsHex": "0820c",
-    "freq": 1830,
-    "radicals": [
-      "Tongue"
     ]
   },
   {
@@ -21625,6 +21846,38 @@
     ]
   },
   {
+    "kanji": "退",
+    "on": [
+      "たい"
+    ],
+    "kun": [
+      "しりぞ.く",
+      "しりぞ.ける",
+      "ひ.く",
+      "の.く",
+      "の.ける",
+      "ど.く"
+    ],
+    "meaning": [
+      "Retreat",
+      "Withdraw",
+      "Retire",
+      "Resign",
+      "Repel",
+      "Expel",
+      "Reject"
+    ],
+    "jlpt": "N3",
+    "strokes": 9,
+    "grade": 6,
+    "ucsHex": "09000",
+    "freq": 424,
+    "radicals": [
+      "Scooter",
+      "Root"
+    ]
+  },
+  {
     "kanji": "株",
     "on": [
       "しゅ"
@@ -22146,6 +22399,25 @@
       "Narwhal",
       "Stick",
       "Child"
+    ]
+  },
+  {
+    "kanji": "券",
+    "on": [
+      "けん"
+    ],
+    "kun": [],
+    "meaning": [
+      "Ticket"
+    ],
+    "jlpt": "N2",
+    "strokes": 8,
+    "grade": 6,
+    "ucsHex": "05238",
+    "freq": 583,
+    "radicals": [
+      "Gladiator",
+      "Sword"
     ]
   },
   {
@@ -22976,6 +23248,34 @@
     ]
   },
   {
+    "kanji": "承",
+    "on": [
+      "しょう",
+      "じょう"
+    ],
+    "kun": [
+      "うけたまわ.る",
+      "う.ける"
+    ],
+    "meaning": [
+      "Acquiesce",
+      "Hear",
+      "Listen To",
+      "Be Informed",
+      "Receive"
+    ],
+    "jlpt": "N2",
+    "strokes": 8,
+    "grade": 6,
+    "ucsHex": "0627f",
+    "freq": 775,
+    "radicals": [
+      "Child",
+      "Two",
+      "Water"
+    ]
+  },
+  {
     "kanji": "庁",
     "on": [
       "ちょう",
@@ -22995,28 +23295,6 @@
     "radicals": [
       "Canopy",
       "Street"
-    ]
-  },
-  {
-    "kanji": "城",
-    "on": [
-      "じょう",
-      "せい"
-    ],
-    "kun": [
-      "しろ"
-    ],
-    "meaning": [
-      "Castle"
-    ],
-    "jlpt": "N2",
-    "strokes": 9,
-    "grade": 6,
-    "ucsHex": "057ce",
-    "freq": 795,
-    "radicals": [
-      "Dirt",
-      "Become"
     ]
   },
   {
@@ -23791,6 +24069,31 @@
     ]
   },
   {
+    "kanji": "預",
+    "on": [
+      "よ"
+    ],
+    "kun": [
+      "あず.ける",
+      "あず.かる"
+    ],
+    "meaning": [
+      "Deposit",
+      "Custody",
+      "Leave With",
+      "Entrust To"
+    ],
+    "jlpt": "N2",
+    "strokes": 13,
+    "grade": 6,
+    "ucsHex": "09810",
+    "freq": 981,
+    "radicals": [
+      "Beforehand",
+      "Geoduck"
+    ]
+  },
+  {
     "kanji": "簡",
     "on": [
       "かん",
@@ -23994,6 +24297,31 @@
     "radicals": [
       "Roof",
       "Reason"
+    ]
+  },
+  {
+    "kanji": "銭",
+    "on": [
+      "せん",
+      "ぜん"
+    ],
+    "kun": [
+      "ぜに",
+      "すき"
+    ],
+    "meaning": [
+      "Coin",
+      ".01 Yen",
+      "Money"
+    ],
+    "jlpt": "N1",
+    "strokes": 14,
+    "grade": 6,
+    "ucsHex": "092ad",
+    "freq": 1008,
+    "radicals": [
+      "Gold",
+      "Bar"
     ]
   },
   {
@@ -24641,6 +24969,31 @@
     ]
   },
   {
+    "kanji": "敵",
+    "on": [
+      "てき"
+    ],
+    "kun": [
+      "かたき",
+      "あだ",
+      "かな.う"
+    ],
+    "meaning": [
+      "Enemy",
+      "Foe",
+      "Opponent"
+    ],
+    "jlpt": "N1",
+    "strokes": 15,
+    "grade": 6,
+    "ucsHex": "06575",
+    "freq": 1205,
+    "radicals": [
+      "Mohawk",
+      "Winter"
+    ]
+  },
+  {
     "kanji": "幼",
     "on": [
       "よう"
@@ -25080,6 +25433,32 @@
     ]
   },
   {
+    "kanji": "恩",
+    "on": [
+      "おん"
+    ],
+    "kun": [],
+    "meaning": [
+      "Grace",
+      "Kindness",
+      "Goodness",
+      "Favor",
+      "Mercy",
+      "Blessing",
+      "Benefit"
+    ],
+    "jlpt": "N1",
+    "strokes": 10,
+    "grade": 6,
+    "ucsHex": "06069",
+    "freq": 1418,
+    "radicals": [
+      "Mouth",
+      "Big",
+      "Heart"
+    ]
+  },
+  {
     "kanji": "晩",
     "on": [
       "ばん"
@@ -25188,6 +25567,31 @@
       "Canopy",
       "Brush",
       "Mouth"
+    ]
+  },
+  {
+    "kanji": "俵",
+    "on": [
+      "ひょう"
+    ],
+    "kun": [
+      "たわら"
+    ],
+    "meaning": [
+      "Bag",
+      "Bale",
+      "Sack",
+      "Counter For Bags"
+    ],
+    "jlpt": "N1",
+    "strokes": 10,
+    "grade": 6,
+    "ucsHex": "04ff5",
+    "freq": 1481,
+    "radicals": [
+      "Leader",
+      "Life",
+      "Kick"
     ]
   },
   {
@@ -25341,6 +25745,28 @@
     ]
   },
   {
+    "kanji": "胃",
+    "on": [
+      "い"
+    ],
+    "kun": [],
+    "meaning": [
+      "Stomach",
+      "Paunch",
+      "Crop",
+      "Craw"
+    ],
+    "jlpt": "N2",
+    "strokes": 9,
+    "grade": 6,
+    "ucsHex": "080c3",
+    "freq": 1647,
+    "radicals": [
+      "Rice Paddy",
+      "Moon"
+    ]
+  },
+  {
     "kanji": "寸",
     "on": [
       "すん"
@@ -25475,6 +25901,53 @@
       "Forehead",
       "Grain",
       "Weapon"
+    ]
+  },
+  {
+    "kanji": "腸",
+    "on": [
+      "ちょう"
+    ],
+    "kun": [
+      "はらわた",
+      "わた"
+    ],
+    "meaning": [
+      "Intestines",
+      "Guts",
+      "Bowels",
+      "Viscera"
+    ],
+    "jlpt": "N1",
+    "strokes": 13,
+    "grade": 6,
+    "ucsHex": "08178",
+    "freq": 1807,
+    "radicals": [
+      "Moon",
+      "Easy"
+    ]
+  },
+  {
+    "kanji": "舌",
+    "on": [
+      "ぜつ"
+    ],
+    "kun": [
+      "した"
+    ],
+    "meaning": [
+      "Tongue",
+      "Reed",
+      "Clapper"
+    ],
+    "jlpt": "N1",
+    "strokes": 6,
+    "grade": 6,
+    "ucsHex": "0820c",
+    "freq": 1830,
+    "radicals": [
+      "Tongue"
     ]
   },
   {
@@ -25724,30 +26197,6 @@
       "Direction",
       "Gun",
       "Alligator"
-    ]
-  },
-  {
-    "kanji": "井",
-    "on": [
-      "せい",
-      "しょう"
-    ],
-    "kun": [
-      "い"
-    ],
-    "meaning": [
-      "Well",
-      "Well Crib",
-      "Town",
-      "Community"
-    ],
-    "jlpt": "N1",
-    "strokes": 4,
-    "grade": 8,
-    "ucsHex": "04e95",
-    "freq": 339,
-    "radicals": [
-      "Well"
     ]
   },
   {
@@ -26009,31 +26458,6 @@
     ]
   },
   {
-    "kanji": "岡",
-    "on": [
-      "こう"
-    ],
-    "kun": [
-      "おか"
-    ],
-    "meaning": [
-      "Mount",
-      "Hill",
-      "Knoll"
-    ],
-    "jlpt": null,
-    "strokes": 8,
-    "grade": 8,
-    "ucsHex": "05ca1",
-    "freq": 463,
-    "radicals": [
-      "Head",
-      "Horns",
-      "Ground",
-      "Mountain"
-    ]
-  },
-  {
     "kanji": "影",
     "on": [
       "えい"
@@ -26107,27 +26531,6 @@
       "Car",
       "Weapon",
       "Hand"
-    ]
-  },
-  {
-    "kanji": "佐",
-    "on": [
-      "さ"
-    ],
-    "kun": [],
-    "meaning": [
-      "Assistant",
-      "Help"
-    ],
-    "jlpt": "N1",
-    "strokes": 7,
-    "grade": 8,
-    "ucsHex": "04f50",
-    "freq": 474,
-    "radicals": [
-      "Leader",
-      "Narwhal",
-      "Construction"
     ]
   },
   {
@@ -26252,28 +26655,6 @@
     ]
   },
   {
-    "kanji": "阪",
-    "on": [
-      "はん"
-    ],
-    "kun": [
-      "さか"
-    ],
-    "meaning": [
-      "Heights",
-      "Slope"
-    ],
-    "jlpt": null,
-    "strokes": 7,
-    "grade": 8,
-    "ucsHex": "0962a",
-    "freq": 503,
-    "radicals": [
-      "Building",
-      "Anti"
-    ]
-  },
-  {
     "kanji": "突",
     "on": [
       "とつ",
@@ -26349,32 +26730,6 @@
     "radicals": [
       "Construction",
       "Winter"
-    ]
-  },
-  {
-    "kanji": "崎",
-    "on": [
-      "き"
-    ],
-    "kun": [
-      "さき",
-      "さい",
-      "みさき"
-    ],
-    "meaning": [
-      "Promontory",
-      "Cape",
-      "Spit"
-    ],
-    "jlpt": "N1",
-    "strokes": 11,
-    "grade": 8,
-    "ucsHex": "05d0e",
-    "freq": 533,
-    "radicals": [
-      "Mountain",
-      "Big",
-      "Lip Ring"
     ]
   },
   {
@@ -28383,31 +28738,6 @@
     ]
   },
   {
-    "kanji": "奈",
-    "on": [
-      "な",
-      "ない",
-      "だい"
-    ],
-    "kun": [
-      "いかん",
-      "からなし"
-    ],
-    "meaning": [
-      "Nara",
-      "What?"
-    ],
-    "jlpt": "N1",
-    "strokes": 8,
-    "grade": 8,
-    "ucsHex": "05948",
-    "freq": 841,
-    "radicals": [
-      "Big",
-      "Jackhammer"
-    ]
-  },
-  {
     "kanji": "択",
     "on": [
       "たく"
@@ -28566,32 +28896,6 @@
       "Fingers",
       "Winter",
       "Table"
-    ]
-  },
-  {
-    "kanji": "香",
-    "on": [
-      "こう",
-      "きょう"
-    ],
-    "kun": [
-      "か",
-      "かお.り",
-      "かお.る"
-    ],
-    "meaning": [
-      "Incense",
-      "Smell",
-      "Perfume"
-    ],
-    "jlpt": "N2",
-    "strokes": 9,
-    "grade": 8,
-    "ucsHex": "09999",
-    "freq": 859,
-    "radicals": [
-      "Grain",
-      "Sun"
     ]
   },
   {
@@ -29496,32 +29800,6 @@
     ]
   },
   {
-    "kanji": "沖",
-    "on": [
-      "ちゅう"
-    ],
-    "kun": [
-      "おき",
-      "おきつ",
-      "ちゅう.する",
-      "わく"
-    ],
-    "meaning": [
-      "Open Sea",
-      "Offing",
-      "Rise High Into Sky"
-    ],
-    "jlpt": "N1",
-    "strokes": 7,
-    "grade": 8,
-    "ucsHex": "06c96",
-    "freq": 929,
-    "radicals": [
-      "Tsunami",
-      "Middle"
-    ]
-  },
-  {
     "kanji": "逃",
     "on": [
       "とう"
@@ -29772,29 +30050,6 @@
     ]
   },
   {
-    "kanji": "鹿",
-    "on": [
-      "ろく"
-    ],
-    "kun": [
-      "しか",
-      "か"
-    ],
-    "meaning": [
-      "Deer"
-    ],
-    "jlpt": "N1",
-    "strokes": 11,
-    "grade": 8,
-    "ucsHex": "09e7f",
-    "freq": 957,
-    "radicals": [
-      "Canopy",
-      "Helicopter",
-      "Compare"
-    ]
-  },
-  {
     "kanji": "却",
     "on": [
       "きゃく"
@@ -29953,31 +30208,6 @@
       "Trash",
       "Moon",
       "Winter"
-    ]
-  },
-  {
-    "kanji": "埼",
-    "on": [
-      "き"
-    ],
-    "kun": [
-      "さき",
-      "さい",
-      "みさき"
-    ],
-    "meaning": [
-      "Cape",
-      "Spit",
-      "Promontory"
-    ],
-    "jlpt": null,
-    "strokes": 11,
-    "grade": 8,
-    "ucsHex": "057fc",
-    "freq": 971,
-    "radicals": [
-      "Dirt",
-      "Odd"
     ]
   },
   {
@@ -31515,29 +31745,6 @@
     ]
   },
   {
-    "kanji": "縄",
-    "on": [
-      "じょう"
-    ],
-    "kun": [
-      "なわ",
-      "ただ.す"
-    ],
-    "meaning": [
-      "Straw Rope",
-      "Cord"
-    ],
-    "jlpt": "N1",
-    "strokes": 15,
-    "grade": 8,
-    "ucsHex": "07e04",
-    "freq": 1075,
-    "radicals": [
-      "Thread",
-      "Turtle"
-    ]
-  },
-  {
     "kanji": "揺",
     "on": [
       "よう"
@@ -32002,27 +32209,6 @@
       "Mouth",
       "Forehead",
       "Pig"
-    ]
-  },
-  {
-    "kanji": "熊",
-    "on": [
-      "ゆう"
-    ],
-    "kun": [
-      "くま"
-    ],
-    "meaning": [
-      "Bear"
-    ],
-    "jlpt": "N1",
-    "strokes": 14,
-    "grade": 8,
-    "ucsHex": "0718a",
-    "freq": 1105,
-    "radicals": [
-      "Ability",
-      "Boil"
     ]
   },
   {
@@ -33364,54 +33550,6 @@
       "Feathers",
       "Rice Paddy",
       "Together"
-    ]
-  },
-  {
-    "kanji": "茨",
-    "on": [
-      "し",
-      "じ"
-    ],
-    "kun": [
-      "いばら",
-      "かや",
-      "くさぶき"
-    ],
-    "meaning": [
-      "Briar",
-      "Thorn"
-    ],
-    "jlpt": null,
-    "strokes": 9,
-    "grade": 8,
-    "ucsHex": "08328",
-    "freq": 1203,
-    "radicals": [
-      "Flowers",
-      "Next"
-    ]
-  },
-  {
-    "kanji": "潟",
-    "on": [
-      "せき"
-    ],
-    "kun": [
-      "かた",
-      "-がた"
-    ],
-    "meaning": [
-      "Lagoon"
-    ],
-    "jlpt": "N1",
-    "strokes": 15,
-    "grade": 8,
-    "ucsHex": "06f5f",
-    "freq": 1204,
-    "radicals": [
-      "Tsunami",
-      "Sun",
-      "Wing"
     ]
   },
   {
@@ -35555,28 +35693,6 @@
     ]
   },
   {
-    "kanji": "梨",
-    "on": [
-      "り"
-    ],
-    "kun": [
-      "なし"
-    ],
-    "meaning": [
-      "Pear Tree"
-    ],
-    "jlpt": "N1",
-    "strokes": 11,
-    "grade": 8,
-    "ucsHex": "068a8",
-    "freq": 1331,
-    "radicals": [
-      "Grain",
-      "Knife",
-      "Tree"
-    ]
-  },
-  {
     "kanji": "克",
     "on": [
       "こく"
@@ -37153,51 +37269,6 @@
     "radicals": [
       "Mouth",
       "Vines"
-    ]
-  },
-  {
-    "kanji": "栃",
-    "on": [],
-    "kun": [
-      "とち"
-    ],
-    "meaning": [
-      "Horse Chestnut",
-      "(kokuji)"
-    ],
-    "jlpt": null,
-    "strokes": 9,
-    "grade": 8,
-    "ucsHex": "06803",
-    "freq": 1427,
-    "radicals": [
-      "Tree",
-      "Cliff",
-      "Ten Thousand"
-    ]
-  },
-  {
-    "kanji": "岐",
-    "on": [
-      "き",
-      "ぎ"
-    ],
-    "kun": [],
-    "meaning": [
-      "Branch Off",
-      "Fork In Road",
-      "Scene",
-      "Arena",
-      "Theater"
-    ],
-    "jlpt": "N1",
-    "strokes": 7,
-    "grade": 8,
-    "ucsHex": "05c90",
-    "freq": 1428,
-    "radicals": [
-      "Mountain",
-      "Branch"
     ]
   },
   {
@@ -38922,29 +38993,6 @@
     ]
   },
   {
-    "kanji": "阜",
-    "on": [
-      "ふ",
-      "ふう"
-    ],
-    "kun": [],
-    "meaning": [
-      "Hill",
-      "Mound",
-      "Left Village Radical (no. 170)"
-    ],
-    "jlpt": null,
-    "strokes": 8,
-    "grade": 8,
-    "ucsHex": "0961c",
-    "freq": 1532,
-    "radicals": [
-      "Drop",
-      "Bear",
-      "Cross"
-    ]
-  },
-  {
     "kanji": "彫",
     "on": [
       "ちょう"
@@ -39527,32 +39575,6 @@
     "radicals": [
       "Leather",
       "Change"
-    ]
-  },
-  {
-    "kanji": "滋",
-    "on": [
-      "じ",
-      "し"
-    ],
-    "kun": [],
-    "meaning": [
-      "Nourishing",
-      "More & More",
-      "Be Luxuriant",
-      "Planting",
-      "Turbidity"
-    ],
-    "jlpt": "N1",
-    "strokes": 12,
-    "grade": 8,
-    "ucsHex": "06ecb",
-    "freq": 1563,
-    "radicals": [
-      "Tsunami",
-      "Horns",
-      "Ground",
-      "Poop"
     ]
   },
   {
@@ -42663,28 +42685,6 @@
       "Tongue",
       "Self",
       "Heart"
-    ]
-  },
-  {
-    "kanji": "媛",
-    "on": [
-      "えん"
-    ],
-    "kun": [
-      "ひめ"
-    ],
-    "meaning": [
-      "Beautiful Woman",
-      "Princess"
-    ],
-    "jlpt": "N1",
-    "strokes": 12,
-    "grade": 8,
-    "ucsHex": "05a9b",
-    "freq": 1735,
-    "radicals": [
-      "Woman",
-      "Football"
     ]
   },
   {

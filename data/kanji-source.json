@@ -6541,7 +6541,7 @@
     },
     "士": {
         "strokes": 3,
-        "grade": 4,
+        "grade": 5,
         "freq": 526,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -6586,7 +6586,7 @@
     },
     "殺": {
         "strokes": 10,
-        "grade": 4,
+        "grade": 5,
         "freq": 581,
         "jlpt_old": 2,
         "jlpt_new": 3,
@@ -6646,7 +6646,7 @@
     },
     "賞": {
         "strokes": 15,
-        "grade": 4,
+        "grade": 5,
         "freq": 426,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -6901,7 +6901,7 @@
     },
     "囲": {
         "strokes": 7,
-        "grade": 4,
+        "grade": 5,
         "freq": 771,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -7606,7 +7606,7 @@
     },
     "毒": {
         "strokes": 8,
-        "grade": 4,
+        "grade": 5,
         "freq": 1419,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -7666,7 +7666,7 @@
     },
     "紀": {
         "strokes": 9,
-        "grade": 4,
+        "grade": 5,
         "freq": 780,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -8026,7 +8026,7 @@
     },
     "喜": {
         "strokes": 12,
-        "grade": 4,
+        "grade": 5,
         "freq": 769,
         "jlpt_old": 2,
         "jlpt_new": 3,
@@ -8296,7 +8296,7 @@
     },
     "阪": {
         "strokes": 7,
-        "grade": 8,
+        "grade": 4,
         "freq": 503,
         "jlpt_old": null,
         "jlpt_new": null,
@@ -8401,7 +8401,7 @@
     },
     "堂": {
         "strokes": 11,
-        "grade": 4,
+        "grade": 5,
         "freq": 1010,
         "jlpt_old": 3,
         "jlpt_new": 4,
@@ -8851,7 +8851,7 @@
     },
     "告": {
         "strokes": 7,
-        "grade": 4,
+        "grade": 5,
         "freq": 188,
         "jlpt_old": 2,
         "jlpt_new": 3,
@@ -9421,7 +9421,7 @@
     },
     "歴": {
         "strokes": 14,
-        "grade": 4,
+        "grade": 5,
         "freq": 632,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -9436,7 +9436,7 @@
     },
     "舌": {
         "strokes": 6,
-        "grade": 5,
+        "grade": 6,
         "freq": 1830,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -9601,7 +9601,7 @@
     },
     "得": {
         "strokes": 11,
-        "grade": 4,
+        "grade": 5,
         "freq": 175,
         "jlpt_old": 2,
         "jlpt_new": 3,
@@ -10216,7 +10216,7 @@
     },
     "史": {
         "strokes": 5,
-        "grade": 4,
+        "grade": 5,
         "freq": 511,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -10231,7 +10231,7 @@
     },
     "敵": {
         "strokes": 15,
-        "grade": 5,
+        "grade": 6,
         "freq": 1205,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -10441,7 +10441,7 @@
     },
     "岡": {
         "strokes": 8,
-        "grade": 8,
+        "grade": 4,
         "freq": 463,
         "jlpt_old": null,
         "jlpt_new": null,
@@ -10861,7 +10861,7 @@
     },
     "費": {
         "strokes": 12,
-        "grade": 4,
+        "grade": 5,
         "freq": 321,
         "jlpt_old": 2,
         "jlpt_new": 3,
@@ -11161,7 +11161,7 @@
     },
     "賀": {
         "strokes": 12,
-        "grade": 5,
+        "grade": 4,
         "freq": 1056,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -11191,7 +11191,7 @@
     },
     "停": {
         "strokes": 11,
-        "grade": 4,
+        "grade": 5,
         "freq": 733,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -11311,7 +11311,7 @@
     },
     "崎": {
         "strokes": 11,
-        "grade": 8,
+        "grade": 4,
         "freq": 533,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -11596,7 +11596,7 @@
     },
     "城": {
         "strokes": 9,
-        "grade": 6,
+        "grade": 4,
         "freq": 795,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -11866,7 +11866,7 @@
     },
     "型": {
         "strokes": 9,
-        "grade": 4,
+        "grade": 5,
         "freq": 482,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -11941,7 +11941,7 @@
     },
     "象": {
         "strokes": 12,
-        "grade": 4,
+        "grade": 5,
         "freq": 394,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -12736,7 +12736,7 @@
     },
     "貯": {
         "strokes": 12,
-        "grade": 4,
+        "grade": 5,
         "freq": 1100,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -13126,7 +13126,7 @@
     },
     "胃": {
         "strokes": 9,
-        "grade": 4,
+        "grade": 6,
         "freq": 1647,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -13171,7 +13171,7 @@
     },
     "退": {
         "strokes": 9,
-        "grade": 5,
+        "grade": 6,
         "freq": 424,
         "jlpt_old": 2,
         "jlpt_new": 3,
@@ -13801,7 +13801,7 @@
     },
     "券": {
         "strokes": 8,
-        "grade": 5,
+        "grade": 6,
         "freq": 583,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -14341,7 +14341,7 @@
     },
     "航": {
         "strokes": 10,
-        "grade": 4,
+        "grade": 5,
         "freq": 665,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -14761,7 +14761,7 @@
     },
     "預": {
         "strokes": 13,
-        "grade": 5,
+        "grade": 6,
         "freq": 981,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -15361,7 +15361,7 @@
     },
     "救": {
         "strokes": 11,
-        "grade": 4,
+        "grade": 5,
         "freq": 799,
         "jlpt_old": 2,
         "jlpt_new": 1,
@@ -15391,7 +15391,7 @@
     },
     "粉": {
         "strokes": 10,
-        "grade": 4,
+        "grade": 5,
         "freq": 1484,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -15406,7 +15406,7 @@
     },
     "脈": {
         "strokes": 10,
-        "grade": 4,
+        "grade": 5,
         "freq": 1477,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -15511,7 +15511,7 @@
     },
     "富": {
         "strokes": 12,
-        "grade": 5,
+        "grade": 4,
         "freq": 644,
         "jlpt_old": 2,
         "jlpt_new": 3,
@@ -15526,7 +15526,7 @@
     },
     "徳": {
         "strokes": 14,
-        "grade": 5,
+        "grade": 4,
         "freq": 1091,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -15631,7 +15631,7 @@
     },
     "恩": {
         "strokes": 10,
-        "grade": 5,
+        "grade": 6,
         "freq": 1418,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -15841,7 +15841,7 @@
     },
     "銭": {
         "strokes": 14,
-        "grade": 5,
+        "grade": 6,
         "freq": 1008,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -16966,7 +16966,7 @@
     },
     "承": {
         "strokes": 8,
-        "grade": 5,
+        "grade": 6,
         "freq": 775,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -17401,7 +17401,7 @@
     },
     "熊": {
         "strokes": 14,
-        "grade": 8,
+        "grade": 4,
         "freq": 1105,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -17686,7 +17686,7 @@
     },
     "奈": {
         "strokes": 8,
-        "grade": 8,
+        "grade": 4,
         "freq": 841,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -17791,7 +17791,7 @@
     },
     "沖": {
         "strokes": 7,
-        "grade": 8,
+        "grade": 4,
         "freq": 929,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -17806,7 +17806,7 @@
     },
     "縄": {
         "strokes": 15,
-        "grade": 8,
+        "grade": 4,
         "freq": 1075,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -17986,7 +17986,7 @@
     },
     "鹿": {
         "strokes": 11,
-        "grade": 8,
+        "grade": 4,
         "freq": 957,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -18361,7 +18361,7 @@
     },
     "香": {
         "strokes": 9,
-        "grade": 8,
+        "grade": 4,
         "freq": 859,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -19036,7 +19036,7 @@
     },
     "阜": {
         "strokes": 8,
-        "grade": 8,
+        "grade": 4,
         "freq": 1532,
         "jlpt_old": null,
         "jlpt_new": null,
@@ -19051,7 +19051,7 @@
     },
     "岐": {
         "strokes": 7,
-        "grade": 8,
+        "grade": 4,
         "freq": 1428,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -19171,7 +19171,7 @@
     },
     "群": {
         "strokes": 13,
-        "grade": 5,
+        "grade": 4,
         "freq": 1012,
         "jlpt_old": 2,
         "jlpt_new": 2,
@@ -19276,7 +19276,7 @@
     },
     "埼": {
         "strokes": 11,
-        "grade": 8,
+        "grade": 4,
         "freq": 971,
         "jlpt_old": null,
         "jlpt_new": null,
@@ -20776,7 +20776,7 @@
     },
     "潟": {
         "strokes": 15,
-        "grade": 8,
+        "grade": 4,
         "freq": 1204,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -21421,7 +21421,7 @@
     },
     "滋": {
         "strokes": 12,
-        "grade": 8,
+        "grade": 4,
         "freq": 1563,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -21721,7 +21721,7 @@
     },
     "梨": {
         "strokes": 11,
-        "grade": 8,
+        "grade": 4,
         "freq": 1331,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -22156,7 +22156,7 @@
     },
     "井": {
         "strokes": 4,
-        "grade": 8,
+        "grade": 4,
         "freq": 339,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -22996,7 +22996,7 @@
     },
     "俵": {
         "strokes": 10,
-        "grade": 5,
+        "grade": 6,
         "freq": 1481,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -23161,7 +23161,7 @@
     },
     "佐": {
         "strokes": 7,
-        "grade": 8,
+        "grade": 4,
         "freq": 474,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -25531,7 +25531,7 @@
     },
     "媛": {
         "strokes": 12,
-        "grade": 8,
+        "grade": 4,
         "freq": 1735,
         "jlpt_old": 1,
         "jlpt_new": 1,
@@ -25771,7 +25771,7 @@
     },
     "茨": {
         "strokes": 9,
-        "grade": 8,
+        "grade": 4,
         "freq": 1203,
         "jlpt_old": null,
         "jlpt_new": null,
@@ -27361,7 +27361,7 @@
     },
     "栃": {
         "strokes": 9,
-        "grade": 8,
+        "grade": 4,
         "freq": 1427,
         "jlpt_old": null,
         "jlpt_new": null,
@@ -28381,7 +28381,7 @@
     },
     "腸": {
         "strokes": 13,
-        "grade": 4,
+        "grade": 6,
         "freq": 1807,
         "jlpt_old": 1,
         "jlpt_new": 1,

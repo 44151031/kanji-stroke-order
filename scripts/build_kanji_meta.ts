@@ -70,7 +70,7 @@ async function main() {
   const metaList: KanjiMeta[] = joyoList.map((entry) => {
     const meta = KANJI_META_DATA[entry.kanji];
     if (meta) {
-      return { kanji: entry.kanji, ...meta };
+      return { kanji: entry.kanji, ...meta, grade: entry.grade };
     }
     // デフォルト値を返す
     return {
