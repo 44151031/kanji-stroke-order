@@ -15,6 +15,7 @@ export interface Selection {
 
 export type SelectionAction =
   | { type: "add"; text: string; joyo: ReadonlySet<string> }
+  | { type: "replace"; kanji: readonly string[] }
   | { type: "toggle"; kanji: string; joyo: ReadonlySet<string> }
   | { type: "remove"; kanji: readonly string[] }
   | { type: "move"; kanji: string; to: number }
@@ -43,6 +44,12 @@ export function selectionReducer(state: Selection, action: SelectionAction): Sel
       const result = parseInput(action.text, action.joyo, selected);
       if (result.added.length === 0) return { ...state, result };
       return { selected: result.selected, guides: keepGuides(state.guides, selected), result, undo: null };
+    }
+    case "replace": {
+      // 学年の引き継ぎ用。前の選択と混ざらないように入れ替え、前の一覧は元に戻せるようにする
+      const next = [...new Set(action.kanji)].slice(0, MAX_KANJI);
+      if (next.join() === selected.join()) return state;
+      return { ...EMPTY_SELECTION, selected: next, undo: selected.length > 0 ? selected : null };
     }
     case "toggle": {
       if (selected.includes(action.kanji)) {

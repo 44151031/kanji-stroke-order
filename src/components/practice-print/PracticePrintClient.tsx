@@ -7,7 +7,14 @@ import { buildDocument, type DocumentPage } from "@/lib/practice-print/document"
 import { parseFragment } from "@/lib/practice-print/fragment";
 import { getGuideAdvice, type Glyph } from "@/lib/practice-print/glyph";
 import { GlyphStore } from "@/lib/practice-print/glyphStore";
-import { ELEMENTARY_GRADES, getElementaryKanji, getSecondaryKanji, type Grade } from "@/lib/practice-print/gradeAllocation";
+import {
+  canSelectWholeGrade,
+  ELEMENTARY_GRADES,
+  getElementaryKanji,
+  getGradeKanji,
+  getSecondaryKanji,
+  type Grade,
+} from "@/lib/practice-print/gradeAllocation";
 import { getSheetMetrics, suggestPaperSaving } from "@/lib/practice-print/layout";
 import { getPrintReadiness } from "@/lib/practice-print/printReadiness";
 import { EMPTY_SELECTION, selectionReducer, type GuideKind } from "@/lib/practice-print/selection";
@@ -89,12 +96,17 @@ export default function PracticePrintClient({ joyo, sample }: PracticePrintClien
     };
   }, []);
 
-  // ほかのページからの引き継ぎ（#k=… は漢字を選択済みに、#grade=… は学年の一覧を開くだけ）
+  // ほかのページからの引き継ぎ（#k=… は漢字を、#grade=… は小学校なら学年の全字を選択済みに。中学校は一覧を開くだけ）
   useEffect(() => {
     const apply = () => {
       const handoff = parseFragment(window.location.hash, joyoSet);
       if (handoff?.type === "kanji") dispatch({ type: "add", text: handoff.kanji.join(""), joyo: joyoSet });
-      if (handoff?.type === "grade") setOpenGrade(handoff.grade);
+      if (handoff?.type === "grade") {
+        setOpenGrade(handoff.grade);
+        if (canSelectWholeGrade(handoff.grade)) {
+          dispatch({ type: "replace", kanji: getGradeKanji(handoff.grade, joyoList) });
+        }
+      }
     };
     const timer = setTimeout(apply, 0);
     window.addEventListener("hashchange", apply);
@@ -102,7 +114,7 @@ export default function PracticePrintClient({ joyo, sample }: PracticePrintClien
       clearTimeout(timer);
       window.removeEventListener("hashchange", apply);
     };
-  }, [joyoSet]);
+  }, [joyoList, joyoSet]);
 
   const selectedSet = useMemo(() => new Set(selected), [selected]);
   // 読み込み中は短い間隔で描き直す。結果が同じなら同じ配列を渡し、一覧や全ページの描き直しを避ける

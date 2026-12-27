@@ -8,6 +8,8 @@ import { getKanjiLink } from "@/lib/linkUtils";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import RelatedLinks from "@/components/common/RelatedLinks";
 import { generateGradeMetadata } from "@/lib/metadata";
+import { getPracticePrintGradeHref } from "@/lib/practice-print/fragment";
+import { canSelectWholeGrade, type Grade } from "@/lib/practice-print/gradeAllocation";
 
 // ISR設定：7日間キャッシュ（学年別リストは静的）
 export const revalidate = 604800; // 7日
@@ -118,6 +120,23 @@ export default async function GradePage({ params }: Props) {
         })}
       </div>
       </header>
+
+      {/* この学年の漢字練習プリントを作る */}
+      <Link
+        href={getPracticePrintGradeHref(grade as Grade)}
+        prefetch={false}
+        className="flex flex-col items-center max-w-full px-6 py-3 text-center bg-green-50 border border-green-200 rounded-xl hover:bg-green-100 hover:border-green-400 transition-colors"
+      >
+        <span className="font-medium text-green-700">
+          <span aria-hidden="true">🖨️ </span>
+          {info.label}の漢字練習プリントを作る
+        </span>
+        <span className="text-xs text-green-700 mt-1">
+          {canSelectWholeGrade(grade as Grade)
+            ? `無料・${gradeKanji.length}字を選んだ状態で開きます`
+            : "無料・一覧から漢字を選んで作れます"}
+        </span>
+      </Link>
 
       {/* 漢字一覧（画数順） */}
       <Card className="w-full max-w-4xl rounded-2xl shadow-sm">
