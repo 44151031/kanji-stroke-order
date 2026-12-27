@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getKanjiLink } from "@/lib/linkUtils";
 import Breadcrumb from "@/components/common/Breadcrumb";
 import RelatedLinks from "@/components/common/RelatedLinks";
+import GradePrintLink from "@/components/practice-print/GradePrintLink";
 import { generateGradeMetadata } from "@/lib/metadata";
 import { getPracticePrintGradeHref } from "@/lib/practice-print/fragment";
 import { canSelectWholeGrade, type Grade } from "@/lib/practice-print/gradeAllocation";
@@ -122,9 +123,9 @@ export default async function GradePage({ params }: Props) {
       </header>
 
       {/* この学年の漢字練習プリントを作る */}
-      <Link
+      <GradePrintLink
+        grade={grade as Grade}
         href={getPracticePrintGradeHref(grade as Grade)}
-        prefetch={false}
         className="flex flex-col items-center max-w-full px-6 py-3 text-center bg-green-50 border border-green-200 rounded-xl hover:bg-green-100 hover:border-green-400 transition-colors"
       >
         <span className="font-medium text-green-700">
@@ -136,7 +137,7 @@ export default async function GradePage({ params }: Props) {
             ? `無料・${gradeKanji.length}字を選んだ状態で開きます`
             : "無料・一覧から漢字を選んで作れます"}
         </span>
-      </Link>
+      </GradePrintLink>
 
       {/* 漢字一覧（画数順） */}
       <Card className="w-full max-w-4xl rounded-2xl shadow-sm">
