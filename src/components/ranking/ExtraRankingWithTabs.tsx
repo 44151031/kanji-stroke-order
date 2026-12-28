@@ -48,6 +48,7 @@ async function filterExtraKanji(
   return rankingData;
 }
 
+// リンクが多い一覧なので、漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default function ExtraRankingWithTabs() {
   const [activeTab, setActiveTab] = useState<PeriodSlug>("week");
   const [data, setData] = useState<RankingItem[]>([]);
@@ -117,6 +118,7 @@ export default function ExtraRankingWithTabs() {
           <Link
             key={`${item.kanji}-${activeTab}`}
             href={getKanjiLink(item.kanji)}
+            prefetch={false}
             className="flex items-center gap-4 p-3 rounded-lg border border-border hover:bg-secondary transition-colors"
           >
             <div

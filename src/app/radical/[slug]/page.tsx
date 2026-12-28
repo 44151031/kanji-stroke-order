@@ -104,6 +104,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generateRadicalMetadata(displayName, englishName, canonicalSlug);
 }
 
+// リンクが多い一覧なので、漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default async function RadicalDetailPage({ params }: Props) {
   const { slug } = await params;
   const r = findRadicalBySlug(slug, radicalList);
@@ -173,6 +174,7 @@ export default async function RadicalDetailPage({ params }: Props) {
               <KanjiLink
                 key={kanji}
                 kanji={kanji}
+                prefetch={false}
                 className="bg-white w-12 h-12 flex items-center justify-center text-2xl border border-border rounded-lg hover:bg-secondary transition-colors"
               />
             ))}

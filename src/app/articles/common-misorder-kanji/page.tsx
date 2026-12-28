@@ -49,7 +49,7 @@ export default function CommonMisorderKanjiPage() {
         <section key={kanji} className="border-b border-border py-4">
           <h2 className="text-lg font-bold mb-2">{index + 1}. {kanji}：{point}</h2>
           <p>{explanation}</p>
-          <Link href={"/kanji/" + toUnicodeSlug(kanji)} className="inline-block mt-3 text-blue-600 underline">{kanji}の書き順をアニメーションで確認する →</Link>
+          <Link href={"/kanji/" + toUnicodeSlug(kanji)} prefetch={false} className="inline-block mt-3 text-blue-600 underline">{kanji}の書き順をアニメーションで確認する →</Link>
         </section>
       ))}
     </ArticleLayout>

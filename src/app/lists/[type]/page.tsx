@@ -73,6 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generateListMetadata(type, config.title, config.description);
 }
 
+// リンクが多い一覧なので、漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default async function ListPage({ params }: Props) {
   const { type } = await params;
   const config = LIST_CONFIG[type];
@@ -128,6 +129,7 @@ export default async function ListPage({ params }: Props) {
               <Link
                 key={k.kanji}
                 href={getKanjiLink(k.kanji)}
+                prefetch={false}
                 className="flex flex-col items-center p-3 border border-border rounded-xl hover:bg-secondary hover:shadow-md transition-all group"
               >
                 <span className="text-3xl font-bold group-hover:scale-110 transition-transform">
@@ -165,6 +167,7 @@ export default async function ListPage({ params }: Props) {
                   >
                     <Link
                       href={getKanjiLink(k.kanji)}
+                      prefetch={false}
                       className="text-2xl font-bold hover:text-primary"
                     >
                       {k.kanji}
@@ -174,6 +177,7 @@ export default async function ListPage({ params }: Props) {
                       <Link
                         key={c}
                         href={getKanjiLink(c)}
+                        prefetch={false}
                         className="text-2xl font-bold hover:text-primary"
                       >
                         {c}

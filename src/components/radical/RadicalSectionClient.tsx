@@ -14,6 +14,7 @@ type Props = {
 
 const INITIAL_VISIBLE = 5;
 
+// リンクが多い一覧なので、部首リンクは prefetch={false} にして、押したときだけ読み込む
 export default function RadicalSectionClient({ items, counts }: Props) {
   const [isExpanded, setIsExpanded] = useState(false);
   
@@ -36,6 +37,7 @@ export default function RadicalSectionClient({ items, counts }: Props) {
               <Link
                 key={`${r.en}-${r.type}`}
                 href={`/radical/${uniqueSlug}`}
+                prefetch={false}
                 className="flex items-center gap-3 p-3 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-sm"
               >
                 <span className="text-2xl w-10 h-10 flex-shrink-0 flex items-center justify-center bg-white border border-gray-300 rounded-lg shadow-sm">
@@ -64,6 +66,7 @@ export default function RadicalSectionClient({ items, counts }: Props) {
               <Link
                 key={`${r.en}-${r.type}`}
                 href={`/radical/${uniqueSlug}`}
+                prefetch={false}
                 className="flex items-center gap-3 px-3 py-2.5 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-sm"
               >
                 <span className="text-xl w-8 h-8 flex-shrink-0 flex items-center justify-center bg-white border border-gray-300 rounded-lg shadow-sm">

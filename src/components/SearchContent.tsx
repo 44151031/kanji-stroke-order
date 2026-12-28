@@ -16,6 +16,7 @@ interface KanjiEntry {
   strokes?: number;
 }
 
+// リンクが多い一覧なので、漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default function SearchContent() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("q") || "";
@@ -106,6 +107,7 @@ export default function SearchContent() {
                 <Link
                   key={k.kanji}
                   href={getKanjiLink(k.kanji)}
+                  prefetch={false}
                   className="flex items-center gap-3 p-3 border border-border rounded-lg hover:bg-secondary transition-colors"
                 >
                   <span className="text-3xl">{k.kanji}</span>

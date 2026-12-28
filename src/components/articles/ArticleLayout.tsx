@@ -127,6 +127,8 @@ export default function ArticleLayout({ slug, children, sources }: ArticleLayout
                   <Link
                     key={k}
                     href={`/kanji/${toUnicodeSlug(k)}`}
+                    // 漢字が多い記事だけ、先読みせずに押したときだけ読み込む
+                    prefetch={article.kanji.length > 10 ? false : undefined}
                     className="inline-flex items-center justify-center w-12 h-12 text-2xl bg-white border border-gray-200 rounded-lg hover:border-blue-400 hover:shadow-sm transition"
                   >
                     {k}

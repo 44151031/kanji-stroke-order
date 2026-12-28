@@ -17,6 +17,7 @@ export const metadata: Metadata = generatePageMetadata({
   path: "/kanji/extra/other",
 });
 
+// リンクが多い一覧なので、漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default async function OtherExtraKanjiPage() {
   // 書き順SVGが存在する表外漢字のみを取得
   const allExtraKanji = getExtraKanji();
@@ -65,6 +66,7 @@ export default async function OtherExtraKanjiPage() {
                 <Link
                   key={k.kanji}
                   href={getKanjiLink(k.kanji)}
+                  prefetch={false}
                   className="flex flex-col items-center p-3 border border-border rounded-xl hover:bg-secondary hover:shadow-md transition-all group"
                 >
                   <span className="text-3xl font-bold group-hover:scale-110 transition-transform">
