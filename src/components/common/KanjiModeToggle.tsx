@@ -2,7 +2,6 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { toUnicodeSlug } from "@/lib/slugHelpers";
-import { motion, AnimatePresence } from "framer-motion";
 
 /**
  * 🟧 Kanjiモード切り替えバー（横並び・省スペース版）
@@ -72,25 +71,21 @@ export default function KanjiModeToggle({ kanji }: { kanji: string }) {
         </div>
 
         {/* === モードバッジ（PC: 横並び、スマホ: 下に表示） === */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={mode}
-            initial={{ opacity: 0, y: 2 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -2 }}
-            transition={{ duration: 0.25 }}
-            className={`text-xs rounded-full px-3 py-0.5
-              ${
-                mode === "dictionary"
-                  ? "bg-blue-50 text-blue-700 border border-blue-100"
-                  : "bg-amber-50 text-amber-700 border border-amber-100"
-              }`}
-          >
-            {mode === "dictionary"
-              ? "📘 辞書モードで表示中"
-              : "✍ 書き順テストモードで表示中"}
-          </motion.div>
-        </AnimatePresence>
+        {/* 表示時に2px上へ動きながらフェードイン。動きを減らす設定の端末では動かさない */}
+        <div
+          key={mode}
+          className={`text-xs rounded-full px-3 py-0.5
+            animate-in fade-in slide-in-from-bottom-[2px] duration-250 ease-[ease-out] motion-reduce:animate-none
+            ${
+              mode === "dictionary"
+                ? "bg-blue-50 text-blue-700 border border-blue-100"
+                : "bg-amber-50 text-amber-700 border border-amber-100"
+            }`}
+        >
+          {mode === "dictionary"
+            ? "📘 辞書モードで表示中"
+            : "✍ 書き順テストモードで表示中"}
+        </div>
       </div>
     </div>
   );
