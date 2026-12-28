@@ -14,6 +14,7 @@ export interface RelatedLink {
   href: string;
   emoji?: string;
   show?: boolean; // 条件付き表示用（デフォルト: true）
+  prefetch?: false; // 大きなページへのリンクで、先読みを止めるとき
 }
 
 interface RelatedLinksProps {
@@ -44,6 +45,7 @@ export default function RelatedLinks({
         <Link
           key={index}
           href={link.href}
+          prefetch={link.prefetch}
           className={cn(
             // 🎨 高コントラストなタグデザイン
             "inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold",

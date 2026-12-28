@@ -1,3 +1,4 @@
+import { sendEvent } from "@/lib/analytics";
 import type { Grade } from "./gradeAllocation";
 import type { Orientation } from "./types";
 
@@ -14,20 +15,11 @@ interface PracticePrintEvents {
   practice_print_grade_handoff: { grade: Grade };
 }
 
-/** 開発中やプレビューの操作を、本番のアクセス解析に混ぜない */
-const HOSTS = ["kanji-stroke-order.com", "www.kanji-stroke-order.com"];
-
-/** 計測できなくても、印刷などの操作は止めない */
 export function trackPracticePrint<Name extends keyof PracticePrintEvents>(
   name: Name,
   params: PracticePrintEvents[Name]
 ): void {
-  try {
-    if (!HOSTS.includes(window.location.hostname)) return;
-    (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", name, params);
-  } catch {
-    // 計測の失敗は無視する
-  }
+  sendEvent(name, params);
 }
 
 /** 学年別ページのリンクを押してから、練習プリントが開くまでの間だけ入っている */

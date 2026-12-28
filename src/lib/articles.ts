@@ -125,10 +125,11 @@ export const articles: ArticleEntry[] = [
   {
     slug: "totsu-ou-stroke-order",
     title: "「凸」と「凹」の書き順",
+    metaTitle: "凸・凹の画数はどちらも5画｜「凸」「凹」の書き順を1画ずつ解説",
     description:
       "常用漢字の中でも特に書き順を調べられることが多い「凸」「凹」。どちらも5画で書く手順を、1画ずつ図解の順番で解説します。",
     datePublished: "2026-08-30",
-    dateModified: "2026-08-30",
+    dateModified: "2026-12-29",
     category: "書き順",
     kanji: ["凸", "凹"],
     related: ["tobu-stroke-order", "vertical-horizontal-order"],

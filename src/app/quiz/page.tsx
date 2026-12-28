@@ -99,6 +99,7 @@ export default function QuizPage() {
       <RelatedLinks
         links={[
           { label: "間違えやすい漢字クイズ", emoji: "✍️", href: "/lists/misorder" },
+          { label: "書き順を間違えやすい漢字50選", emoji: "📖", href: "/articles/common-misorder-kanji", prefetch: false },
           { label: "入試頻出漢字", emoji: "🎓", href: "/exam-kanji" },
           { label: "学年別一覧", emoji: "📚", href: "/grade/1" },
         ]}

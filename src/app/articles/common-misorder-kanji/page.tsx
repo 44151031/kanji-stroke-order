@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import ArticleCtaLink from "@/components/articles/ArticleCtaLink";
 import ArticleLayout from "@/components/articles/ArticleLayout";
 import { generatePageMetadata } from "@/lib/metadata";
 import { getArticle } from "@/lib/articles";
@@ -78,9 +79,9 @@ export default function CommonMisorderKanjiPage() {
               const kanji = allKanji.filter((k) => gradeLabel(k) === label);
               return (
                 <TocRow key={label} label={`${label}（${kanji.length}字）`} kanji={kanji}>
-                  <Link href={getPracticePrintHref(...kanji)} prefetch={false} className={`${LINK} inline-block text-sm py-1.5`}>
+                  <ArticleCtaLink cta={{ target: "print_grade", place: "toc" }} href={getPracticePrintHref(...kanji)} prefetch={false} className={`${LINK} inline-block text-sm py-1.5`}>
                     {label}の{kanji.length}字をプリントにする
-                  </Link>
+                  </ArticleCtaLink>
                 </TocRow>
               );
             })}
@@ -102,9 +103,9 @@ export default function CommonMisorderKanjiPage() {
 
       <p>
         書いて覚えたいときは、
-        <Link href={getPracticePrintHref(...allKanji)} prefetch={false} className={LINK}>
+        <ArticleCtaLink cta={{ target: "print_all", place: "top" }} href={getPracticePrintHref(...allKanji)} prefetch={false} className={LINK}>
           50字まとめて練習プリントを作る
-        </Link>
+        </ArticleCtaLink>
         （無料・登録不要）。選んだ字は、開いた先で減らせます。
       </p>
 
@@ -122,11 +123,11 @@ export default function CommonMisorderKanjiPage() {
         <h2 className="text-lg font-bold mb-2">50字を復習する</h2>
         <ul className="list-disc list-inside space-y-2 ml-2">
           <li>
-            <Link href={getPracticePrintHref(...allKanji)} prefetch={false} className={LINK}>50字まとめて練習プリントを作る</Link>
+            <ArticleCtaLink cta={{ target: "print_all", place: "bottom" }} href={getPracticePrintHref(...allKanji)} prefetch={false} className={LINK}>50字まとめて練習プリントを作る</ArticleCtaLink>
             （A4印刷・PDF保存に対応）
           </li>
           <li>
-            <Link href="/lists/misorder" prefetch={false} className={LINK}>書き順を間違えやすい漢字クイズで確かめる</Link>
+            <ArticleCtaLink cta={{ target: "quiz_misorder", place: "bottom" }} href="/lists/misorder" prefetch={false} className={LINK}>書き順を間違えやすい漢字クイズで確かめる</ArticleCtaLink>
             （収録している字は、この記事と一部異なります）
           </li>
         </ul>

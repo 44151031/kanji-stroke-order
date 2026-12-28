@@ -28,6 +28,7 @@ describe("既存 SEO からの分離", () => {
       "app/sitemap.ts",
       "components/layout/Footer.tsx",
       "components/layout/Header.tsx",
+      "components/lists/MisorderKanjiClient.tsx",
     ]);
   });
 
