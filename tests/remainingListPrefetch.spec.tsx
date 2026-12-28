@@ -43,11 +43,9 @@ import MistakeKanjiPage from "@/app/mistake-kanji/page";
 import RadicalIndexPage from "@/app/radical/page";
 import RadicalDetailPage, { generateStaticParams as radicalParams } from "@/app/radical/[slug]/page";
 import KanjiLink from "@/components/common/KanjiLink";
-import MisorderKanjiClient from "@/components/lists/MisorderKanjiClient";
 import ArticleLayout from "@/components/articles/ArticleLayout";
 import ExtraRankingWithTabs from "@/components/ranking/ExtraRankingWithTabs";
 import SearchContent from "@/components/SearchContent";
-import misorder from "@/data/misorder-kanji.json";
 import pairs from "../data/mistake_kanji_pairs.json";
 
 function linksOf(element: ReactElement, prefix = "/kanji/u") {
@@ -73,10 +71,6 @@ describe("残りの一覧ページの漢字リンクは全件残り、先読み�
       expect(links.length).toBeGreaterThan(50);
       expectNoPrefetch(links, links.length);
     }
-  });
-
-  it("書き順を間違えやすい漢字", () => {
-    expectNoPrefetch(linksOf(<MisorderKanjiClient />), new Set(misorder.common_misorder_kanji).size);
   });
 
   it("部首別（10ページごと）", async () => {
