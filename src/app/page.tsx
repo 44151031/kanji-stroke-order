@@ -124,9 +124,9 @@ export default function Home() {
             href="/articles/common-misorder-kanji"
             className="block border border-border/40 rounded-lg p-4 hover:bg-muted/50 transition"
           >
-            <h3 className="font-semibold text-lg">書き順を間違えやすい漢字20選</h3>
+            <h3 className="font-semibold text-lg">書き順を間違えやすい漢字50選</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              20字の筆順の注意点を紹介。各漢字のアニメーションで確かめられます。
+              50字の筆順の注意点を紹介。各漢字のアニメーションで確かめられます。
             </p>
           </Link>
         </div>

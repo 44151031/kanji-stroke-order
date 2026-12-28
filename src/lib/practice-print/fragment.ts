@@ -4,8 +4,8 @@ import { SECONDARY_GRADE, type Grade } from "./gradeAllocation";
 export type Handoff = { type: "kanji"; kanji: string[] } | { type: "grade"; grade: Grade };
 
 /** 漢字を選んだ状態で練習プリントを開くリンク先 */
-export function getPracticePrintHref(kanji: string): string {
-  return `/practice-print#k=${kanji.codePointAt(0)!.toString(16)}`;
+export function getPracticePrintHref(...kanji: string[]): string {
+  return `/practice-print#k=${kanji.map((char) => char.codePointAt(0)!.toString(16)).join("-")}`;
 }
 
 /** 学年を引き継いで練習プリントを開くリンク先。小学校は全字を選択済みに、中学校は一覧を開くだけ */
