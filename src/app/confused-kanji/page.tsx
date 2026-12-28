@@ -28,6 +28,7 @@ export const metadata: Metadata = generatePageMetadata({
   path: "/confused-kanji",
 });
 
+// 1件の先読みが約0.5MB（圧縮後約0.12MB）になるため、一覧の漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default function ConfusedKanjiPage() {
   const pairs = loadConfusedPairs();
 
@@ -82,6 +83,7 @@ export default function ConfusedKanjiPage() {
                     <td className="border border-border p-3 text-center">
                       <Link 
                         href={getKanjiLink(pair.kanjiA)}
+                        prefetch={false}
                         className="text-3xl hover:text-primary transition-colors"
                       >
                         {pair.kanjiA}
@@ -90,6 +92,7 @@ export default function ConfusedKanjiPage() {
                     <td className="border border-border p-3 text-center">
                       <Link 
                         href={getKanjiLink(pair.kanjiB)}
+                        prefetch={false}
                         className="text-3xl hover:text-primary transition-colors"
                       >
                         {pair.kanjiB}
@@ -120,6 +123,7 @@ export default function ConfusedKanjiPage() {
                 <div className="flex items-center justify-center gap-4 mb-3">
                   <Link 
                     href={getKanjiLink(pair.kanjiA)}
+                    prefetch={false}
                     className="text-4xl font-bold hover:text-primary transition-colors"
                   >
                     {pair.kanjiA}
@@ -127,6 +131,7 @@ export default function ConfusedKanjiPage() {
                   <span className="text-2xl text-muted-foreground">↔</span>
                   <Link 
                     href={getKanjiLink(pair.kanjiB)}
+                    prefetch={false}
                     className="text-4xl font-bold hover:text-primary transition-colors"
                   >
                     {pair.kanjiB}
@@ -170,6 +175,7 @@ export default function ConfusedKanjiPage() {
                     <div key={i} className="flex items-center gap-1 text-lg">
                       <Link 
                         href={getKanjiLink(pair.kanjiA)}
+                        prefetch={false}
                         className="hover:text-primary"
                       >
                         {pair.kanjiA}
@@ -177,6 +183,7 @@ export default function ConfusedKanjiPage() {
                       <span className="text-muted-foreground text-sm">↔</span>
                       <Link 
                         href={getKanjiLink(pair.kanjiB)}
+                        prefetch={false}
                         className="hover:text-primary"
                       >
                         {pair.kanjiB}

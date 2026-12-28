@@ -32,6 +32,7 @@ interface Props {
   initialPeriod?: string;
 }
 
+// 1件の先読みが約0.5MB（圧縮後約0.12MB）になるため、一覧の漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default function RankingWithTabs({ initialPeriod = "week" }: Props) {
   const router = useRouter();
   const [activePeriod, setActivePeriod] = useState<PeriodSlug>(
@@ -121,6 +122,7 @@ export default function RankingWithTabs({ initialPeriod = "week" }: Props) {
           <Link
             key={`${item.kanji}-${activePeriod}`}
             href={getKanjiLink(item.kanji)}
+            prefetch={false}
             className="flex items-center gap-4 p-3 rounded-lg border border-border hover:bg-secondary transition-colors"
           >
             {/* 順位バッジ */}
