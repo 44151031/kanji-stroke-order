@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleCtaLink from "@/components/articles/ArticleCtaLink";
 import DisplayAd from "@/components/ads/DisplayAd";
 import { siteMeta } from "@/lib/metadata";
 import { getArticle, getRelatedArticles, ArticleEntry } from "@/lib/articles";
@@ -137,9 +138,9 @@ export default function ArticleLayout({ slug, children, sources }: ArticleLayout
               </div>
               <p className="text-xs text-muted-foreground mt-3">
                 クリックすると1画ずつのアニメーションで書き順を確認できます。
-                <Link href="/quiz" className="underline hover:text-foreground ml-1">
+                <ArticleCtaLink cta={{ target: "quiz_all", place: "kanji_links" }} href="/quiz" className="underline hover:text-foreground ml-1">
                   書き順クイズ
-                </Link>
+                </ArticleCtaLink>
                 で理解度もチェックできます。
               </p>
             </section>
