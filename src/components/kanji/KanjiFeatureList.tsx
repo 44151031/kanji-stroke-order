@@ -49,6 +49,7 @@ const colorClasses = {
   },
 };
 
+// 1件の先読みが約0.5MB（圧縮後約0.12MB）になるため、一覧の漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export function KanjiFeatureList({ 
   data, 
   title, 
@@ -92,6 +93,7 @@ export function KanjiFeatureList({
               <Link
                 key={`${item.kanji}-${index}`}
                 href={getKanjiLink(item.kanji)}
+                prefetch={false}
                 className={`flex flex-col items-center p-3 border rounded-xl transition-all group ${colors.item}`}
                 title={item.meaning}
               >
@@ -125,6 +127,7 @@ export function KanjiFeatureList({
                   >
                     <Link
                       href={getKanjiLink(item.kanji)}
+                      prefetch={false}
                       className="text-2xl font-bold hover:text-primary"
                     >
                       {item.kanji}

@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generateStrokesMetadata(strokes);
 }
 
+// 1件の先読みが約0.5MB（圧縮後約0.12MB）になるため、一覧の漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default async function StrokesPage({ params }: Props) {
   const { n } = await params;
   const strokes = parseInt(n, 10);
@@ -96,6 +97,7 @@ export default async function StrokesPage({ params }: Props) {
               <Link
                 key={k.kanji}
                 href={getKanjiLink(k.kanji)}
+                prefetch={false}
                 className="w-12 h-12 flex items-center justify-center text-2xl border border-border rounded-lg hover:bg-secondary transition-colors"
                 title={`${k.kanji} - ${k.on[0] || k.kun[0] || ""} (${k.grade <= 6 ? `小${k.grade}` : "中学"})`}
               >
@@ -118,6 +120,7 @@ export default async function StrokesPage({ params }: Props) {
                 <Link
                   key={k.kanji}
                   href={getKanjiLink(k.kanji)}
+                  prefetch={false}
                   className="w-12 h-12 flex items-center justify-center text-2xl border border-border rounded-lg hover:bg-secondary transition-colors"
                   title={`${k.kanji} - ${k.on[0] || k.kun[0] || ""}`}
                 >
@@ -142,6 +145,7 @@ export default async function StrokesPage({ params }: Props) {
                 <Link
                   key={s}
                   href={`/strokes/${s}`}
+                  prefetch={false}
                   className={`w-12 h-12 flex flex-col items-center justify-center rounded-lg border text-sm transition-colors ${
                     s === strokes
                       ? "bg-primary text-primary-foreground"
