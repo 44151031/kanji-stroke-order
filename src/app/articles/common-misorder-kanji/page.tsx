@@ -40,18 +40,13 @@ function TocRow({ label, kanji, children }: { label: string; kanji: string[]; ch
   return (
     <li>
       <p className="text-sm font-semibold mb-1">{label}</p>
-      <div className="flex flex-wrap items-center gap-1">
+      {/* 100件並ぶため、見た目は親でまとめて指定し、HTMLを小さく保つ */}
+      <div className="flex flex-wrap gap-1 *:inline-flex *:items-center *:justify-center *:w-10 *:h-10 *:text-xl *:bg-white *:border *:border-gray-200 *:rounded-lg *:hover:border-blue-400">
         {kanji.map((k) => (
-          <a
-            key={k}
-            href={`#${anchorId(k)}`}
-            className="inline-flex items-center justify-center w-10 h-10 text-xl bg-white border border-gray-200 rounded-lg hover:border-blue-400"
-          >
-            {k}
-          </a>
+          <a key={k} href={`#${anchorId(k)}`}>{k}</a>
         ))}
-        {children}
       </div>
+      {children}
     </li>
   );
 }
@@ -76,14 +71,14 @@ export default function CommonMisorderKanjiPage() {
       <p>まず紙に1回書き、各項目のリンクからアニメーションと比べてみましょう。順が違った部分だけをゆっくり確認して、もう一度書くと、どの画で迷ったかが分かります。</p>
 
       <nav aria-label="50字の目次" className="bg-gray-50 rounded-lg p-4 space-y-3">
-        <details open>
+        <details>
           <summary className="cursor-pointer py-1 font-semibold">学年別に探す</summary>
           <ul className="mt-2 space-y-3">
             {gradeGroups.map(({ label }) => {
               const kanji = allKanji.filter((k) => gradeLabel(k) === label);
               return (
                 <TocRow key={label} label={`${label}（${kanji.length}字）`} kanji={kanji}>
-                  <Link href={getPracticePrintHref(...kanji)} prefetch={false} className={`${LINK} text-sm px-1 py-2`}>
+                  <Link href={getPracticePrintHref(...kanji)} prefetch={false} className={`${LINK} inline-block text-sm py-1.5`}>
                     {label}の{kanji.length}字をプリントにする
                   </Link>
                 </TocRow>
