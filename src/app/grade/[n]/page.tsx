@@ -65,6 +65,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generateGradeMetadata(grade);
 }
 
+// 漢字リンクは最大1,110件あり、1件の先読みが約0.5MB（圧縮後約0.12MB）になるため、
+// このページの一覧リンクは prefetch={false} にして、押したときだけ読み込む
 export default async function GradePage({ params }: Props) {
   const { n } = await params;
   const grade = parseInt(n, 10);
@@ -109,6 +111,7 @@ export default async function GradePage({ params }: Props) {
             <Link
               key={g}
               href={`/grade/${g}`}
+              prefetch={false}
               className={`px-3 py-1.5 text-sm rounded-full border transition-colors ${
                 isActive
                   ? "bg-primary text-primary-foreground border-primary"
@@ -150,6 +153,7 @@ export default async function GradePage({ params }: Props) {
               <Link
                 key={k.kanji}
                 href={getKanjiLink(k.kanji)}
+                prefetch={false}
                 className="w-12 h-12 flex items-center justify-center text-2xl border border-border rounded-lg hover:bg-secondary transition-colors"
                 title={`${k.kanji} (${k.strokes}画) - ${k.on[0] || k.kun[0] || ""}`}
               >
@@ -171,6 +175,7 @@ export default async function GradePage({ params }: Props) {
               <Link
                 key={k.kanji}
                 href={getKanjiLink(k.kanji)}
+                prefetch={false}
                 className="w-12 h-12 flex items-center justify-center text-2xl border border-border rounded-lg hover:bg-secondary transition-colors"
                 title={`${k.kanji} - ${k.on[0] || k.kun[0] || ""}`}
               >
@@ -200,6 +205,7 @@ export default async function GradePage({ params }: Props) {
                 <Link
                   key={g}
                   href={`/grade/${g}`}
+                  prefetch={false}
                   className={`px-4 py-2 rounded-lg border transition-colors ${
                     gradeNum === grade
                       ? "bg-primary text-primary-foreground"
