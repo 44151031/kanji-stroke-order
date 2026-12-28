@@ -3,18 +3,11 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import KanjiLink from "@/components/common/KanjiLink";
-
-interface KanjiCandidate {
-  kanji: string;
-  on?: string[];
-  kun?: string[];
-}
+import type { NextKanjiCandidate } from "@/lib/kanji/nextKanjiCandidates";
 
 type Props = {
-  currentKanji: string;
-  strokes: number;
-  radicals: string[];
-  allKanji: KanjiCandidate[];
+  /** サーバー側で getNextKanjiCandidates を使って抽出した候補 */
+  candidates: NextKanjiCandidate[];
   mode?: "dictionary" | "practice";
 };
 
@@ -29,35 +22,17 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 export default function NextKanjiSection({ 
-  currentKanji, 
-  strokes, 
-  radicals, 
-  allKanji,
+  candidates,
   mode = "dictionary"
 }: Props) {
-  const [nextKanji, setNextKanji] = useState<KanjiCandidate[]>([]);
+  const [nextKanji, setNextKanji] = useState<NextKanjiCandidate[]>([]);
 
   useEffect(() => {
-    // 候補を抽出
-    const candidates = allKanji.filter((k) => {
-      if (k.kanji === currentKanji) return false;
-      
-      // 同じ部首を持つ漢字
-      const kanjiRadicals = (k as { radicals?: string[] }).radicals || [];
-      const hasCommonRadical = radicals.some((r) => kanjiRadicals.includes(r));
-      
-      // 画数が±1の漢字
-      const kanjiStrokes = (k as { strokes?: number }).strokes || 0;
-      const similarStrokes = Math.abs(kanjiStrokes - strokes) <= 1;
-      
-      return hasCommonRadical || similarStrokes;
-    });
-
     // ランダムに3〜6件選択
     const shuffled = shuffleArray(candidates);
     const count = Math.min(Math.max(3, Math.floor(Math.random() * 4) + 3), shuffled.length);
     setNextKanji(shuffled.slice(0, count));
-  }, [currentKanji, strokes, radicals, allKanji]);
+  }, [candidates]);
 
   if (nextKanji.length === 0) return null;
 
@@ -68,15 +43,15 @@ export default function NextKanjiSection({
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap gap-3 justify-center">
-          {nextKanji.map((k) => (
+          {nextKanji.map(([kanji, reading]) => (
             <KanjiLink
-              key={k.kanji}
-              kanji={k.kanji}
+              key={kanji}
+              kanji={kanji}
               mode={mode}
               className="w-14 h-14 flex items-center justify-center text-2xl border border-border rounded-xl hover:bg-secondary hover:border-primary/30 transition-all"
-              title={`${k.kanji} - ${k.on?.[0] || k.kun?.[0] || ""}`}
+              title={`${kanji} - ${reading}`}
             >
-              {k.kanji}
+              {kanji}
             </KanjiLink>
           ))}
         </div>
