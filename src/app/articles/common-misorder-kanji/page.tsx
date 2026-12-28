@@ -1,57 +1,162 @@
+import fs from "fs";
+import path from "path";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import ArticleLayout from "@/components/articles/ArticleLayout";
 import { generatePageMetadata } from "@/lib/metadata";
 import { getArticle } from "@/lib/articles";
+import { MISORDER_PATTERNS, misorderItems, type MisorderPattern } from "@/lib/commonMisorderKanji";
+import { getPracticePrintHref } from "@/lib/practice-print/fragment";
+import { ELEMENTARY_GRADES, getElementaryKanji } from "@/lib/practice-print/gradeAllocation";
 import { toUnicodeSlug } from "@/lib/slugHelpers";
 
 const slug = "common-misorder-kanji";
 const article = getArticle(slug)!;
 export const metadata = generatePageMetadata({
-  title: article.title,
+  title: article.metaTitle,
   description: article.description,
   path: "/articles/common-misorder-kanji",
   type: "article",
 });
 
-// 2026-09-08: 全20字のKanjiVG SVGの画種・順序と照合。
-const examples = [
-  ["九", "左払いが先", "1画目は左払い、2画目は横から折れて曲がり、はねる一筆です。「力」とは始め方が逆なので、2字を並べて確認しましょう。"],
-  ["左", "横画から始める", "横→左払いの順で上の部分を書きます。そのあと「工」を横→縦→横と書きます。「右」と最初の2画を比べてみましょう。"],
-  ["右", "左払いから始める", "左払い→横の順です。続く「口」は縦→横折れ→下の横と書きます。「左」と同じ順で書き始めないことが確認のポイントです。"],
-  ["成", "横より払いが先", "1画目は左払い、2画目は上の横です。中の折れる画を書き、4画目に大きくそってはねる画、短い払い、右上の点と続けます。"],
-  ["区", "囲みの左下は最後", "上の横→中の左払い→中の右への画→囲みの左下、の4画です。最後は縦に下りて右へ折れる一筆で、囲みを先に完成させません。"],
-  ["武", "横2本から始め、点で終える", "短い横→長い横と書き、「止」の部分を仕上げてから、7画目にそってはねる画、8画目に右上の点を書きます。横画を最後に回す順ではありません。"],
-  ["飛", "右上の曲がる画から", "右上の折れて曲がり、はねる画が1画目です。短い払いと点のあと、4画目に中央の縦を書きます。左側の払い2本を経て、7画目から再び曲がる画・払い・点と続けます。"],
-  ["非", "左半分を先に仕上げる", "左の縦から始め、左側の横3本を書きます。それから右の縦、右側の横3本です。縦2本を続けて書くのではなく、左と右のまとまりで確認しましょう。"],
-  ["然", "下の4点は最後", "左上の4画、右上の「犬」の4画を先に書きます。下の「灬」は9～12画目で、左から順に打ちます。上の部分と下の点を分けて練習すると順序を追いやすくなります。"],
-  ["録", "かねへんは左払いから", "1画目は縦ではなく左払いです。かねへん8画のあとに右側を書き、12画目に下部の中央の縦を書きます。その後は左側の2画、右側の2画の順です。"],
-  ["券", "下の刀は折れる画から", "上の点と払い、横2本、左右への払いを先に書きます。下の「刀」は7画目の横折れとはね、8画目の左払いの順です。上の部分を6画で終えているか確認しましょう。"],
-  ["並", "縦2本は途中で書く", "点→払い→横のあと、4・5画目に縦を左から2本書きます。下の点と払いを加え、8画目に一番下の横を書きます。底の横で全体を受け止める形です。"],
-  ["斜", "斗の縦は最後", "左の「余」を7画で書いてから右の「斗」へ進みます。「斗」は点→点→横→縦です。最後の縦が横を貫くことを、アニメーションで確認しましょう。"],
-  ["祭", "示は横2本を先に", "上の部分6画を終えてから、下の「示」を書きます。短い横→長い横→縦→左払い→右の点の順です。中央の縦は9画目になります。"],
-  ["料", "米を仕上げてから斗へ", "左の「米」は点→払い→横→縦→左払い→右への画です。そのあと右の「斗」を点→点→横→縦と書き、10画目の縦で終えます。"],
-  ["点", "上の縦から始める", "縦→短い横で上の部分を書き、3～5画目に「口」を書きます。下の4点は最後に左から順に打ちます。「然」と同じく、下の点を先に書かない流れです。"],
-  ["焼", "火へんの長い払いは3画目", "火へんは左の点、右上の短い払い、中央の長い払い、右への画の順です。右側は上から書き進め、最後の2画で下の「儿」を仕上げます。"],
-  ["働", "重の中央の縦は途中で通す", "にんべんのあと、「重」の上の払いと横、続いて「曰」の形を書きます。9画目に中央の縦を通し、横2本のあと、右の「力」を書いて終えます。"],
-  ["続", "糸へんの縦は4画目", "折れる画2つと点のあと、縦を書いてから左右の短い画を加えます。右側は「士」→「冖」→「儿」の順に、上からまとまりごとに書きます。"],
-  ["感", "上の部分を終えてから心", "1画目は左払い、2画目は上の横です。中の横と「口」を書いてから、そってはねる画・払い・点と続け、最後に下の「心」4画を書きます。"],
+const LINK = "text-blue-600 hover:text-blue-800 underline";
+const allKanji = misorderItems.map(({ kanji }) => kanji);
+const anchorId = (kanji: string) => `kanji-${toUnicodeSlug(kanji)}`;
+
+const gradeGroups = [
+  ...ELEMENTARY_GRADES.map((grade) => ({ label: `小学${grade}年`, kanji: new Set(getElementaryKanji(grade)) })),
+  { label: "中学校", kanji: null },
 ];
+const gradeLabel = (kanji: string) => gradeGroups.find((group) => !group.kanji || group.kanji.has(kanji))!.label;
+
+function loadStrokeCounts(): Map<string, number> {
+  const file = path.join(process.cwd(), "data", "kanji-joyo.json");
+  const entries: { kanji: string; strokes: number }[] = JSON.parse(fs.readFileSync(file, "utf-8"));
+  return new Map(entries.map(({ kanji, strokes }) => [kanji, strokes]));
+}
+
+/** 目次の1行。ページ内リンクだけなので、JavaScript がなくても使える */
+function TocRow({ label, kanji, children }: { label: string; kanji: string[]; children?: ReactNode }) {
+  return (
+    <li>
+      <p className="text-sm font-semibold mb-1">{label}</p>
+      <div className="flex flex-wrap items-center gap-1">
+        {kanji.map((k) => (
+          <a
+            key={k}
+            href={`#${anchorId(k)}`}
+            className="inline-flex items-center justify-center w-10 h-10 text-xl bg-white border border-gray-200 rounded-lg hover:border-blue-400"
+          >
+            {k}
+          </a>
+        ))}
+        {children}
+      </div>
+    </li>
+  );
+}
 
 export default function CommonMisorderKanjiPage() {
+  const strokes = loadStrokeCounts();
+  const patterns = Object.keys(MISORDER_PATTERNS) as MisorderPattern[];
+
   return (
     <ArticleLayout slug={slug} sources={[
       { name: "KanjiVG", url: "https://kanjivg.tagaini.net/", note: "各字のSVGに記録された筆順と照合しています。リンク先の漢字ページも同じデータで描画します。" },
+      { name: "大谷俊彦「『学び』のある書写授業の創造」（東京書籍・東書教育賞）", url: "https://ten.tokyo-shoseki.co.jp/contest/tkyoiku/no28/28_jh_p32-41_ooya.pdf", note: "中学1年生への筆順調査と、教科書の指導例" },
+      { name: "函館白百合学園中学校 オープン模試 国語（2024年9月実施）", url: "https://www.hakodate-shirayuri.ed.jp/shirayuri/wp-content/themes/official/img/admission-q-jrhigh/jr_hsq2025_op_kokugo.pdf", note: "筆順の問題と解説" },
+      { name: "日本漢字能力検定協会 漢検の問題例（2026年度第1回）", url: "https://www.kanken.or.jp/kanken/grades/sample/", note: "5～10級の筆順問題" },
+      { name: "日本漢字能力検定協会 漢検チャレンジ「憲」", url: "https://www.kanken.or.jp/kanken/challenge/level01/190602.html" },
+      { name: "日本漢字能力検定協会 よくある質問（筆順の採点基準）", url: "https://faq-kanken.dga.jp/faq_detail.html?id=1120011" },
+      { name: "国立国語研究所 ことば研究館「書き順」の解説", url: "https://kotoba.ninjal.ac.jp/qa/yokuaru/qa-182/" },
+      { name: "文部科学省 小学校学習指導要領（平成29年告示）学年別漢字配当表", url: "https://www.mext.go.jp/content/20230120-mxt_kyoiku02-100002604_01.pdf", note: "学年の表示" },
     ]}>
-      <p>「右と左はどちらを先に書く？」「囲みはいつ閉じる？」など、筆順を確認したい20字を選びました。番号は紹介順で、誤答率や出題頻度のランキングではありません。</p>
+      <p>「右と左はどちらを先に書く？」「囲みはいつ閉じる？」など、筆順を確認したい50字を選びました。番号は紹介順で、誤答率や出題頻度のランキングではありません。</p>
       <p>ここでは当サイトのアニメーションが示す筆順を説明します。筆順には複数の書き方がある字もあり、ここにない順を一律に誤りとするものではありません。学校の課題では教科書や先生の指導も確認してください。</p>
       <p>まず紙に1回書き、各項目のリンクからアニメーションと比べてみましょう。順が違った部分だけをゆっくり確認して、もう一度書くと、どの画で迷ったかが分かります。</p>
-      {examples.map(([kanji, point, explanation], index) => (
-        <section key={kanji} className="border-b border-border py-4">
+
+      <nav aria-label="50字の目次" className="bg-gray-50 rounded-lg p-4 space-y-3">
+        <details open>
+          <summary className="cursor-pointer py-1 font-semibold">学年別に探す</summary>
+          <ul className="mt-2 space-y-3">
+            {gradeGroups.map(({ label }) => {
+              const kanji = allKanji.filter((k) => gradeLabel(k) === label);
+              return (
+                <TocRow key={label} label={`${label}（${kanji.length}字）`} kanji={kanji}>
+                  <Link href={getPracticePrintHref(...kanji)} prefetch={false} className={`${LINK} text-sm px-1 py-2`}>
+                    {label}の{kanji.length}字をプリントにする
+                  </Link>
+                </TocRow>
+              );
+            })}
+          </ul>
+        </details>
+        <details>
+          <summary className="cursor-pointer py-1 font-semibold">迷うところ別に探す</summary>
+          <ul className="mt-2 space-y-3">
+            {patterns.map((pattern) => (
+              <TocRow
+                key={pattern}
+                label={MISORDER_PATTERNS[pattern]}
+                kanji={misorderItems.filter((item) => item.pattern === pattern).map(({ kanji }) => kanji)}
+              />
+            ))}
+          </ul>
+        </details>
+      </nav>
+
+      <p>
+        書いて覚えたいときは、
+        <Link href={getPracticePrintHref(...allKanji)} prefetch={false} className={LINK}>
+          50字まとめて練習プリントを作る
+        </Link>
+        （無料・登録不要）。選んだ字は、開いた先で減らせます。
+      </p>
+
+      {misorderItems.map(({ kanji, point, explanation, tip }, index) => (
+        <section key={kanji} id={anchorId(kanji)} className="scroll-mt-32 border-b border-border py-4">
           <h2 className="text-lg font-bold mb-2">{index + 1}. {kanji}：{point}</h2>
+          <p className="text-xs text-muted-foreground mb-2">{gradeLabel(kanji)}・{strokes.get(kanji)}画</p>
           <p>{explanation}</p>
+          {tip && <p className="mt-2"><strong>覚え方：</strong>{tip}</p>}
           <Link href={"/kanji/" + toUnicodeSlug(kanji)} prefetch={false} className="inline-block mt-3 text-blue-600 underline">{kanji}の書き順をアニメーションで確認する →</Link>
         </section>
       ))}
+
+      <section className="py-4">
+        <h2 className="text-lg font-bold mb-2">50字を復習する</h2>
+        <ul className="list-disc list-inside space-y-2 ml-2">
+          <li>
+            <Link href={getPracticePrintHref(...allKanji)} prefetch={false} className={LINK}>50字まとめて練習プリントを作る</Link>
+            （A4印刷・PDF保存に対応）
+          </li>
+          <li>
+            <Link href="/lists/misorder" prefetch={false} className={LINK}>書き順を間違えやすい漢字クイズで確かめる</Link>
+            （収録している字は、この記事と一部異なります）
+          </li>
+        </ul>
+      </section>
+
+      <section className="py-4">
+        <h2 className="text-lg font-bold mb-2">50字の選び方</h2>
+        <p>1～20は、この記事で以前から紹介している字です。21～50は、次の資料で筆順の問題や指導例、解説に取り上げられた字から選びました。</p>
+        <ul className="list-disc list-inside space-y-2 ml-2 mt-3">
+          <li>
+            <strong>式・乗・何・馬・性：</strong>63の小学校を卒業した中学1年生240名への調査（2010・2011年）で使われた字です。決められた1画が何画目かを答える設問の正答率は、式44.2%、乗46.7%、何47.5%でした。漢字全体を書けない人の割合ではありません。馬と性は、個別の正答率が示されていません。
+          </li>
+          <li><strong>皮・長：</strong>同じ論文で、教科書の筆順の指導例として紹介されている字です。</li>
+          <li>
+            <strong>在・兆・臣・世・博・有・布：</strong>中学校が公開している模試の字です。在は筆順の問題、ほかの6字は解説の例で、入試本番の問題ではありません。
+          </li>
+          <li>
+            <strong>必・上・口・万・病・凸・凹：</strong>国立国語研究所の書き順の解説に出てくる字です。凸と凹には公的に示された筆順がないとされているため、この記事の順は一例です。
+          </li>
+          <li>
+            <strong>女・内・前・緑・旅・望・基・垂・憲：</strong>女から垂までの8字は漢検10～5級（2026年度第1回）の筆順問題、憲は「漢検チャレンジ」に出た字です。今後の出題を示すものではありません。
+          </li>
+        </ul>
+        <p className="mt-3">漢検の筆順問題は、協会が定める筆順で採点されます。受検する人は、協会の『漢検要覧』でも確認してください。</p>
+      </section>
     </ArticleLayout>
   );
 }

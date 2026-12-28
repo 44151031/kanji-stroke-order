@@ -21,6 +21,7 @@ describe("既存 SEO からの分離", () => {
       .filter((file) => !/^(lib|components|data|app)\/practice-print\//.test(file))
       .filter((file) => fs.readFileSync(path.join("src", file), "utf-8").includes("practice-print"));
     expect(files.sort()).toEqual([
+      "app/articles/common-misorder-kanji/page.tsx",
       "app/grade/[n]/page.tsx",
       "app/kanji/[slug]/page.tsx",
       "app/page.tsx",

@@ -8,6 +8,8 @@
 export interface ArticleEntry {
   slug: string;
   title: string;
+  /** 検索結果などに出す <title>。省略すると title を使う */
+  metaTitle?: string;
   description: string;
   /** YYYY-MM-DD */
   datePublished: string;
@@ -133,13 +135,14 @@ export const articles: ArticleEntry[] = [
   },
   {
     slug: "common-misorder-kanji",
-    title: "書き順を間違えやすい漢字20選",
+    title: "書き順を間違えやすい漢字50選",
+    metaTitle: "書き順を間違えやすい漢字50選｜小学生・中学受験・漢検対策",
     description:
-      "九・左・右・武・録など20字の筆順の注意点を解説。各漢字の書き順アニメーションで確認できます。",
+      "書き順で迷いやすい漢字50字を、筆順に注意する理由とともに解説。小学生の復習や中学受験・漢検対策に。書き順アニメーションと無料の練習プリントも利用できます。",
     datePublished: "2025-12-03",
-    dateModified: "2026-09-08",
+    dateModified: "2026-12-29",
     category: "書き順",
-    kanji: [..."九左右成区武飛非然録券並斜祭料点焼働続感"],
+    kanji: [..."九左右成区武飛非然録券並斜祭料点焼働続感式乗何馬性皮長在兆臣世博有布必万口病上凸凹女内前緑旅望基垂憲"],
     related: ["migi-hidari-stroke-order", "hitsu-stroke-order", "tobu-stroke-order"],
   },
 ];

@@ -100,7 +100,7 @@ describe("残りの一覧ページの漢字リンクは全件残り、先読み�
   });
 
   it("漢字20字の記事（本文と末尾の2か所）。漢字が少ない記事は既定のまま", () => {
-    expectNoPrefetch(linksOf(<CommonMisorderKanjiPage />), 40);
+    expectNoPrefetch(linksOf(<CommonMisorderKanjiPage />), 100);
     const few = linksOf(<ArticleLayout slug="mi-matsu-difference">本文</ArticleLayout>);
     expect(few.map((l) => l.prefetch)).toEqual(["undefined", "undefined"]);
   });
