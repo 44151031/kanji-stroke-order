@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import KanjiWordList from "@/components/KanjiWordList";
 import NextKanjiSection from "@/components/NextKanjiSection";
+import { getNextKanjiCandidates } from "@/lib/kanji/nextKanjiCandidates";
 import KanjiViewTracker from "@/components/KanjiViewTracker";
 import KanjiBadges from "@/components/KanjiBadges";
 import KanjiLink from "@/components/common/KanjiLink";
@@ -309,10 +310,7 @@ export default async function PracticePage({ params }: Props) {
         )}
 
         <NextKanjiSection
-          currentKanji={kanji}
-          strokes={detail.strokes}
-          radicals={detail.radicals || []}
-          allKanji={dictionary}
+          candidates={getNextKanjiCandidates(kanji, detail.strokes, detail.radicals || [], dictionary)}
           mode="practice"
         />
 

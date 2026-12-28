@@ -9,6 +9,7 @@ import KanjiSvgViewer from "@/components/KanjiSvgViewer";
 import KanjiFallbackViewer from "@/components/KanjiFallbackViewer";
 import KanjiWordList from "@/components/KanjiWordList";
 import NextKanjiSection from "@/components/NextKanjiSection";
+import { getNextKanjiCandidates } from "@/lib/kanji/nextKanjiCandidates";
 import KanjiViewTracker from "@/components/KanjiViewTracker";
 import KanjiBadges from "@/components/KanjiBadges";
 import KanjiLink from "@/components/common/KanjiLink";
@@ -523,10 +524,7 @@ export default async function KanjiPage({ params }: Props) {
 
         {/* 次に見る漢字（部首または画数±1からランダム選択） */}
         <NextKanjiSection
-          currentKanji={kanji}
-          strokes={detail.strokes}
-          radicals={detail.radicals || []}
-          allKanji={dictionary}
+          candidates={getNextKanjiCandidates(kanji, detail.strokes, detail.radicals || [], dictionary)}
         />
 
         {/* 関連漢字（同一学年・同一画数） */}
