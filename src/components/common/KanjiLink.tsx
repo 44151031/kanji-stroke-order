@@ -15,6 +15,8 @@ interface KanjiLinkProps {
   title?: string;
   /** 書き取りモードで使用する場合は "practice" を指定 */
   mode?: "dictionary" | "practice";
+  /** リンクが多い一覧では false を指定（省略時は Next.js の既定の先読み） */
+  prefetch?: false;
 }
 
 /**
@@ -30,6 +32,7 @@ export default function KanjiLink({
   className = "",
   title,
   mode = "dictionary",
+  prefetch,
 }: KanjiLinkProps) {
   // /kanji/uXXXX 形式の基本URLを取得
   const baseUrl = getKanjiUrl(kanji);
@@ -38,7 +41,7 @@ export default function KanjiLink({
   const url = mode === "practice" ? `${baseUrl}/practice` : baseUrl;
 
   return (
-    <Link href={url} className={className} title={title || kanji}>
+    <Link href={url} prefetch={prefetch} className={className} title={title || kanji}>
       {children || kanji}
     </Link>
   );

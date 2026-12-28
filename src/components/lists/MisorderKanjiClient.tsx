@@ -30,6 +30,7 @@ function shuffleArray<T>(array: T[]): T[] {
   return arr;
 }
 
+// リンクが多い一覧なので、漢字リンクは prefetch={false} にして、押したときだけ読み込む
 export default function MisorderKanjiClient() {
   // 重複を除去した漢字リスト
   const kanjiList = useMemo(() => {
@@ -175,6 +176,7 @@ export default function MisorderKanjiClient() {
             <Link
               key={kanji}
               href={`/kanji/${toUnicodeSlug(kanji)}`}
+              prefetch={false}
               className="w-12 h-12 flex items-center justify-center text-2xl border border-border rounded-lg hover:bg-secondary transition-colors"
               title={kanji}
             >
