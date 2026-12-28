@@ -8,7 +8,7 @@ const SLUG = "totsu-ou-stroke-order";
 const article = getArticle(SLUG)!;
 
 export const metadata: Metadata = generatePageMetadata({
-  title: article.title,
+  title: article.metaTitle,
   description: article.description,
   path: `/articles/${SLUG}`,
   type: "article",
@@ -23,6 +23,12 @@ export default function Page() {
         { name: "KanjiVG", url: "https://kanjivg.tagaini.net/", note: "本サイトの書き順データ" },
       ]}
     >
+      <p>
+        <strong>凸も凹も、画数はどちらも5画です。</strong>
+        角が多いので6画や7画に見えますが、途中で折れる線は、何回曲がっても1画と数えます。
+        書き始めは、凸が左側の短い横棒、凹が左上から階段状に折れる画です。
+      </p>
+
       <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">結論：どちらも5画、左から順に書く</h2>
       <p>
         「凸（とつ）」と「凹（おう）」は、常用漢字の中でも特に書き順を調べられることが多い字です。
